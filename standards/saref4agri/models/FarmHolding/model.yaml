@@ -1,0 +1,71 @@
+FarmHolding:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - FarmHolding
+      description: NGSI-LD Entity type. It must be equal to 'FarmHolding'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    name:
+      type: string
+      description: foaf:name (standard FOAF property on foaf:Organization, inherited, not re-declared by SAREF4AGRI). The name of the farm holding, e.g. 'Jansen and Sons'.
+      x-ngsi:
+        type: Property
+    managesFarm:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: s4agri:managesFarm some Farm. The farm(s) this organization manages.
+      x-ngsi:
+        type: Relationship
+    hasMember:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: foaf:member (FOAF vocabulary). The farmers who are members of this farm holding.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'https://saref.etsi.org/saref4agri/FarmHolding. A class to describe a SAREF4AGRI farm holding as a subclass of foaf:Organization (FOAF vocabulary, not modeled here). See the ex:Jansen_and_Sons example in ETSI TS 103 410-6 clause 4.3.1, Figure 6: the FarmHolding has Farmer members and manages a Farm.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4AGRI,Agriculture,Organization
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4agri/models/FarmHolding/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4agri
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

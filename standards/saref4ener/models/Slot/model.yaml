@@ -1,0 +1,150 @@
+Slot:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Slot
+      description: NGSI-LD Entity type. It must be equal to 'Slot'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasUsage:
+      type: string
+      enum:
+      - Average
+      - BaseLine
+      - Consumption
+      - Downflex
+      - LowerLimit
+      - Maximum
+      - Minimum
+      - Production
+      - SetPoint
+      - Skewness
+      - Upflex
+      - UpperLimit
+      description: This property provides the possibility to add some additional information about the usage of a data-point or time-series. For example, a data point or time series can be used as an upper limit, a lower limit, a baseline, a maximum versus minimum value, or a consumption versus a production value. Controlled vocabulary (Usage).
+      x-ngsi:
+        type: Property
+    belongsTo:
+      type: string
+      format: uri
+      description: A relationship identifying the ownership of an entity. In particular, a slot belongs to a power sequence, a power sequence belongs to an alternative, an alternative belongs to a power profile, a power profile belongs to a device. Relationship to PowerSequence.
+      x-ngsi:
+        type: Relationship
+    slotNumber:
+      type: integer
+      description: Provides a unique slot identifier for a certain power sequence
+      x-ngsi:
+        type: Property
+    optionalSlot:
+      type: boolean
+      description: 'Indicates whether a slot is optional (if set to TRUE). Otherwise, if a slot is mandatory, SHALL be omitted or set to FALSE. Note: This element applies to every repetition of the slot number.'
+      x-ngsi:
+        type: Property
+    slotActivated:
+      type: boolean
+      description: If a slot is optional, represents the current status of the slot (true = the slot will be executed, false = the slot will not be executed). If the slot is not optional, this element SHALL be absent.
+      x-ngsi:
+        type: Property
+    hasDefaultDuration:
+      type: string
+      description: The duration of a slot (SHALL be present in case of 'determined slot'). If a slot has a configurable lenght, this element SHALL reflect the currently configured lenght This property is suggested to be added to SAREF4Ener_v2 to replace the time:TemporalEntity and/or time:DurationDescription. ISO 8601 duration (e.g. 'PT30M').
+      x-ngsi:
+        type: Property
+    hasDurationUncertainty:
+      type: string
+      description: The uncertainty of the duration given in the s4ener:defaultDuration property. ISO 8601 duration (e.g. 'PT30M').
+      x-ngsi:
+        type: Property
+    hasEarliestStartTime:
+      type: string
+      format: date-time
+      description: 'The earliest possible start time for a power sequence or a slot. Only ''xs:duration'' value types SHALL be used to denote a relative time which relates to ''now'' as time 0. Note: This element applies to the first repetition of the slot number only. This property is suggested to be added to SAREF4Ener_v2 to replace the time:TemporalEntity and/or time:DurationDescription.'
+      x-ngsi:
+        type: Property
+    hasEndTime:
+      type: string
+      description: 'The endTime of a power sequence. If the value is available, it SHALL be denoted here. Otherwise the element SHALL be omitted. The end time of a slot MAY be stated in this element. The following equation SHALL apply: endTime - startTime = defaultDuration. ISO 8601 duration (e.g. ''PT30M'').'
+      x-ngsi:
+        type: Property
+    hasLatestEndTime:
+      type: string
+      description: 'The latest possible end time for a power sequence or a slot. Only ''xs:duration'' value types SHALL be used to denote a relative time which relates to ''now'' as time 0. Note: This element applies to the first repetition of the slot number only. This property is suggested to be added to SAREF4Ener_v2 to replace the time:TemporalEntity and/or time:DurationDescription.'
+      x-ngsi:
+        type: Property
+    hasMaxDuration:
+      type: string
+      description: 'If a slot has a configurable duration, it SHALL be present and denote the maximum supported configuration. Note: This element applies to the first repetition of the slot number only ISO 8601 duration (e.g. ''PT30M'').'
+      x-ngsi:
+        type: Property
+    hasMinDuration:
+      type: string
+      description: 'If a slot has a configurable duration, it SHALL be present and denote the minimum supported configuration. Note: This element applies to the first repetition of the slot number only. ISO 8601 duration (e.g. ''PT30M'').'
+      x-ngsi:
+        type: Property
+    hasRemainingPauseTime:
+      type: string
+      description: 'The duration that the current slot (s4ee:activeSlotNumber) permits being paused. This element SHALL ONLY be present if the power sequence is interruptible. Otherwise, it SHALL be omitted. In case the power sequence is interruptible the following rules apply: If the element is absent this means there is no explicit pause duration restriction for the current slot; a value of 0s denoted the slot does not permit being paused. ISO 8601 duration (e.g. ''PT30M'').'
+      x-ngsi:
+        type: Property
+    hasStartTime:
+      type: string
+      format: date-time
+      description: The startTime of a power sequence or slot. SHALL be present
+      x-ngsi:
+        type: Property
+    hasSlotValue:
+      type: object
+      properties:
+        value:
+          type: number
+          description: Numeric value.
+        unitCode:
+          type: string
+          description: Unit of measure code (UN/CEFACT common code where applicable).
+      description: 'This property is intended to specify the power or energy value of a slot in a power sequence as part of a power profile. Models saref:PropertyValue (core SAREF, not itself translated in this candidate): a value with its unit of measure.'
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4ener/Slot. The single steps of a power sequence are represented by slots. A slot is associated with a slot number (while a power sequence is associated with a power sequence identifier). The slot numbers of two power sequences should be considered independent from each other, i.e., slot number 7 of sequence 1 describes a different slot than slot number 7 of sequence 2. Therefore a slot is only uniquely identified in combination with a sequence ID.
+  required:
+  - id
+  - type
+  - hasUsage
+  - slotNumber
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENER,PowerSequenceStructure
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4ener/models/Slot/schema.json
+  x-license-url: https://spdx.org/licenses/BSD-3-Clause.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

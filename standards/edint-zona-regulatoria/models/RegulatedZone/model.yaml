@@ -1,0 +1,154 @@
+RegulatedZone:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - RegulatedZone
+      description: NGSI-LD Entity type. It must be equal to 'RegulatedZone'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: Description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    zoneType:
+      type: string
+      enum:
+      - EconomicInterestZone
+      - CommercialZone
+      - FreeTradeZone
+      - HighTourismInfluxZone
+      - IndustrialZone
+      - LogisticsActivityZone
+      - RegulatorySandbox
+      - ScienceTechnologyPark
+      - StreetVendingZone
+      - GreenSpaceZone
+      - HistoricalCenter
+      - LeisureZone
+      - LowEmissionZone
+      - LowNoiseEmissionZone
+      - PedestrianZone
+      - RegulatedParkingZone
+      - LoadingUnloadingZone
+      - ParkAndRideZone
+      - ReducedMobilityParkingZone
+      - ResidentialParkingZone
+      - ShortTermParkingZone
+      - RestrictedAccessZone
+      description: 'The specific category of regulated zone. The source ontology expresses this via rdf:type/subclassing (22 subclasses of edintzone:RegulatedZone: edintzone:EconomicInterestZone, edintzone:CommercialZone, ...) rather than a dedicated property; collapsed here into a single enumerated Property, mapped to schema:additionalType since no source property exists for it. EconomicInterestZone and RegulatedParkingZone are intermediate classes in the source ontology but are included here since the real Madrid SER example instantiates RegulatedParkingZone directly, not only its own further subclasses.'
+      x-ngsi:
+        type: Property
+    composedOf:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: One or more administrative entities (street, district, municipality...) that together define the zone's extent (edintzone:composedOf). An alternative to defining the zone via explicit geometry.
+      x-ngsi:
+        type: Relationship
+    locatedIn:
+      type: string
+      format: uri
+      description: The administrative municipality the zone belongs to (edintzone:locatedIn).
+      x-ngsi:
+        type: Relationship
+    managedBy:
+      type: string
+      format: uri
+      description: The Organization (public or private) responsible for managing and operating the zone (edintzone:managedBy).
+      x-ngsi:
+        type: Relationship
+    startDate:
+      type: string
+      format: date
+      description: Date from which the zone's regulation becomes effective (edintzone:startDate). The source ontology constrains this to xsd:date (no time component), unlike most other date properties in this candidate's sibling standards.
+      x-ngsi:
+        type: Property
+    endDate:
+      type: string
+      format: date
+      description: Date when the zone's regulation ceases to be effective (edintzone:endDate). xsd:date, no time component.
+      x-ngsi:
+        type: Property
+    legalReference:
+      type: string
+      format: uri
+      description: Link to the official document (bulletin, ordinance) establishing the zone (edintzone:legalReference).
+      x-ngsi:
+        type: Property
+    scheduleDescription:
+      type: string
+      description: Textual description of the zone's operating schedule, e.g. 'Monday to Friday from 07:00 to 20:00' (edintzone:scheduleDescription). The source ontology does not constrain this to a machine-readable format.
+      x-ngsi:
+        type: Property
+    hasGeometry:
+      type: string
+      format: uri
+      description: Reference to the zone's geometry, typically an external WKT resource (geosparql:hasGeometry). Modeled as an opaque Relationship rather than an inline GeoProperty, mirroring the source's own real examples (geometry is referenced externally, not embedded, since these files can be very large for complex urban zones).
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: Area to which a particular regulation or policy applies, e.g. a low emission zone, a regulated parking zone, a pedestrian zone or a historical center (edintzone:RegulatedZone). This entity collapses the source ontology's 22 subclasses of RegulatedZone into a single entity with a zoneType classification, since none of those subclasses declare any property of their own.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: EDINT,UrbanInfrastructure,Transportation
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/edint-zona-regulatoria/models/RegulatedZone/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-SA-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

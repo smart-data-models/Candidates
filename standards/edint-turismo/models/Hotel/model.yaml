@@ -1,0 +1,177 @@
+Hotel:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Hotel
+      description: NGSI-LD Entity type. It must be equal to 'Hotel'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    name:
+      type: string
+      description: Name of this accommodation establishment (estur:name).
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    registrationNumber:
+      type: string
+      description: Official tourism registration number of the establishment (estur:registrationNumber).
+      x-ngsi:
+        type: Property
+    numberOfAccommodationUnits:
+      type: integer
+      description: 'Number of accommodation units (rooms/apartments) (estur:numberOfAccommodationUnits). NOTE: the real open-data example this was translated from used the misspelled term ''numberOfAccomodationUnits'' (single ''m''), which does not exist in the authoritative SEGITTUR ontology; the correctly spelled ''numberOfAccommodationUnits'' is used here.'
+      x-ngsi:
+        type: Property
+    numberOfBeds:
+      type: integer
+      description: Number of beds (estur:numberOfBeds).
+      x-ngsi:
+        type: Property
+    checkInHours:
+      type: string
+      description: Check-in hours, e.g. '15:00' (estur:checkInHours).
+      x-ngsi:
+        type: Property
+    checkOutHours:
+      type: string
+      description: Check-out hours, e.g. '12:00' (estur:checkOutHours).
+      x-ngsi:
+        type: Property
+    autonomousCheckIn:
+      type: boolean
+      description: Whether autonomous (unattended) check-in is available (estur:autonomousCheckIn).
+      x-ngsi:
+        type: Property
+    hasPriceClass:
+      type: string
+      format: uri
+      description: Reference to a concept of the PriceClass controlled vocabulary (estur:hasPriceClass). Kept as a Relationship to the concept URI rather than an enumerated Property; see https://ontologia.segittur.es/turismo/kos/priceclass/ for the full vocabulary.
+      x-ngsi:
+        type: Relationship
+    offersAdditionalAccommodationService:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Additional services offered (e.g. restaurant, pool), from the AccommodationService controlled vocabulary (estur:offersAdditionalAccommodationService). See https://ontologia.segittur.es/turismo/kos/accommodationservice/ for the full vocabulary.
+      x-ngsi:
+        type: Relationship
+    typeOfAccommodationRate:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'The types of rate offered (e.g. accommodation only, breakfast, half board, full board), from the AccommodationRateType controlled vocabulary (estur:typeOfAccommodationRate). NOTE: the real open-data example this was translated from used the term ''offersAccommodationRateType'', which does not exist in the authoritative SEGITTUR ontology; the correct ''typeOfAccommodationRate'' is used here. See https://ontologia.segittur.es/turismo/kos/accomodationratetype/ for the full vocabulary.'
+      x-ngsi:
+        type: Relationship
+    accommodationUnitCategory:
+      type: string
+      format: uri
+      description: Reference to a concept of the AccommodationUnitCategory controlled vocabulary (estur:accommodationUnitCategory).
+      x-ngsi:
+        type: Relationship
+    offersAdditionalTouristOrRelatedFacility:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Additional tourist or related facility services offered (estur:offersAdditionalTouristOrRelatedFacility).
+      x-ngsi:
+        type: Relationship
+    accommodationRating:
+      type: string
+      format: uri
+      description: The Rating of this accommodation establishment (estur:accommodationRating).
+      x-ngsi:
+        type: Relationship
+    hasLocation:
+      type: string
+      format: uri
+      description: The Location of this accommodation establishment (estur:hasLocation).
+      x-ngsi:
+        type: Relationship
+    hasContactPoint:
+      type: string
+      format: uri
+      description: The ContactPoint of this accommodation establishment (estur:hasContactPoint).
+      x-ngsi:
+        type: Relationship
+    hasDescription:
+      type: string
+      format: uri
+      description: The Description of this accommodation establishment (estur:hasDescription).
+      x-ngsi:
+        type: Relationship
+    hasBookingChannel:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'The BookingChannel(s) through which this accommodation can be booked (estur:hasBookingChannel). NOTE: the source ontology''s own domain declaration for hasBookingChannel (TourismOrganisation/TourismResource/TourismService) does not formally include AccommodationEstablishment''s actual superclass chain (TourismOrRelatedFacility/Place/TourismEntity) — a domain/usage inconsistency in the ontology itself. This property is included here because the ontology''s own documentation example uses it directly on a Hotel instance.'
+      x-ngsi:
+        type: Relationship
+    hasMultimedia:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Multimedia resources associated with this establishment (estur:hasMultimedia).
+      x-ngsi:
+        type: Relationship
+    hasOpeningHours:
+      type: string
+      format: uri
+      description: The opening hours of this establishment (estur:hasOpeningHours).
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'Hotel, a specialization of AccommodationEstablishment (estur:AccommodationEstablishment via TourismOrRelatedFacility, SEGITTUR Core Tourism Ontology). NOTE: the source repository''s README uses the misspelling ''AccomodationEstablishment'' (single ''m''); the authoritative ontology spells it ''AccommodationEstablishment'' (double ''m''), which is used throughout this candidate.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: EDINT,SEGITTUR,Tourism
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/edint-turismo/models/Hotel/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-SA-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

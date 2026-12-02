@@ -1,0 +1,104 @@
+ComputeFunctionConfiguration:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ComputeFunctionConfiguration
+      description: NGSI-LD Entity type. It must be equal to 'ComputeFunctionConfiguration'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    computeFunctionQuotas:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Quotas available for compute functions. Links to one or more ComputeFunctionQuotas entities.
+      x-ngsi:
+        type: Relationship
+    computeFunctionLibrary:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Library of compute function templates available. Links to one or more ComputeFunctionTemplate entities.
+      x-ngsi:
+        type: Relationship
+    computeFunctionRuntime:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Available runtime(s) for executing the function. Links to one or more ComputeFunctionRuntime entities.
+      x-ngsi:
+        type: Relationship
+    computeFunctionSDK:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: SDKs provided to ease function development. Links to one or more ComputeFunctionRuntime entities.
+      x-ngsi:
+        type: Relationship
+    computeFunctionTrigger:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Available trigger(s) for starting function execution. Links to one or more ComputeFunctionTrigger entities.
+      x-ngsi:
+        type: Relationship
+    computeFunctionDeploymentMethod:
+      type: array
+      items:
+        type: string
+      description: Supported methods for importing/deploying compute function code. Controlled-vocabulary value (ComputeFunctionDeploymentMethod), enumeration not resolved in this pass.
+      x-ngsi:
+        type: Property
+    confidentialComputingTechnology:
+      type: string
+      format: uri
+      description: Details with respect to confidential computing requirements. Links to a ConfidentialComputing entity.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: https://w3id.org/gaia-x/2.1.11#class/ComputeFunctionConfiguration. InstantiationRequirements for compute functions. Subclass of InstantiationRequirement per the Gaia-X ontology; inherited properties are documented on the InstantiationRequirement model and not repeated here.
+  required:
+  - id
+  - type
+  - computeFunctionRuntime
+  x-version: 0.0.1
+  x-model-tags: GaiaX,Ontology,Compute,FaaS
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/gaiax-ontology-v2111/models/ComputeFunctionConfiguration/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/gaiax-ontology-v2111
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

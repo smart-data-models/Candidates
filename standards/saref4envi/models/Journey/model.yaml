@@ -1,0 +1,83 @@
+Journey:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Journey
+      description: NGSI-LD Entity type. It must be equal to 'Journey'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    followsItinerary:
+      type: string
+      format: uri
+      description: A journey follows a defined itinerary. Links to an Itinerary entity.
+      x-ngsi:
+        type: Relationship
+        model: https://saref.etsi.org/saref4envi/followsItinerary
+    isMadeBy:
+      type: string
+      format: uri
+      description: A journey is made by one waste collection vehicle. Links to a WasteCollectionVehicle entity.
+      x-ngsi:
+        type: Relationship
+        model: https://saref.etsi.org/saref4envi/isMadeBy
+    isMadeOn:
+      type: string
+      format: date
+      description: 'A journey is made on a given date. (ontology restriction: maximum 1).'
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4envi/isMadeOn
+    length:
+      type: number
+      description: 'Length in distance of a journey or an itinerary. Unit: km.'
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4envi/Length
+    duration:
+      type: number
+      description: 'Duration in time of a journey. Unit: seconds; not fixed by the ontology.'
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4envi/Duration
+  type: object
+  description: https://saref.etsi.org/saref4envi/Journey. Trip that has been made by a waste collection vehicle in reality, following an itinerary, to collect waste from collection points and take it to a waste processing site. Subclass of saref:FeatureOfInterest directly (ETSI TS 103 410-2 clause 6.2.2.1.4); no location (not a geo:Feature, unlike Itinerary/RoadSegment).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENVI,WasteManagement
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4envi/models/Journey/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4envi
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

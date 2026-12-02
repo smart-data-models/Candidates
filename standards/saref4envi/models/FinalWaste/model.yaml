@@ -1,0 +1,57 @@
+FinalWaste:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - FinalWaste
+      description: NGSI-LD Entity type. It must be equal to 'FinalWaste'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasCreationDate:
+      type: string
+      format: date
+      description: Final waste and secondary raw resources have a creation date that corresponds to the date on which their creation was completed.
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4envi/hasCreationDate
+  type: object
+  description: https://saref.etsi.org/saref4envi/FinalWaste. State of waste that has been processed by a waste disposal device. Subclass of saref:FeatureOfInterest directly (ETSI TS 103 410-2 clause 6.3.3.2.2) -- note it does NOT subclass s4envi:Resource or geo:Feature in the ontology, unlike Waste/PrimaryRawResource/SecondaryRawResource, so it has no location attribute. Target of s4envi:Waste.becomes and s4envi:WasteProcessingDevice.produces.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENVI,WasteManagement
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4envi/models/FinalWaste/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4envi
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

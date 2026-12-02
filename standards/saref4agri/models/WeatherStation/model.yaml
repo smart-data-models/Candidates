@@ -1,0 +1,84 @@
+WeatherStation:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - WeatherStation
+      description: NGSI-LD Entity type. It must be equal to 'WeatherStation'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    location:
+      type: object
+      description: The physical location of the weather station.
+      x-ngsi:
+        type: GeoProperty
+    hasSubSystem:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'ssn:hasSubSystem (inverse: ssn:deployedOnPlatform/hasSubSystem context). The sub-sensors (e.g. a Pluviometer, a Thermometer) composing this weather station.'
+      x-ngsi:
+        type: Relationship
+    airTemperature:
+      type: number
+      description: 'Last value observed for the s4agri:AirTemperature named individual (''the degree or intensity of heat present in the air''), in degrees Celsius. IRI: https://saref.etsi.org/saref4agri/AirTemperature.'
+      x-ngsi:
+        type: Property
+    ambientHumidity:
+      type: number
+      description: 'Last value observed for the s4agri:AmbientHumidity named individual (''the amount of water vapour in the air''), in percent relative humidity. IRI: https://saref.etsi.org/saref4agri/AmbientHumidity.'
+      x-ngsi:
+        type: Property
+    precipitation:
+      type: number
+      description: 'Last value observed for the s4agri:Precipitation named individual (''the amount of water falling in the soil by natural process, e.g. rain''), in millimetres. IRI: https://saref.etsi.org/saref4agri/Precipitation.'
+      x-ngsi:
+        type: Property
+    dateObserved:
+      type: string
+      format: date-time
+      description: The date and time these measurements were made.
+      x-ngsi:
+        type: Property
+  type: object
+  description: 'https://saref.etsi.org/saref4agri/WeatherStation. A sensor or system that measures weather conditions. Dual subclass of ssn:System and saref:Sensor (W3C SSN / SAREF core, not modeled here); as a ssn:System it can itself compose sub-sensors (ssn:hasSubSystem), and as a saref:Sensor it can directly report observations. Inherited vocabulary from both parent classes is documented here rather than repeated structurally, per the Gaia-X inheritance-flattening precedent. Convenience numeric attributes are exposed for the weather-related s4agri:Property named individuals a weather station typically aggregates (ETSI TS 103 410-6 clause 4.2.6): s4agri:AirTemperature, s4agri:AmbientHumidity and s4agri:Precipitation.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4AGRI,Agriculture,SmartIrrigation,Sensor,System
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4agri/models/WeatherStation/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4agri
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

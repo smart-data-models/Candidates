@@ -1,0 +1,64 @@
+BandWidth:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - BandWidth
+      description: NGSI-LD Entity type. It must be equal to 'BandWidth'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    metric:
+      type: string
+      format: uri
+      description: Data rate expressing bandwidth. Links to a DataRate entity.
+      x-ngsi:
+        type: Relationship
+    guaranteed:
+      type: number
+      minimum: 0
+      maximum: 100
+      description: Minimum percentage of time where a performance-level is guaranteed to be met (FloatPercentage, 0-100).
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://w3id.org/gaia-x/2.1.11#class/BandWidth. Contractual bandwidth defined in the service level agreement (SLA). Subclass of QoSMetric per the Gaia-X ontology; inherited properties are documented on the QoSMetric model and not repeated here.
+  required:
+  - id
+  - type
+  - metric
+  x-version: 0.0.1
+  x-model-tags: GaiaX,Ontology,Network,QoS
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/gaiax-ontology-v2111/models/BandWidth/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/gaiax-ontology-v2111
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,149 @@
+Geography:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:Geography:<geography_id>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Geography
+      description: NGSI-LD Entity type. It must be equal to 'Geography'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    name:
+      type: string
+      description: Name of geography.
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/geography/README.md#geography-fields/name
+    description:
+      type: string
+      description: Detailed description of geography.
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/geography/README.md#geography-fields/description
+    geography_type:
+      type: string
+      description: Type of geography, e.g. 'municipal_boundary' or 'council_district' or custom text. See Geography Type.
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/geography/README.md#geography-fields/geography_type
+    geography_id:
+      type: string
+      format: uuid
+      description: Unique ID of geography.
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/geography/README.md#geography-fields/geography_id
+    geography_json:
+      type: object
+      description: The GeoJSON that defines the geographical coordinates. A GeoJSON FeatureCollection.
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/geography/README.md#geography-fields/geography_json
+      properties:
+        type:
+          type: string
+          enum:
+          - FeatureCollection
+        features:
+          type: array
+      required:
+      - type
+      - features
+    effective_date:
+      type: integer
+      minimum: 0
+      description: The date at which a Geography is considered live. Must be at or after 'published_date'
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/geography/README.md#geography-fields/effective_date
+        units: milliseconds since the Unix epoch (MDS Timestamp).
+    published_date:
+      type: integer
+      minimum: 0
+      description: Time that the geography was published, i.e. made immutable
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/geography/README.md#geography-fields/published_date
+        units: milliseconds since the Unix epoch (MDS Timestamp).
+    retire_date:
+      type: integer
+      minimum: 0
+      description: Time that the geography is slated to retire. Once the retire date is passed, new policies can no longer reference it and old policies referencing it should be updated. Retired geographies should continue to be returned in the geographies list. Must be after 'effective_date'. Geographies referencing others with 'prev_geographies' immediately replace the previous ones
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/geography/README.md#geography-fields/retire_date
+        units: milliseconds since the Unix epoch (MDS Timestamp).
+    prev_geographies:
+      type: array
+      uniqueItems: true
+      items:
+        type: string
+        format: uri
+      description: Unique IDs of prior geographies replaced by this one. Points to Geography entities (urn:ngsi-ld:Geography:<MDS UUID>).
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/geography/README.md#geography-fields/prev_geographies
+    location:
+      type: object
+      description: 'Geojson reference to the item. Not an MDS field (Smart Data Models addition): the geometries of the features of geography_json merged into one GeoJSON geometry (Polygons/MultiPolygons into a MultiPolygon, Points into a MultiPoint), so that NGSI-LD geo-queries work. The MDS object is kept unchanged.'
+      x-ngsi:
+        type: GeoProperty
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+          - MultiPoint
+          - LineString
+          - MultiLineString
+          - Polygon
+          - MultiPolygon
+        coordinates:
+          type: array
+      required:
+      - type
+      - coordinates
+  type: object
+  description: 'An MDS geography: an immutable, versioned GeoJSON area published by an agency (municipal boundary, policy zone, stop area, district, ...) that policies, events and reports refer to. (MDS 2.1.0, geography/README.md section ''Geography Fields''; field names kept verbatim; MDS timestamps are integer milliseconds since the Unix epoch.)'
+  required:
+  - id
+  - type
+  - name
+  - geography_id
+  - geography_json
+  - published_date
+  x-version: 0.0.1
+  x-model-tags: MDS,OpenMobilityFoundation,SharedMobility,Micromobility,MobilityRegulation
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/mds/models/Geography/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

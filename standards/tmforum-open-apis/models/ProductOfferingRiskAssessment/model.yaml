@@ -1,0 +1,77 @@
+ProductOfferingRiskAssessment:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:ProductOfferingRiskAssessment:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ProductOfferingRiskAssessment
+      description: NGSI-LD Entity type. It must be equal to 'ProductOfferingRiskAssessment'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    productOffering:
+      type: string
+      format: uri
+      description: The product offering for which the assessment is to be carried out, must be supplied as input to the task, with the attribute id populated. In TMF this is a ProductOfferingRef object; here the NGSI-LD id of the referenced ProductOffering entity (urn:ngsi-ld:ProductOffering:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF696_RiskManagement/blob/v4.0.0/TMF696-RiskManagement-v4.0.0.swagger.json#/definitions/ProductOfferingRiskAssessment/properties/productOffering
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF696_RiskManagement/blob/v4.0.0/TMF696-RiskManagement-v4.0.0.swagger.json#/definitions/ProductOfferingRiskAssessment/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      format: uri
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF696_RiskManagement/blob/v4.0.0/TMF696-RiskManagement-v4.0.0.swagger.json#/definitions/ProductOfferingRiskAssessment/properties/@schemaLocation
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''ProductOfferingRiskAssessment'' or a sub-class / extension name. When sub-classing, this defines the sub-class entity name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF696_RiskManagement/blob/v4.0.0/TMF696-RiskManagement-v4.0.0.swagger.json#/definitions/ProductOfferingRiskAssessment/properties/@type
+  type: object
+  description: This is a task resource allowing assessment of the risks associated with a product offering. For example, the risk associated with iPhone X will probably be higher than the risk for a battery (TM Forum TMF696 Risk Management 4.0.0, Swagger definition ProductOfferingRiskAssessment; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - productOffering
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/ProductOfferingRiskAssessment/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

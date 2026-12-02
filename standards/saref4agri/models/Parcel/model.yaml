@@ -1,0 +1,73 @@
+Parcel:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Parcel
+      description: NGSI-LD Entity type. It must be equal to 'Parcel'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    name:
+      type: string
+      description: rdfs:label (max 1 per the ttl restriction). The name of the parcel (e.g. 'Parcel_West', 'Parcel_East').
+      x-ngsi:
+        type: Property
+    location:
+      type: object
+      description: geo:hasGeometry (inherited from geo:Feature). The physical geometric description of the parcel's area.
+      x-ngsi:
+        type: GeoProperty
+    contains:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: geo:sfContains some Crop. The crop(s) grown in this parcel.
+      x-ngsi:
+        type: Relationship
+    area:
+      type: number
+      description: Not a declared owl:Restriction on Parcel in the ttl, but the s4agri:Area named individual ('The total area of a spatial entity, such as a parcel or a farm.') is explicitly documented as applicable to Parcel/Farm; exposed here as a convenience numeric attribute, in hectares.
+      x-ngsi:
+        type: Property
+  type: object
+  description: 'https://saref.etsi.org/saref4agri/Parcel. An area of land, which might be used for grazing animals or planting crops. The parcel is defined as an undividable logical area of land which contains homogeneous items. Subclass of geo:Feature (GeoSPARQL, not modeled here); as a geo:Feature, a Parcel inherits the possibility of a physical geometric description via geo:Geometry (ETSI TS 103 410-6 clause 4.2.7), exposed here as the NGSI-LD ''location'' GeoProperty. NOTE: the official dataModel.Agrifood subject publishes a conceptually similar but differently-named ''AgriParcel'' entity.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4AGRI,Agriculture,Parcel,Topology
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4agri/models/Parcel/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4agri
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

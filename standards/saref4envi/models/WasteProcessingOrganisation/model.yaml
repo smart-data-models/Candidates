@@ -1,0 +1,50 @@
+WasteProcessingOrganisation:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - WasteProcessingOrganisation
+      description: NGSI-LD Entity type. It must be equal to 'WasteProcessingOrganisation'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4envi/WasteProcessingOrganisation. Organisation in the waste processing industry that has waste processing sites. Subclass of org:Organisation (ETSI TS 103 410-2 clause 6.2.3.1); org:Organisation is out of this candidate's scope. No explicit object/datatype property is declared with this class as domain in the ontology (the 'has waste processing sites' relationship is descriptive prose only, not a formal OWL property), so no relationship is modelled here.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENVI,WasteManagement
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4envi/models/WasteProcessingOrganisation/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4envi
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

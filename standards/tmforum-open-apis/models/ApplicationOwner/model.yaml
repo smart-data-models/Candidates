@@ -1,0 +1,509 @@
+ApplicationOwner:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:ApplicationOwner:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ApplicationOwner
+      description: NGSI-LD Entity type. It must be equal to 'ApplicationOwner'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''ApplicationOwner'' or a sub-class / extension name. When sub-classing, this defines the sub-class Extensible name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF931_OpenGatewayOnboardingAndOrderingComponentSuite/blob/v5.2.1/TMF931-Open_Gateway_Operate_API_Onboarding_and_Ordering-v5.2.1.oas.yaml#/components/schemas/Extensible/properties/@type
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF931_OpenGatewayOnboardingAndOrderingComponentSuite/blob/v5.2.1/TMF931-Open_Gateway_Operate_API_Onboarding_and_Ordering-v5.2.1.oas.yaml#/components/schemas/Extensible/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF931_OpenGatewayOnboardingAndOrderingComponentSuite/blob/v5.2.1/TMF931-Open_Gateway_Operate_API_Onboarding_and_Ordering-v5.2.1.oas.yaml#/components/schemas/Extensible/properties/@schemaLocation
+    href:
+      type: string
+      description: Hyperlink reference
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF931_OpenGatewayOnboardingAndOrderingComponentSuite/blob/v5.2.1/TMF931-Open_Gateway_Operate_API_Onboarding_and_Ordering-v5.2.1.oas.yaml#/components/schemas/Addressable/properties/href
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:ApplicationOwner:<tmfId>. unique identifier
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF931_OpenGatewayOnboardingAndOrderingComponentSuite/blob/v5.2.1/TMF931-Open_Gateway_Operate_API_Onboarding_and_Ordering-v5.2.1.oas.yaml#/components/schemas/Addressable/properties/id
+    name:
+      type: string
+      description: A word, term, or phrase by which the ApplicationOwner is known and distinguished from other PartyRoles. It's the name of the ApplicationOwner unique entity.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF931_OpenGatewayOnboardingAndOrderingComponentSuite/blob/v5.2.1/TMF931-Open_Gateway_Operate_API_Onboarding_and_Ordering-v5.2.1.oas.yaml#/components/schemas/ApplicationOwner/properties/name
+    description:
+      type: string
+      description: A description of the ApplicationOwner.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF931_OpenGatewayOnboardingAndOrderingComponentSuite/blob/v5.2.1/TMF931-Open_Gateway_Operate_API_Onboarding_and_Ordering-v5.2.1.oas.yaml#/components/schemas/ApplicationOwner/properties/description
+    engagedParty:
+      allOf:
+      - '@type':
+          type: string
+          description: When sub-classing, this defines the sub-class Extensible name
+        '@baseType':
+          type: string
+          description: When sub-classing, this defines the super-class
+        '@schemaLocation':
+          type: string
+          description: A URI to a JSON-Schema file that defines additional attributes and relationships
+      - name:
+          type: string
+          description: Organization name (department name for example)
+        nameType:
+          type: string
+          description: 'Type of the name : Co, Inc, Ltd, etc.'
+        tradingName:
+          type: string
+          description: Name that the organization (unit) trades under
+        organizationType:
+          enum:
+          - dpv:AcademicScientificOrganisation
+          - dpv:ForProfitOrganisation
+          - dpv:GovernmentalOrganisation
+          - dpv:IndustryConsortium
+          - dpv:InternationalOrganisation
+          - dpv:NonGovernmentalOrganisation
+          - dpv:NonProfitOrganisation
+          - dpv:OrganisationalUnit
+          type: string
+          description: Valid values for a type of organization based on W3C Data Privacy Vocabulary v2 https://w3c.github.io/dpv/2.0/dpv.
+        organizationIdentification:
+          type: array
+          items:
+            allOf:
+            - '@type':
+                type: string
+                description: When sub-classing, this defines the sub-class Extensible name
+              '@baseType':
+                type: string
+                description: When sub-classing, this defines the super-class
+              '@schemaLocation':
+                type: string
+                description: A URI to a JSON-Schema file that defines additional attributes and relationships
+            - identificationId:
+                type: string
+                description: Identifier
+              issuingAuthority:
+                type: string
+                description: Authority which has issued the identifier (chamber of commerce...)
+              issuingDate:
+                type: string
+                format: date-time
+                description: Date at which the identifier was issued
+              identificationType:
+                type: string
+                description: Type of identification information used to identify the company in a country or internationally
+              validFor:
+                type: object
+                description: A period of time, either as a deadline (endDateTime only) a startDateTime only, or both
+                properties:
+                  startDateTime: {}
+                  endDateTime: {}
+              attachment:
+                type: object
+                description: The polymorphic attributes @type, @schemaLocation & @referredType are related to the Attachment entity and not the AttachmentRefOrValue class itself
+                anyOf:
+                - $ref: '#/$defs/Attachment'
+                - $ref: '#/$defs/AttachmentRef'
+          description: List of official identifiers given to the organization, for example company number in the registry of companies
+        isLegalEntity:
+          type: boolean
+          description: If value is true, the organization is a legal entity known by a national referential.
+        externalReference:
+          type: array
+          items:
+            allOf:
+            - '@type':
+                type: string
+                description: When sub-classing, this defines the sub-class Extensible name
+              '@baseType':
+                type: string
+                description: When sub-classing, this defines the super-class
+              '@schemaLocation':
+                type: string
+                description: A URI to a JSON-Schema file that defines additional attributes and relationships
+            - owner:
+                type: string
+                description: Name of the external system that owns the entity.
+                examples:
+                - MagentoCommerce
+              externalIdentifierType:
+                type: string
+                description: Type of the identification, typically would be the type of the entity within the external system
+                examples:
+                - ProductOrder
+              id:
+                type: string
+                description: identification of the entity within the external system.
+          description: List of identifiers of the Party in an external system, for example when party information is imported from a commerce system
+        contactMedium:
+          type: array
+          items:
+            allOf:
+            - '@type':
+                type: string
+                description: When sub-classing, this defines the sub-class Extensible name
+              '@baseType':
+                type: string
+                description: When sub-classing, this defines the super-class
+              '@schemaLocation':
+                type: string
+                description: A URI to a JSON-Schema file that defines additional attributes and relationships
+            - id:
+                type: string
+                description: Identifier for this contact medium.
+              preferred:
+                type: boolean
+                description: If true, indicates that is the preferred contact medium
+              contactType:
+                type: string
+                description: Type of the contact medium to qualify it like pro email / personal email. This is not used to define the contact medium used.
+              validFor:
+                type: object
+                description: A period of time, either as a deadline (endDateTime only) a startDateTime only, or both
+                properties:
+                  startDateTime: {}
+                  endDateTime: {}
+          description: List of means for contacting the party, e.g. mobile phone, email address
+        legalRepresentative:
+          allOf:
+          - type: object
+            description: Base Extensible schema for use in TMForum Open-APIs - When used for in a schema it means that the Entity described by the schema MUST be extended with the @type
+            properties:
+              '@type':
+                type: string
+                description: When sub-classing, this defines the sub-class Extensible name
+              '@baseType':
+                type: string
+                description: When sub-classing, this defines the super-class
+              '@schemaLocation':
+                type: string
+                description: A URI to a JSON-Schema file that defines additional attributes and relationships
+            required:
+            - '@type'
+          - type: object
+            description: ApplicationOwnerRelatedIndividual represents an Individual that has a role within the ApplicationOwner, in the Open Gateway context. Typically an employee of the company.
+            properties:
+              familyName:
+                type: string
+                description: Contains the non-chosen or inherited name. Also known as last name in the Western context
+              givenName:
+                type: string
+                description: First name of the individual
+              contactMedium:
+                type: array
+                items:
+                  allOf:
+                  - $ref: '#/$defs/Extensible'
+                  - id:
+                      type: string
+                      description: Identifier for this contact medium.
+                    preferred:
+                      type: boolean
+                      description: If true, indicates that is the preferred contact medium
+                    contactType:
+                      type: string
+                      description: Type of the contact medium to qualify it like pro email / personal email. This is not used to define the contact medium used.
+                    validFor:
+                      $ref: '#/$defs/TimePeriod'
+                description: List of means for contacting the party, e.g. mobile phone, email address
+        localRepresentative:
+          type: array
+          items:
+            allOf:
+            - '@type':
+                type: string
+                description: When sub-classing, this defines the sub-class Extensible name
+              '@baseType':
+                type: string
+                description: When sub-classing, this defines the super-class
+              '@schemaLocation':
+                type: string
+                description: A URI to a JSON-Schema file that defines additional attributes and relationships
+            - countryCode:
+                allOf:
+                - $ref: '#/$defs/Extensible'
+                - type: object
+                  description: The corresponding identification of the resource in different standard, regulatory definitions. The standard specification identifier (e.g., ISO 3166-1 Alpha-2) and the corresponding value (e.g., BE) relevant to a particular resource.
+                  properties:
+                    value:
+                      type: string
+                      description: The value of the resource in the ISO 3166-1 Alpha 2 standard
+                      pattern: '[A-Z]{2}'
+                      examples:
+                      - GB
+              representative:
+                allOf:
+                - $ref: '#/$defs/Extensible'
+                - type: object
+                  description: ApplicationOwnerRelatedIndividual represents an Individual that has a role within the ApplicationOwner, in the Open Gateway context. Typically an employee of the company.
+                  properties:
+                    familyName:
+                      type: string
+                      description: Contains the non-chosen or inherited name. Also known as last name in the Western context
+                    givenName:
+                      type: string
+                      description: First name of the individual
+                    contactMedium:
+                      type: array
+                      items: {}
+                      description: List of means for contacting the party, e.g. mobile phone, email address
+          description: Represents a Party representing the Organization within a geographic localization.
+        dataProtectionOfficer:
+          type: object
+          description: Schema that permits to identify an Individual or an Organisation in the Open Gateway context.
+          anyOf:
+          - allOf:
+            - $ref: '#/$defs/Extensible'
+            - familyName:
+                type: string
+                description: Contains the non-chosen or inherited name. Also known as last name in the Western context
+              givenName:
+                type: string
+                description: First name of the individual
+              contactMedium:
+                type: array
+                items:
+                  $ref: '#/$defs/ContactMedium'
+                description: List of means for contacting the party, e.g. mobile phone, email address
+          - allOf:
+            - $ref: '#/$defs/Extensible'
+            - name:
+                type: string
+                description: Organization name (department name for example)
+              contactMedium:
+                type: array
+                items:
+                  $ref: '#/$defs/ContactMedium'
+                description: List of means for contacting the party, e.g. mobile phone, email address
+              organizationType:
+                $ref: '#/$defs/DpvOrganizationType'
+        privacyManager:
+          type: object
+          description: Schema that permits to identify an Individual or an Organisation in the Open Gateway context.
+          anyOf:
+          - allOf:
+            - $ref: '#/$defs/Extensible'
+            - familyName:
+                type: string
+                description: Contains the non-chosen or inherited name. Also known as last name in the Western context
+              givenName:
+                type: string
+                description: First name of the individual
+              contactMedium:
+                type: array
+                items:
+                  $ref: '#/$defs/ContactMedium'
+                description: List of means for contacting the party, e.g. mobile phone, email address
+          - allOf:
+            - $ref: '#/$defs/Extensible'
+            - name:
+                type: string
+                description: Organization name (department name for example)
+              contactMedium:
+                type: array
+                items:
+                  $ref: '#/$defs/ContactMedium'
+                description: List of means for contacting the party, e.g. mobile phone, email address
+              organizationType:
+                $ref: '#/$defs/DpvOrganizationType'
+        registeredGeographicAddress:
+          allOf:
+          - type: object
+            description: Base Extensible schema for use in TMForum Open-APIs - When used for in a schema it means that the Entity described by the schema MUST be extended with the @type
+            properties:
+              '@type':
+                type: string
+                description: When sub-classing, this defines the sub-class Extensible name
+              '@baseType':
+                type: string
+                description: When sub-classing, this defines the super-class
+              '@schemaLocation':
+                type: string
+                description: A URI to a JSON-Schema file that defines additional attributes and relationships
+            required:
+            - '@type'
+          - type: object
+            description: 'Structured textual way of describing how to find a Property in an urban area (country properties are often defined differently). Note : Address corresponds to SID UrbanPropertyAddress'
+            properties:
+              streetNr:
+                type: string
+                description: Number identifying a specific property on a public street.
+              streetName:
+                type: string
+                description: Name of the street
+              locality:
+                type: string
+                description: An area of defined or undefined boundaries within a local authority or other legislatively defined area, usually rural or semi rural in nature, or a suburb, a bounded locality within a city, town or shire principally of urban character
+              city:
+                type: string
+                description: City that the address is in
+              stateOrProvince:
+                type: string
+                description: the State or Province that the address is in
+              countryCode:
+                allOf:
+                - $ref: '#/$defs/Extensible'
+                - type: object
+                  description: The corresponding identification of the resource in different standard, regulatory definitions. The standard specification identifier (e.g., ISO 3166-1 Alpha-2) and the corresponding value (e.g., BE) relevant to a particular resource.
+                  properties:
+                    value:
+                      type: string
+                      description: The value of the resource in the ISO 3166-1 Alpha 2 standard
+                      pattern: '[A-Z]{2}'
+                      examples:
+                      - GB
+              postcode:
+                type: string
+                description: descriptor for a postal delivery area, used to speed and simplify the delivery of mail (also know as zipcode)
+              geographicSubAddress:
+                allOf:
+                - $ref: '#/$defs/Extensible'
+                - type: object
+                  description: Representation of a GeographicSubAddress. It is used for addressing within a property in an urban area (country properties are often defined differently). It may refer to a building, a building cluster, or a floor of a multistory building.
+                  properties:
+                    buildingName:
+                      type: string
+                      description: allows for buildings that have well-known names
+                    levelNumber:
+                      type: string
+                      description: used where a level type may be repeated e.g. BASEMENT 1, BASEMENT 2
+                    levelType:
+                      type: string
+                      description: describes level types within a building
+                    privateStreetName:
+                      type: string
+                      description: private streets internal to a property (e.g. a university) may have internal names that are not recorded by the land title office.
+                    privateStreetNumber:
+                      type: string
+                      description: private streets numbers internal to a private street
+        taxNumber:
+          type: string
+          description: Tax number of the Organization in the country
+        privacyPolicyURL:
+          type: string
+          description: Url to privacy policy.
+      description: Application Organization represents a group of people identified by shared interests or purpose. Examples include business, department and enterprise. Because of the complex nature of many businesses, both organizations and organization units are represented by the same data. It's a specialization of Party in the Open Gateway context.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF931_OpenGatewayOnboardingAndOrderingComponentSuite/blob/v5.2.1/TMF931-Open_Gateway_Operate_API_Onboarding_and_Ordering-v5.2.1.oas.yaml#/components/schemas/ApplicationOwner/properties/engagedParty
+    channelPartner:
+      type: string
+      format: uri
+      description: Party role reference. A party role represents the part played by a party in a given context. In TMF this is a PartyRoleRef object; here the NGSI-LD id of the referenced PartyRole entity (urn:ngsi-ld:PartyRole:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF931_OpenGatewayOnboardingAndOrderingComponentSuite/blob/v5.2.1/TMF931-Open_Gateway_Operate_API_Onboarding_and_Ordering-v5.2.1.oas.yaml#/components/schemas/ApplicationOwner/properties/channelPartner
+    approvalStatus:
+      enum:
+      - pendingApproval
+      - approved
+      - rejected
+      type: string
+      description: Valid values for an ApprovalStatus in the context of an approval process.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF931_OpenGatewayOnboardingAndOrderingComponentSuite/blob/v5.2.1/TMF931-Open_Gateway_Operate_API_Onboarding_and_Ordering-v5.2.1.oas.yaml#/components/schemas/ApplicationOwner/properties/approvalStatus
+    approvalStatusReason:
+      type: string
+      description: The reason why the approval status changed.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF931_OpenGatewayOnboardingAndOrderingComponentSuite/blob/v5.2.1/TMF931-Open_Gateway_Operate_API_Onboarding_and_Ordering-v5.2.1.oas.yaml#/components/schemas/ApplicationOwner/properties/approvalStatusReason
+    status:
+      enum:
+      - active
+      - inactive
+      type: string
+      description: Used to track the lifecycle status of the ApplicationOwner in Channel Partner IT. So this attribute is allowed to be contributed by the Channel Partner and patchable.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF931_OpenGatewayOnboardingAndOrderingComponentSuite/blob/v5.2.1/TMF931-Open_Gateway_Operate_API_Onboarding_and_Ordering-v5.2.1.oas.yaml#/components/schemas/ApplicationOwner/properties/status
+    statusReason:
+      type: string
+      description: A string providing an explanation on the value of the Status lifecycle. For instance if the Status is Rejected, statusReason will provide the reason for rejection.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF931_OpenGatewayOnboardingAndOrderingComponentSuite/blob/v5.2.1/TMF931-Open_Gateway_Operate_API_Onboarding_and_Ordering-v5.2.1.oas.yaml#/components/schemas/ApplicationOwner/properties/statusReason
+    validFor:
+      type: object
+      description: A period of time, either as a deadline (endDateTime only) a startDateTime only, or both
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF931_OpenGatewayOnboardingAndOrderingComponentSuite/blob/v5.2.1/TMF931-Open_Gateway_Operate_API_Onboarding_and_Ordering-v5.2.1.oas.yaml#/components/schemas/ApplicationOwner/properties/validFor
+      properties:
+        startDateTime:
+          description: Start of the time period, using IETC-RFC-3339 format
+          type: string
+          format: date-time
+          examples:
+          - '1985-04-12T23:20:50.52Z'
+        endDateTime:
+          description: End of the time period, using IETC-RFC-3339 format
+          type: string
+          format: date-time
+          examples:
+          - '1985-04-12T23:20:50.52Z'
+    creationDate:
+      type: string
+      format: date-time
+      description: Date and time when the ApplicationOwner was created
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF931_OpenGatewayOnboardingAndOrderingComponentSuite/blob/v5.2.1/TMF931-Open_Gateway_Operate_API_Onboarding_and_Ordering-v5.2.1.oas.yaml#/components/schemas/ApplicationOwner/properties/creationDate
+  type: object
+  description: Application Owner represents the role played by the organization that owns an Application that can consume API products. It's a specialization of a PartyRole in the Open Gateway context. (TM Forum TMF931 Open Gateway Operate API Onboarding and Ordering 5.2.1, OpenAPI component ApplicationOwner; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - tmfType
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/ApplicationOwner/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

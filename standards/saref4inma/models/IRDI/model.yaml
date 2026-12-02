@@ -1,0 +1,57 @@
+IRDI:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - IRDI
+      description: NGSI-LD Entity type. It must be equal to 'IRDI'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasIRDIValue:
+      type: string
+      description: The value of the IRDI as a string, e.g. '0173-1#02-AAO677#002' (eCl@ss format).
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4inma/hasIRDIValue
+  type: object
+  description: https://saref.etsi.org/saref4inma/IRDI . International Registration Data Identifier (IRDI), based on the international standards ISO/IEC 11179-6, ISO 29002 and ISO 6532, used in eCl@ss and the Asset Administration Shell as a unique identifier. Subclass of s4inma:ID per the SAREF4INMA ontology; the generic hasIDValue property is inherited from ID and documented there (this class uses the equivalent, more specific hasIRDIValue property instead, which is declared in the ontology as a sub-property of hasIDValue).
+  required:
+  - id
+  - type
+  - hasIRDIValue
+  x-version: 0.0.1
+  x-model-tags: SAREF4INMA,Identifier,Manufacturing
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4inma/models/IRDI/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4inma
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,74 @@
+OperationModeElement:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - OperationModeElement
+      description: NGSI-LD Entity type. It must be equal to 'OperationModeElement'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    fillRate:
+      type: string
+      format: uri
+      description: Indicates the change in fill_level per second. The lower_boundary of the NumberRange is associated with an operation_mode_factor of 0, the upper_boundary is associated with an operation_mode_factor of 1. Relationship to NumberRange.
+      x-ngsi:
+        type: Relationship
+    hasFillLevelRange:
+      type: string
+      format: uri
+      description: The range of the fill level for which this FRBC.OperationModeElement applies. If this concept is applied on a Storage it indicated the range in which a storage should remain. Relationship to NumberRange.
+      x-ngsi:
+        type: Relationship
+    hasPowerRange:
+      type: string
+      format: uri
+      description: The power produced or consumed by this operation mode. The start of each PowerRange is associated with an operation_mode_factor of 0, the end is associated with an operation_mode_factor of 1. In the array there must be at least one PowerRange, and at most one PowerRange per Commodity. Relationship to PowerRange.
+      x-ngsi:
+        type: Relationship
+    hasRunningCosts:
+      type: string
+      format: uri
+      description: Additional costs per second (e.g. wear, services) associated with this operation mode in the currency defined by the ResourceManagerDetails , excluding the commodity cost. The range is expressing uncertainty and is not linked to the operation_mode_factor. Relationship to NumberRange.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: https://saref.etsi.org/saref4ener/OperationModeElement. Operation Mode Elements of a Fill Rate Based Control Subclass of Thing (http://www.w3.org/2002/07/owl#Thing, not itself translated in this candidate).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENER,OperationModeFillRate
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4ener/models/OperationModeElement/schema.json
+  x-license-url: https://spdx.org/licenses/BSD-3-Clause.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

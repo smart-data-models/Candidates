@@ -1,0 +1,345 @@
+AssayResult:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity.
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - AssayResult
+      description: NGSI-LD Entity type. It must be equal to 'AssayResult'
+      x-ngsi:
+        type: Property
+    name:
+      type: string
+      description: The name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    description:
+      type: string
+      description: A description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    afoClass:
+      type: array
+      minItems: 1
+      uniqueItems: true
+      items:
+        type: string
+        enum:
+        - analysis assay result
+        - assay result
+        - bulk density
+        - calibration curve
+        - capillary electrophoresis result
+        - chemical map
+        - chromatogram
+        - chromatography result
+        - code scan result
+        - dissolved amount
+        - distribution
+        - fingerprint
+        - microplate reader measurement result
+        - nuclear magnetic resonance result
+        - nuclear magnetic resonance spectroscopy result
+        - nuclear magnetic resonance spectrum
+        - overlay of scans
+        - particle sizing result
+        - standard measured value
+        - temperature measurement result
+        - titration curve
+        - titration result
+        - trend
+        - weighing result
+      description: 'Not an AFO term (Smart Data Models addition): the AFO classes this entity is an instance of, given by their skos:prefLabel, verbatim. Stands for rdf:type; covers the 24 classes of the AFO REC/2026/09 ''assay result'' branch (the root class and all its subclasses, including classes defined by owl:equivalentClass).'
+      x-ngsi:
+        type: Property
+    assayDataIdentifier:
+      type: string
+      description: 'AFO class ''assay data identifier'': An assay data identifier is an identifier that identifies some assay data. Assay data is a description of an assay containing parameters and results of the assay and metadata about the assay. [Allotrope] Flattened: the AFO facet individual is replaced by its literal value, as in the Allotrope Simple Model (ASM) JSON.'
+      x-ngsi:
+        type: Property
+        model: http://purl.allotrope.org/ontologies/result#AFR_0002019
+    measurementTime:
+      type: string
+      description: 'AFO class ''measurement time'': The date/time of the measurement. [Allotrope] Flattened: the AFO facet individual is replaced by its literal value, as in the Allotrope Simple Model (ASM) JSON.'
+      x-ngsi:
+        type: Property
+        model: http://purl.allotrope.org/ontologies/result#AFR_0000952
+      format: date-time
+    hasFacet:
+      type: array
+      items:
+        type: object
+        properties:
+          quantity:
+            type: string
+            enum:
+            - abrasion cycle count
+            - abrasion weight
+            - absolute intensity
+            - absolute water content
+            - absorbance
+            - ambient humidity
+            - ambient pressure
+            - ambient temperature
+            - amount of substance
+            - analyte molar ratio
+            - angle
+            - angle of optical rotation
+            - angular velocity
+            - area
+            - attenuation coefficient
+            - biological potency
+            - bulb volume
+            - bulk volume
+            - cell path length
+            - circularity
+            - coefficient of determination
+            - compartment temperature
+            - concentration
+            - container diameter
+            - container height
+            - count
+            - count fraction
+            - cumulative count
+            - cycle count
+            - degassed sample weight
+            - deviation
+            - diameter
+            - dielectric polarization
+            - differential count
+            - dilution factor
+            - dilution volume
+            - dispensed volume
+            - dispensing duration
+            - duration
+            - eccentricity
+            - elapsed time
+            - elapsed volume
+            - electric charge
+            - electric conductance
+            - electric conductivity
+            - electric current
+            - electric impedance
+            - electric resistance
+            - electric resistivity
+            - end height
+            - energy (datum)
+            - enthalpy
+            - enthalpy of fusion
+            - enthalpy of sublimation
+            - enthalpy of vaporization
+            - equilibration time
+            - fill depth
+            - flow rate
+            - flow ratio
+            - fluorescence
+            - force
+            - frequency
+            - gap length
+            - hardness
+            - heat capacity
+            - heat flow
+            - heat transfer coefficient
+            - height
+            - humidity
+            - image height
+            - image width
+            - incident radiation angle
+            - inner diameter
+            - intensity
+            - length
+            - linear velocity
+            - luminescence
+            - mass
+            - mass attenuation coefficient
+            - mass change
+            - mass change rate
+            - mass concentration
+            - mass fraction
+            - match quality index
+            - measurement chamber free space volume
+            - molar attenuation coefficient
+            - molar concentration
+            - molar enthalpy of fusion
+            - molar enthalpy of sublimation
+            - molar enthalpy of vaporization
+            - molar mass
+            - molecular mass
+            - negative partition count
+            - number concentration
+            - osmolality
+            - partial pressure
+            - particle size
+            - path length
+            - pCO2
+            - peak analyte amount
+            - pH
+            - pharmaceutical strength
+            - pixel count
+            - plate heater temperature
+            - plate temperature
+            - plate well count
+            - pO2
+            - polarity
+            - polymer length
+            - population proportion
+            - pore diameter
+            - porosity
+            - position count
+            - positive partition count
+            - power
+            - pressure
+            - probe volume
+            - process quantification facet
+            - protein attenuation coefficient
+            - purity
+            - quality quantification facet
+            - quantification facet
+            - quantity
+            - quantity value
+            - radius
+            - rate
+            - ratio quantification facet
+            - reaction duration
+            - reference material weight
+            - reflectance
+            - refractive index
+            - relative abundance
+            - relative humidity
+            - relative intensity
+            - relative permittivity
+            - relative response
+            - reservoir temperature
+            - resonance
+            - rotational speed
+            - sample temperature
+            - sample thickness
+            - sample weight
+            - sample width
+            - sampling time
+            - saturation vapor pressure
+            - size (datum)
+            - solvent reservoir temperature
+            - specific enthalpy of fusion
+            - specific enthalpy of sublimation
+            - specific enthalpy of vaporization
+            - specific heat capacity
+            - specific rotation
+            - specific surface area
+            - start height
+            - start volume
+            - strain
+            - stress
+            - temperature
+            - temperature rate
+            - thermal conductance
+            - thermal conductivity
+            - thickness
+            - torque
+            - total partition count
+            - transmittance
+            - velocity
+            - viscosity
+            - voltage
+            - volume
+            - volume concentration
+            - volume fraction
+            - water mass concentration
+            - water mass fraction
+            - wavelength
+            - wavenumber
+            - weight loss
+            - well volume
+            - width
+            - Young modulus
+            description: The AFO quantification facet class this value is an instance of, given by its skos:prefLabel, verbatim (e.g. 'mass', 'mass concentration', 'flow rate', 'sample weight'). 179 classes of the AFO REC/2026/09 'quantification facet' branch.
+            x-ngsi:
+              type: Property
+              model: http://purl.allotrope.org/ontologies/result#AFR_0001101
+          numericValue:
+            type: number
+            description: 'QUDT ''has numeric value'': the number of the quantity value, in the given unit.'
+            x-ngsi:
+              type: Property
+              model: http://qudt.org/schema/qudt#numericValue
+          unit:
+            type: string
+            format: uri
+            description: 'QUDT ''has unit'': IRI of the unit of measure, from the QUDT 1.1 unit vocabulary (http://qudt.org/vocab/unit#...) or the Allotrope QUDT extension (http://purl.allotrope.org/ontology/qudt-ext/unit#...), both distributed with AFO (qudt-ext REC/2026/09, 867 units), e.g. http://qudt.org/vocab/unit#DegreeCelsius.'
+            x-ngsi:
+              type: Property
+              model: http://qudt.org/schema/qudt#unit
+          standardUncertainty:
+            type: number
+            description: The standard uncertainty of a quantity is the estimated standard deviation of the mean taken from a series of measurements. [QUDT] Same unit as numericValue.
+            x-ngsi:
+              type: Property
+              model: http://qudt.org/schema/qudt#standardUncertainty
+        required:
+        - quantity
+        - numericValue
+        - unit
+      description: 'AFO ''has facet'': Relation between an information content entity and some part of it called a facet that is covers some general aspect of information context. [Allotrope] Flattened: in AFO the bearer is quantified by a quantity value (qudt:QuantityValue, typed with an AFO quantification facet class) that has a numeric value and a unit; here each item gives that class (quantity), numericValue, unit and optionally standardUncertainty. Holds the reported quantity values of the result.'
+      x-ngsi:
+        type: Property
+        model: http://purl.allotrope.org/ontologies/property#AFX_0002803
+    dataOutputOf:
+      type: string
+      format: uri
+      description: 'AFO ''data output of'': Inverse of ''has data output''. [Allotrope] Points to the PlannedProcess entity that produced this result.'
+      x-ngsi:
+        type: Relationship
+        model: http://purl.allotrope.org/ontologies/property#AFX_0002734
+    isAbout:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'AFO ''is about'': (No skos:definition in AFO; skos:example: This document is about information artifacts and their representations. [IAO]) Points to the PortionOfMaterial entities (samples) the result is about.'
+      x-ngsi:
+        type: Relationship
+        model: http://purl.obolibrary.org/obo/IAO_0000136
+  type: object
+  description: The AFO definition of 'assay result' is derived from IUPAC terminology (dct:license iupac-license, 'Reproduced by permission of IUPAC') and is not reproduced here; see the source IRI. (AFO REC/2026/09 class 'assay result', http://purl.allotrope.org/ontologies/result#AFR_0000207. The entity type is the PascalCase form of the AFO skos:prefLabel; attribute names are the camelCase form of the prefLabels of the AFO relations and facet classes they stand for.)
+  required:
+  - id
+  - type
+  - afoClass
+  - hasFacet
+  x-version: 0.0.1
+  x-model-tags: AFO,Allotrope,Laboratory,Assay,Result,Measurement
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/allotrope-foundation-ontologies/models/AssayResult/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,74 @@
+NetworkConnectivityServiceOffering:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - NetworkConnectivityServiceOffering
+      description: NGSI-LD Entity type. It must be equal to 'NetworkConnectivityServiceOffering'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    serviceType:
+      type: string
+      enum:
+      - virtual
+      - bare-metal
+      - mixed
+      description: Type of Service Offering.
+      x-ngsi:
+        type: Property
+    publicIpAddressProvisioning:
+      type: string
+      description: 'Defines how public IP addresses are provided (e.g. Floating: floating IPs are supported). Controlled-vocabulary value (PublicIpAddressProvisioningTypes), enumeration not resolved in this pass.'
+      x-ngsi:
+        type: Property
+    ipVersion:
+      type: string
+      description: 'Version of IP address supported (IPv4: only IPv4 addresses are supported; IPv6: both IPv4 and IPv6 are supported). Controlled-vocabulary value (IpVersionTypes), enumeration not resolved in this pass.'
+      x-ngsi:
+        type: Property
+    tenantSeparation:
+      type: string
+      description: 'How compute resources of different tenants are separated. Default value: hw-virtualized. Controlled-vocabulary value (TenantSeparation), enumeration not resolved in this pass.'
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://w3id.org/gaia-x/2.1.11#class/NetworkConnectivityServiceOffering. Network-level connectivity service offering (no formal definition provided by the source ontology beyond its class hierarchy position). Subclass of ConnectivityServiceOffering per the Gaia-X ontology; inherited properties are documented on the ConnectivityServiceOffering model and not repeated here.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: GaiaX,Ontology,Network,ServiceOffering
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/gaiax-ontology-v2111/models/NetworkConnectivityServiceOffering/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/gaiax-ontology-v2111
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

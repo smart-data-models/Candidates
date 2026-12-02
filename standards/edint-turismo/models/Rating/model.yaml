@@ -1,0 +1,69 @@
+Rating:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Rating
+      description: NGSI-LD Entity type. It must be equal to 'Rating'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    ratingUnit:
+      type: string
+      description: Unit associated to the rating of a resource, service or organisation, e.g. 'stars' for a hotel star rating (estur:ratingUnit).
+      x-ngsi:
+        type: Property
+    ratingValue:
+      type: string
+      description: Value associated to the rating, e.g. '3' for a 3-star rating (estur:ratingValue).
+      x-ngsi:
+        type: Property
+  type: object
+  description: 'A rating of a tourism resource, service or organisation (estur:Rating, SEGITTUR Core Tourism Ontology). NOTE: the source ontology''s own SHACL shapes define a different, incompatible field set for Rating (bookingValue/googleReviewValue/tripAdvisorValue as floats, plus a flat ''stars'' integer directly on Hotel) that does not match either the OWL property definitions or any real example data found. This candidate follows ratingUnit/ratingValue because that is what the real, published open-data examples (and the OWL definitions) actually use — check with SEGITTUR before assuming either naming scheme is final.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: EDINT,SEGITTUR,Tourism
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/edint-turismo/models/Rating/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-SA-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

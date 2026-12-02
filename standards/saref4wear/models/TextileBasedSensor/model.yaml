@@ -1,0 +1,55 @@
+TextileBasedSensor:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - TextileBasedSensor
+      description: NGSI-LD Entity type. It must be equal to 'TextileBasedSensor'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    measurementType:
+      type: string
+      description: Open-vocabulary kind of measurement this textile-integrated sensor performs, e.g. 'ECG', 'strain', 'skinTemperature'.
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4wear/TextileBasedSensor. A sensor directly integrated into a textile artifact (ETSI TS 103 410-9 clause 4.2.7). Subclass of saref:Sensor per the SAREF4WEAR ontology. The SAREF4WEAR ontology defines this class only as the range of an object property (it declares no own datatype property); the attributes below are reasonable, minimal descriptive fields added for a usable candidate model and are not themselves drawn from explicit ontology axioms.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4WEAR,Wearables,Hardware,SmartTextiles
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4wear/models/TextileBasedSensor/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4wear
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

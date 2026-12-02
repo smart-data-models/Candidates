@@ -1,0 +1,219 @@
+VulnerableRoadUser:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - VulnerableRoadUser
+      description: NGSI-LD Entity type. It must be equal to 'VulnerableRoadUser'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: Description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    location:
+      type: object
+      description: Geojson reference to the item. WGS84 position, modeling s4auto:Position / s4auto:GeoPosition.
+      x-ngsi:
+        type: GeoProperty
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+        coordinates:
+          type: array
+          minItems: 2
+          items:
+            type: number
+          description: Coordinates of the Point, in WGS84 [longitude, latitude] order.
+          x-ngsi:
+            type: Property
+      required:
+      - type
+      - coordinates
+    heading:
+      type: number
+      description: Orientation of the horizontal velocity vector (s4auto:Heading), in degrees.
+      x-ngsi:
+        type: Property
+    speed:
+      type: number
+      description: Magnitude of the velocity vector (s4auto:Velocity3d), in m/s.
+      x-ngsi:
+        type: Property
+    vruProfile:
+      type: string
+      enum:
+      - pedestrian
+      - bicyclistAndLightVruVehicle
+      - motorcyclist
+      - animal
+      description: VRU profile (s4auto:VulnerableRoadUser_*).
+      x-ngsi:
+        type: Property
+    vruSubProfile:
+      type: string
+      enum:
+      - ordinary-pedestrian
+      - road-worker
+      - first-responder
+      - bicyclist
+      - e-scooter
+      - horse-and-rider
+      - pedelec
+      - personal-transporter
+      - rollerskater
+      - speed-pedelec
+      - wheelchair-user
+      - moped
+      - motorcycle
+      - motorcycle-and-sidecar-left
+      - motorcycle-and-sidecar-right
+      - farm-animal
+      - service-animal
+      - wild-animal
+      description: Narrower VRU sub-profile, where applicable (s4auto:VulnerableRoadUser_<Profile>_*).
+      x-ngsi:
+        type: Property
+    trajectoryInterceptionProbability:
+      type: number
+      description: Probability (%) that the observer's trajectory intercepts with the trajectory of this VRU (s4auto:TrajectoryInterceptionProbability).
+      x-ngsi:
+        type: Property
+    vruDeviceUsage:
+      type: string
+      enum:
+      - idle
+      - listeningToAudio
+      - typing
+      - calling
+      - playingGames
+      - reading
+      - viewing
+      description: Usage condition of the VRU's device (s4auto:VruDeviceUsage).
+      x-ngsi:
+        type: Property
+    vruEnvironment:
+      type: string
+      enum:
+      - intersectionCrossing
+      - zebraCrossing
+      - sidewalk
+      - onVehicleRoad
+      - protectedGeographicArea
+      description: Environment condition the VRU is in (s4auto:VruEnvironment).
+      x-ngsi:
+        type: Property
+    vruSpecificExteriorLights:
+      type: object
+      properties:
+        backFlashLight:
+          type: boolean
+          description: s4auto:VruSpecificExteriorLights_backFlashLight
+        helmetLight:
+          type: boolean
+          description: s4auto:VruSpecificExteriorLights_helmetLight
+        armLight:
+          type: boolean
+          description: s4auto:VruSpecificExteriorLights_armLight
+        legLight:
+          type: boolean
+          description: s4auto:VruSpecificExteriorLights_legLight
+        wheelLight:
+          type: boolean
+          description: s4auto:VruSpecificExteriorLights_wheelLight
+      description: Status of the VRU's exterior light switches (s4auto:VruSpecificExteriorLights).
+      x-ngsi:
+        type: Property
+    vruMovementControl:
+      type: string
+      enum:
+      - braking
+      - hardBraking
+      - stopPedaling
+      - brakingAndStopPedaling
+      - hardBrakingAndStopPedaling
+      - noReaction
+      description: Status of the human control a VRU is exerting over their VRU vehicle (s4auto:VruMovementControl).
+      x-ngsi:
+        type: Property
+    vruSizeClass:
+      type: string
+      enum:
+      - low
+      - medium
+      - high
+      description: Approximate size class of the VRU, including any VRU vehicle used (s4auto:VruSizeClass).
+      x-ngsi:
+        type: Property
+    cluster:
+      type: string
+      format: uri
+      description: The VRUCluster this VRU is currently a member of, if any.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'Archetype of vulnerable road users: non-motorized road users as well as users of VRU vehicles (L-class vehicles, e.g. mopeds or motorcycles) participating in road traffic (s4auto:VulnerableRoadUser, subclass of s4auto:TrafficParticipant).'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4AUTO,Transportation,ConnectedAndAutomatedVehicles,ITS
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4auto/models/VulnerableRoadUser/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4auto
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

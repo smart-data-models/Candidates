@@ -1,0 +1,62 @@
+Incentive:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Incentive
+      description: NGSI-LD Entity type. It must be equal to 'Incentive'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasLowerBoundary:
+      type: string
+      format: uri
+      description: This property relates an IncentiveTableBoundary to the datapoint describing its lower boundary or starting point at which this boundary becomes active. Relationship to DataPoint.
+      x-ngsi:
+        type: Relationship
+    hasUpperBoundary:
+      type: string
+      format: uri
+      description: This property relates a boundary to its upper boundary or the value at which this incentive becomes inactive. This value is optional, because the upper boundary can be inferred from the lower boundary of the next boundary. Relationship to DataPoint.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: https://saref.etsi.org/saref4ener/Incentive. An Incentive indicates the intersection of a tier with a slot. In this particular combination of slot and tier there are a particular costs to draw this type of energy. For example, drawing power from the grid costs 0.30 euro per kilowatthour during the afternoon, but will only be activated from a lower boundary of 3000W. Subclass of DataPoint per the SAREF4ENER ontology; inherited properties are documented on the DataPoint model and not repeated here.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENER,IncentiveTable
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4ener/models/Incentive/schema.json
+  x-license-url: https://spdx.org/licenses/BSD-3-Clause.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

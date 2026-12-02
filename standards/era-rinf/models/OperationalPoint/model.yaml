@@ -1,0 +1,258 @@
+OperationalPoint:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - OperationalPoint
+      description: NGSI-LD Entity type. It must be equal to 'OperationalPoint'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    digitalSchematicOverview:
+      type: string
+      description: 'Diagrammatic representation of the operational point in Well Known Text polyline (RINF register parameter index: 1.2.0.0.0.7.2)'
+      x-ngsi:
+        type: Property
+    hasSchematicOverviewOPDigitalForm:
+      type: boolean
+      description: 'The existence of a schematic overview of the operational point in digital form. (RINF register parameter index: 1.2.0.0.0.7)'
+      x-ngsi:
+        type: Property
+    localRulesOrRestrictions:
+      type: boolean
+      description: 'Existence of rules and restrictions of a strictly local nature (RINF register parameter index: 1.1.1.4.1, 1.2.3.1)'
+      x-ngsi:
+        type: Property
+    localRulesOrRestrictionsDoc:
+      type: string
+      format: uri
+      description: 'Electronic document available from the IM stored by the Agency providing additional information. (RINF register parameter index: 1.1.1.4.2, 1.2.3.2)'
+      x-ngsi:
+        type: Relationship
+    opName:
+      type: string
+      description: 'Name normally related to the town or village or to traffic control purpose. (RINF register parameter index: 1.2.0.0.0.1)'
+      x-ngsi:
+        type: Property
+    opType:
+      type: string
+      format: uri
+      description: 'Type of facility in relation to the dominating operational functions. (RINF register parameter index: 1.2.0.0.0.4) Controlled-vocabulary value: IRI of a skos:Concept from ERA''s ''Operational Point Types'' SKOS concept scheme (http://data.europa.eu/949/concepts/op-types/OperationalPointTypes), 15 concepts, enumerated below from era-skos.'
+      x-ngsi:
+        type: Property
+      enum:
+      - http://data.europa.eu/949/concepts/op-types/10
+      - http://data.europa.eu/949/concepts/op-types/100
+      - http://data.europa.eu/949/concepts/op-types/110
+      - http://data.europa.eu/949/concepts/op-types/120
+      - http://data.europa.eu/949/concepts/op-types/130
+      - http://data.europa.eu/949/concepts/op-types/140
+      - http://data.europa.eu/949/concepts/op-types/150
+      - http://data.europa.eu/949/concepts/op-types/20
+      - http://data.europa.eu/949/concepts/op-types/30
+      - http://data.europa.eu/949/concepts/op-types/40
+      - http://data.europa.eu/949/concepts/op-types/50
+      - http://data.europa.eu/949/concepts/op-types/60
+      - http://data.europa.eu/949/concepts/op-types/70
+      - http://data.europa.eu/949/concepts/op-types/80
+      - http://data.europa.eu/949/concepts/op-types/90
+    opTypeGaugeChangeover:
+      type: string
+      description: 'Type of track gauge changeover facility. (RINF register parameter index: 1.2.0.0.0.4.1)'
+      x-ngsi:
+        type: Property
+    referenceBorderPoint:
+      type: string
+      format: uri
+      description: Relates an operational point that is a border point with an instance of the list of reference border points that are specified in the RINF Application Guide.
+      x-ngsi:
+        type: Relationship
+    schematicOverviewOP:
+      type: string
+      format: uri
+      description: 'Document providing the schematic overview of the operational point (RINF register parameter index: 1.2.0.0.0.7.1)'
+      x-ngsi:
+        type: Property
+    uopid:
+      type: string
+      description: 'Code composed of country code and alphanumeric operational point code. (RINF register parameter index: 1.2.0.0.0.2)'
+      x-ngsi:
+        type: Property
+    belongsTo:
+      type: string
+      format: uri
+      description: Indicates that an infrastructure element belongs to a certain subset that contains common characteristics. Target type (CommonCharacteristicsSubset) is not published as its own SDM model in this RINF pass.
+      x-ngsi:
+        type: Relationship
+    canonicalURI:
+      type: string
+      description: |-
+        The canonical URI is defined for each instance of an Infrastructure element, e.g. section of line, operational point, track, tunnel, siding.
+        Objects of the infrastructure generated through RML mappings include (when provided) their validity start and end dates. With its identifier, plus all identifiers of its parent elements, and its validity dates, a hash URI is generated.
+        The canonical URI is the element's URI with its identifiers and without the validity dates. All of the hash URIs of an element point to its canonical URI.
+        Additionally, SoLs point to the canonical URIs of their start OP and end OP.
+      x-ngsi:
+        type: Property
+    exemptSpecialVehiclesFromATO:
+      type: boolean
+      description: Indicates whether special vehicles are exempted from the need to install ATO (Automatic Train Operation) for this infrastructure element.
+      x-ngsi:
+        type: Property
+    exemptSpecialVehiclesFromETCS:
+      type: boolean
+      description: Indicates whether special vehicles are exempted from the need to install ETCS (European Train Control System) for this infrastructure element.
+      x-ngsi:
+        type: Property
+    exemptSpecialVehiclesFromRMR:
+      type: boolean
+      description: Indicates whether special vehicles are exempted from the need to install RMR (Railway Mobile Radio) for this infrastructure element.
+      x-ngsi:
+        type: Property
+    hasPart:
+      type: array
+      items:
+        type: string
+        format: uri
+        description: |-
+          Indicates that an infrastructure element is composed of one or more other (distinct) infrastructure elements.
+          This property is used to represent part-whole relationships between infrastructure elements.
+          An element cannot be a part of itself.
+        x-ngsi:
+          type: Relationship
+      description: |-
+        Indicates that an infrastructure element is composed of one or more other (distinct) infrastructure elements.
+        This property is used to represent part-whole relationships between infrastructure elements.
+        An element cannot be a part of itself.
+      x-ngsi:
+        type: Relationship
+    hashSource:
+      type: string
+      description: This property indicates for each infrastructure element, the source, i.e. the identifier  or key that was input to the hash function in order to generate the hash value that is part of the hash URI.
+      x-ngsi:
+        type: Property
+    inCountry:
+      type: string
+      format: uri
+      description: 'Indicates the country in which an entity resides. Controlled-vocabulary value: IRI of a skos:Concept from the relevant ERA code list (see era-skos), not enumerated here as the source ontology leaves this range open.'
+      x-ngsi:
+        type: Property
+    infrastructureManager:
+      type: string
+      format: uri
+      description: Relates a subset with common characteristics with its IM, represented by an instance of organisation role that points to the infrastructure manager concept in the taxonomy.
+      x-ngsi:
+        type: Relationship
+    isPartOf:
+      type: array
+      items:
+        type: string
+        format: uri
+        description: |-
+          Indicates that an infrastructure element is a part of another (distinct) infrastructure element.
+          An element cannot be part of itself.
+          This property is the inverse of era:hasPart and represents the partial or whole-part relationship between infrastructure elements.
+        x-ngsi:
+          type: Relationship
+      description: |-
+        Indicates that an infrastructure element is a part of another (distinct) infrastructure element.
+        An element cannot be part of itself.
+        This property is the inverse of era:hasPart and represents the partial or whole-part relationship between infrastructure elements.
+      x-ngsi:
+        type: Relationship
+    netReference:
+      type: string
+      format: uri
+      description: The reference that a physical infrastructure element has it on the topology. It may be used to define the positioning or a representation as a point, line or area
+      x-ngsi:
+        type: Relationship
+    operatingLanguage:
+      type: string
+      format: uri
+      description: 'The language or languages used in daily operation by infrastructure manager and published in its Network Statement, for the communication of operational or safety related messages between the staff of the infrastructure manager and the railway undertaking. (RINF register parameter index: 1.1.0.0.1.2, 1.2.0.0.0.8) Controlled-vocabulary value: IRI of a skos:Concept from ERA''s ''Language'' SKOS concept scheme (http://publications.europa.eu/resource/authority/language), 26 concepts, enumerated below from era-skos.'
+      x-ngsi:
+        type: Property
+      enum:
+      - http://publications.europa.eu/resource/authority/language/BUL
+      - http://publications.europa.eu/resource/authority/language/CES
+      - http://publications.europa.eu/resource/authority/language/DAN
+      - http://publications.europa.eu/resource/authority/language/DEU
+      - http://publications.europa.eu/resource/authority/language/ELL
+      - http://publications.europa.eu/resource/authority/language/ENG
+      - http://publications.europa.eu/resource/authority/language/EST
+      - http://publications.europa.eu/resource/authority/language/FIN
+      - http://publications.europa.eu/resource/authority/language/FRA
+      - http://publications.europa.eu/resource/authority/language/GLE
+      - http://publications.europa.eu/resource/authority/language/HRV
+      - http://publications.europa.eu/resource/authority/language/HUN
+      - http://publications.europa.eu/resource/authority/language/ITA
+      - http://publications.europa.eu/resource/authority/language/LAV
+      - http://publications.europa.eu/resource/authority/language/LIT
+      - http://publications.europa.eu/resource/authority/language/MLT
+      - http://publications.europa.eu/resource/authority/language/NLD
+      - http://publications.europa.eu/resource/authority/language/NOR
+      - http://publications.europa.eu/resource/authority/language/POL
+      - http://publications.europa.eu/resource/authority/language/POR
+      - http://publications.europa.eu/resource/authority/language/RON
+      - http://publications.europa.eu/resource/authority/language/RUS
+      - http://publications.europa.eu/resource/authority/language/SLK
+      - http://publications.europa.eu/resource/authority/language/SLV
+      - http://publications.europa.eu/resource/authority/language/SPA
+      - http://publications.europa.eu/resource/authority/language/SWE
+    parameterApplicability:
+      type: string
+      format: uri
+      description: Relates an infrastructure element or a common characteristics subset with the applicability of a certain parameter. Target type (ParameterApplicability) is not published as its own SDM model in this RINF pass.
+      x-ngsi:
+        type: Relationship
+    primaryLocation:
+      type: string
+      format: uri
+      description: 'Primary location code developed for information exchange in accordance with the TSIs relating to the telematics applications subsystem. (RINF register parameter index: 1.2.0.0.0.3)'
+      x-ngsi:
+        type: Relationship
+    validity:
+      type: string
+      format: uri
+      description: Relates a feature with a temporal feature to indicate a validity period. Target type (TemporalFeature) is not published as its own SDM model in this RINF pass.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'Operational Point (era:OperationalPoint''s own definition, verbatim, in the source ontology): An operational point (OP) means any location for train service operations, where train services may begin and end or change route, and where passenger or freight services may be provided; operational point also means any location at boundaries between Member States or infrastructure managers. Inherits attributes from era:InfrastructureElement/era:Feature (inlined here rather than via schema $ref, per this repo''s convention).'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: ERA,RINF,Railway,Infrastructure
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/era-rinf/models/OperationalPoint/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/era-rinf
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

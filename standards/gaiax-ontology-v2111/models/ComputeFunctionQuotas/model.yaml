@@ -1,0 +1,96 @@
+ComputeFunctionQuotas:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ComputeFunctionQuotas
+      description: NGSI-LD Entity type. It must be equal to 'ComputeFunctionQuotas'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    functionMaximumNumber:
+      type: integer
+      description: Maximum number of functions that can be created.
+      x-ngsi:
+        type: Property
+    functionStorageLimit:
+      type: string
+      format: uri
+      description: Storage limit for deployed functions. Links to a MemorySize entity.
+      x-ngsi:
+        type: Relationship
+    functionTimeLimit:
+      type: string
+      format: uri
+      description: Maximum execution time for a function. Links to a Time entity.
+      x-ngsi:
+        type: Relationship
+    functionMemoryLimit:
+      type: string
+      format: uri
+      description: Maximum amount of memory usable by a function. Links to a MemorySize entity.
+      x-ngsi:
+        type: Relationship
+    functionSizeLimit:
+      type: string
+      format: uri
+      description: Maximum size of a deployed function. Links to a MemorySize entity.
+      x-ngsi:
+        type: Relationship
+    functionConcurrencyLimit:
+      type: integer
+      description: Maximum number of concurrent executions of a function.
+      x-ngsi:
+        type: Property
+    functionRequestSizeLimit:
+      type: string
+      format: uri
+      description: Maximum size for an incoming request (or triggering event) for a function. Links to a MemorySize entity.
+      x-ngsi:
+        type: Relationship
+    functionResponseSizeLimit:
+      type: string
+      format: uri
+      description: Maximum size for a function response. Links to a MemorySize entity.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: https://w3id.org/gaia-x/2.1.11#class/ComputeFunctionQuotas. Attributes describing quotas for compute functions.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: GaiaX,Ontology,Compute,FaaS
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/gaiax-ontology-v2111/models/ComputeFunctionQuotas/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/gaiax-ontology-v2111
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,108 @@
+Location:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Location
+      description: NGSI-LD Entity type. It must be equal to 'Location'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Human-readable label.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    address:
+      type: string
+      description: 'schema:address. Physical address of this location. Required: the SIMPLE ontology asserts a minimum-cardinality-1 restriction on this property for Location.'
+      x-ngsi:
+        type: Property
+    email:
+      type: string
+      format: email
+      description: 'schema:email. Contact email address for this location. Required: the SIMPLE ontology asserts a minimum-cardinality-1 restriction on this property for Location.'
+      x-ngsi:
+        type: Property
+    telephone:
+      type: string
+      description: 'schema:telephone. Contact telephone number for this location. Required: the SIMPLE ontology asserts a minimum-cardinality-1 restriction on this property for Location.'
+      x-ngsi:
+        type: Property
+    locode:
+      type: string
+      description: pi:locode (base ontology, domain schema:Place, subPropertyOf schema:identifier -- see the class-level note on the unconfirmed schema:Place lineage). The UN/LOCODE of this location, when it corresponds to a schema:City or schema:Country.
+      x-ngsi:
+        type: Property
+    hasLocationRole:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'pi:hasLocationRole (base ontology, domain schema:Place -- see the class-level note). The role(s) this location plays in the context of a logistics event. Range: LogisticRoles:LocationRoles, modeled in this repository''s separate simple-federated-logisticroles candidate.'
+      x-ngsi:
+        type: Relationship
+    geonamesReference:
+      type: string
+      format: uri
+      description: 'pi:geonamesReference (base ontology, domain schema:Place -- see the class-level note). Reference to a GeoNames feature corresponding to this location. Range: geonames:Feature (out of scope of this candidate).'
+      x-ngsi:
+        type: Relationship
+    containedInPlace:
+      type: string
+      format: uri
+      description: schema:containedInPlace (base ontology, domain schema:Place -- see the class-level note). The basic containment relation between this location and another place that contains it.
+      x-ngsi:
+        type: Relationship
+    containsPlace:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: schema:containsPlace (base ontology, domain schema:Place -- see the class-level note; inverse of containedInPlace). The basic containment relation between this location and other places it contains.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'A location with additional contact attributes as requested in the context of the Plataforma SIMPLE (simple-pi:Location, SIMPLE extension to the FEDeRATED Physical Infrastructure ontology). NOTE: the SIMPLE ontology declares this class as rdfs:subClassOf the base ontology''s pi:Location, but no class of that name exists anywhere in the base FEDeRATED PhysicalInfrastructure ontology (checked directly, including its last version before removal from the source repository) -- a dangling reference in the source document, not resolved by guesswork here. A handful of schema:Place-domain properties from the base ontology are still included below as optional, clearly-flagged additions, since SIMPLE''s own Location is explicitly location-typed and the base ontology''s own location-role/identifier properties target schema:Place -- but this is this candidate''s own inference, not something the source document itself asserts.'
+  required:
+  - id
+  - type
+  - address
+  - email
+  - telephone
+  x-version: 0.0.1
+  x-model-tags: FEDeRATED,SIMPLE,Logistics,PhysicalInfrastructure
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/simple-federated-physicalinfrastructure/models/Location/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/simple-federated-physicalinfrastructure
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

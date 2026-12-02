@@ -1,0 +1,69 @@
+AllowedLimitRange:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - AllowedLimitRange
+      description: NGSI-LD Entity type. It must be equal to 'AllowedLimitRange'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    limitType:
+      type: string
+      enum:
+      - LowerLimit
+      - UpperLimit
+      description: Indicates if this ranges applies to the upper limit or the lower limit. Controlled vocabulary (PowerEnvelopeLimitType).
+      x-ngsi:
+        type: Property
+    rangeBoundary:
+      type: string
+      format: uri
+      description: Boundaries of the power range of this AllowedLimitRange. The CEM is allowed to choose values within this range for the power envelope for the limit as described in limitType. The start of the range shall be smaller or equal than the end of the range. Relationship to NumberRange.
+      x-ngsi:
+        type: Relationship
+    abnormalConditionOnly:
+      type: boolean
+      description: Indicates if this element can only be used during an abnormal condition.
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4ener/AllowedLimitRange. The actual constraints of an Power Envelope Based Profile.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENER,PowerLimitation
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4ener/models/AllowedLimitRange/schema.json
+  x-license-url: https://spdx.org/licenses/BSD-3-Clause.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

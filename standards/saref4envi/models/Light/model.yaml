@@ -1,0 +1,87 @@
+Light:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Light
+      description: NGSI-LD Entity type. It must be equal to 'Light'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    location:
+      type: object
+      description: Geolocation of the light, expressed as a GeoJSON Point. Enrichment (ontology does not formally assert geo:Feature for Light, but it is a physical light source).
+      x-ngsi:
+        type: GeoProperty
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+        coordinates:
+          type: array
+          items: {}
+    color:
+      type: string
+      description: Color of the emitted light. It might be indicated by named colors or using other type of color values like hexadecimal for RGB, color temperature, etc. Flattened from saref:hasProperty :Color (an individual of s4envi:LightProperty; LightProperty is not modelled as its own entity -- see standard-metadata.yaml).
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4envi/Color
+    geometry:
+      type: string
+      description: The shape of a light emission. It may be described by individuals like 'spherical', 'cylindrical', etc. even though it is open to more complex representation of geometries using other vocabularies. Flattened from saref:hasProperty :Geometry.
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4envi/Geometry
+    lightProjectionHeight:
+      type: number
+      description: 'The height from which a light is projected. Unit of measure: metre (m); not fixed by the ontology. Flattened from saref:hasProperty :LightProjectionHeight (broader property: Height).'
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4envi/LightProjectionHeight
+    lightProjectionDirection:
+      type: number
+      description: The direction in which a light is projected. Represented as a compass bearing in degrees [0, 360); not fixed by the ontology. Flattened from saref:hasProperty :LightProjectionDirection.
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4envi/LightProjectionDirection
+  type: object
+  description: https://saref.etsi.org/saref4envi/Light. A light source, which may be a lantern, a street light, a floodlight, a signal lamp or any other device whose primary purpose is the generation of light (definition taken from OpenStreetMap wiki, Proposed_features/Key:light_source). Top-level saref:FeatureKind in the Lighting Domain (ETSI TS 103 410-2 clause 6.1.2); s4envi:FlashingLight is a narrower kind of Light (skos:broader) but not modelled as its own entity here (it is a named individual used as a classification value, not an independently-defined class).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENVI,Lighting
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4envi/models/Light/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4envi
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

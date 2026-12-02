@@ -1,0 +1,471 @@
+Appointment:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:Appointment:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Appointment
+      description: NGSI-LD Entity type. It must be equal to 'Appointment'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:Appointment:<tmfId>. Unique identifier of the appointment
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF646_AppointmentManagement/blob/v4.0.0/TMF646-Appointment-v4.0.0.swagger.json#/definitions/Appointment/properties/id
+    href:
+      type: string
+      description: Unique URI used to access to the appointment resource
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF646_AppointmentManagement/blob/v4.0.0/TMF646-Appointment-v4.0.0.swagger.json#/definitions/Appointment/properties/href
+    category:
+      type: string
+      description: 'Business category : intervention for example or to be more precise after SalesIntervention, orderDeliveryIntervention,...'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF646_AppointmentManagement/blob/v4.0.0/TMF646-Appointment-v4.0.0.swagger.json#/definitions/Appointment/properties/category
+    creationDate:
+      type: string
+      format: date-time
+      description: Appointment creation date
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF646_AppointmentManagement/blob/v4.0.0/TMF646-Appointment-v4.0.0.swagger.json#/definitions/Appointment/properties/creationDate
+    description:
+      type: string
+      description: Short free text describing the appointment
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF646_AppointmentManagement/blob/v4.0.0/TMF646-Appointment-v4.0.0.swagger.json#/definitions/Appointment/properties/description
+    externalId:
+      type: string
+      description: External reference known by the customer
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF646_AppointmentManagement/blob/v4.0.0/TMF646-Appointment-v4.0.0.swagger.json#/definitions/Appointment/properties/externalId
+    lastUpdate:
+      type: string
+      format: date-time
+      description: Date of last appointment update
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF646_AppointmentManagement/blob/v4.0.0/TMF646-Appointment-v4.0.0.swagger.json#/definitions/Appointment/properties/lastUpdate
+    attachment:
+      type: array
+      items:
+        type: object
+        description: An attachment by value or by reference. For AttachmentRefOrValue, the attribute type,schemaLocation and referredType are related to the contained entity and not to AttchmentRefOrValue itself
+        properties:
+          id:
+            type: string
+            description: Unique identifier for this particular attachment
+          href:
+            type: string
+            description: URI for this Attachment
+          attachmentType:
+            type: string
+            description: Attachment type such as video, picture
+          content:
+            type: string
+            description: The actual contents of the attachment object, if embedded, encoded as base64
+          description:
+            type: string
+            description: A narrative text describing the content of the attachment
+          mimeType:
+            type: string
+            description: Attachment mime type such as extension file for video, picture and document
+          name:
+            type: string
+            description: The name of the attachment
+          url:
+            type: string
+            description: Uniform Resource Locator, is a web page address (a subset of URI)
+          size:
+            type: object
+            description: The size of the attachment.
+            properties:
+              amount:
+                default: 1
+                type: number
+                format: float
+                description: Numeric value in a given unit
+              units:
+                type: string
+                description: Unit
+          validFor:
+            type: object
+            description: The period of time for which the attachment is valid
+            properties:
+              endDateTime:
+                type: string
+                format: date-time
+                description: End of the time period, using IETC-RFC-3339 format
+              startDateTime:
+                type: string
+                format: date-time
+                description: Start of the time period, using IETC-RFC-3339 format. If you define a start, you must also define an end
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class entity name
+          '@referredType':
+            type: string
+            description: The actual type of the target instance when needed for disambiguation.
+      description: An attachment by value or by reference. For AttachmentRefOrValue, the attribute type,schemaLocation and referredType are related to the contained entity and not to AttchmentRefOrValue itself
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF646_AppointmentManagement/blob/v4.0.0/TMF646-Appointment-v4.0.0.swagger.json#/definitions/Appointment/properties/attachment
+    calendarEvent:
+      type: object
+      description: A calendar event reference (CalendarEventRef). The appointment is associated with a calendar event (an happening at a point of time) associated to a calendar entry.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF646_AppointmentManagement/blob/v4.0.0/TMF646-Appointment-v4.0.0.swagger.json#/definitions/Appointment/properties/calendarEvent
+      properties:
+        id:
+          type: string
+          description: Unique identifier of a related entity.
+        href:
+          type: string
+          description: Reference of the related entity.
+        name:
+          type: string
+          description: Name of the related entity.
+        '@baseType':
+          type: string
+          description: When sub-classing, this defines the super-class
+        '@schemaLocation':
+          type: string
+          format: uri
+          description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        '@type':
+          type: string
+          description: When sub-classing, this defines the sub-class entity name
+        '@referredType':
+          type: string
+          description: The actual type of the target instance when needed for disambiguation.
+      required:
+      - id
+    contactMedium:
+      type: array
+      items:
+        type: object
+        description: Indicates the contact medium that could be used to contact the party.
+        properties:
+          mediumType:
+            type: string
+            description: 'Type of the contact medium, such as: email address, telephone number, postal address'
+          preferred:
+            type: boolean
+            description: If true, indicates that is the preferred contact medium
+          characteristic:
+            type: object
+            description: Any additional characteristic(s) of this contact medium
+            properties:
+              city:
+                type: string
+                description: The city
+              contactType:
+                type: string
+                description: 'The type of contact, for example: phone number such as mobile, fixed home, fixed office. postal address such as shipping instalation…'
+              country:
+                type: string
+                description: The country
+              emailAddress:
+                type: string
+                description: Full email address in standard format
+              faxNumber:
+                type: string
+                description: The fax number of the contact
+              phoneNumber:
+                type: string
+                description: The primary phone number of the contact
+              postCode:
+                type: string
+                description: Postcode
+              socialNetworkId:
+                type: string
+                description: Identifier as a member of a social network
+              stateOrProvince:
+                type: string
+                description: State or province
+              street1:
+                type: string
+                description: Describes the street
+              street2:
+                type: string
+                description: Complementary street description
+              '@baseType':
+                type: string
+                description: When sub-classing, this defines the super-class
+              '@schemaLocation':
+                type: string
+                format: uri
+                description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              '@type':
+                type: string
+                description: When sub-classing, this defines the sub-class entity name
+          validFor:
+            type: object
+            description: The time period that the contact medium is valid for
+            properties:
+              endDateTime:
+                type: string
+                format: date-time
+                description: End of the time period, using IETC-RFC-3339 format
+              startDateTime:
+                type: string
+                format: date-time
+                description: Start of the time period, using IETC-RFC-3339 format. If you define a start, you must also define an end
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class entity name
+      description: Indicates the contact medium that could be used to contact the party.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF646_AppointmentManagement/blob/v4.0.0/TMF646-Appointment-v4.0.0.swagger.json#/definitions/Appointment/properties/contactMedium
+    note:
+      type: array
+      items:
+        type: object
+        description: Extra information about a given entity
+        properties:
+          id:
+            type: string
+            description: Identifier of the note within its containing entity (may or may not be globally unique, depending on provider implementation)
+          author:
+            type: string
+            description: Author of the note
+          date:
+            type: string
+            format: date-time
+            description: Date of the note
+          text:
+            type: string
+            description: Text of the note
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class entity name
+      description: Extra information about a given entity
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF646_AppointmentManagement/blob/v4.0.0/TMF646-Appointment-v4.0.0.swagger.json#/definitions/Appointment/properties/note
+    relatedEntity:
+      type: array
+      items:
+        type: object
+        description: A reference to an entity, where the type of the entity is not known in advance.
+        required:
+        - '@referredType'
+        - id
+        - role
+        properties:
+          id:
+            type: string
+            description: Unique identifier of a related entity.
+          href:
+            type: string
+            description: Reference of the related entity.
+          name:
+            type: string
+            description: Name of the related entity.
+          role:
+            type: string
+            description: The role of an entity.
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class entity name
+          '@referredType':
+            type: string
+            description: The actual type of the target instance when needed for disambiguation.
+      description: A reference to an entity, where the type of the entity is not known in advance.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF646_AppointmentManagement/blob/v4.0.0/TMF646-Appointment-v4.0.0.swagger.json#/definitions/Appointment/properties/relatedEntity
+    relatedParty:
+      type: array
+      items:
+        type: object
+        description: Related Entity reference. A related party defines party or party role linked to a specific entity.
+        required:
+        - '@referredType'
+        - id
+        properties:
+          id:
+            type: string
+            description: Unique identifier of a related entity.
+          href:
+            type: string
+            description: Reference of the related entity.
+          name:
+            type: string
+            description: Name of the related entity.
+          role:
+            type: string
+            description: Role played by the related party
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class entity name
+          '@referredType':
+            type: string
+            description: The actual type of the target instance when needed for disambiguation.
+      description: Related Entity reference. A related party defines party or party role linked to a specific entity.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF646_AppointmentManagement/blob/v4.0.0/TMF646-Appointment-v4.0.0.swagger.json#/definitions/Appointment/properties/relatedParty
+    relatedPlace:
+      type: object
+      description: Related place defines (by reference or value) the place where the appointment will take place.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF646_AppointmentManagement/blob/v4.0.0/TMF646-Appointment-v4.0.0.swagger.json#/definitions/Appointment/properties/relatedPlace
+      required:
+      - role
+      properties:
+        id:
+          type: string
+          description: Unique identifier of the place
+        href:
+          type: string
+          description: Unique reference of the place
+        name:
+          type: string
+          description: A user-friendly name for the place, such as [Paris Store], [London Store], [Main Home]
+        role:
+          type: string
+        '@baseType':
+          type: string
+          description: When sub-classing, this defines the super-class
+        '@schemaLocation':
+          type: string
+          format: uri
+          description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        '@type':
+          type: string
+          description: When sub-classing, this defines the sub-class entity name
+        '@referredType':
+          type: string
+          description: The actual type of the target instance when needed for disambiguation.
+    status:
+      type: string
+      enum:
+      - initialized
+      - confirmed
+      - cancelled
+      - completed
+      - failed
+      description: Valid values for the lifecycle state of the appointment
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF646_AppointmentManagement/blob/v4.0.0/TMF646-Appointment-v4.0.0.swagger.json#/definitions/Appointment/properties/status
+    validFor:
+      type: object
+      description: A period of time, either as a deadline (endDateTime only) a startDateTime only, or both
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF646_AppointmentManagement/blob/v4.0.0/TMF646-Appointment-v4.0.0.swagger.json#/definitions/Appointment/properties/validFor
+      properties:
+        endDateTime:
+          type: string
+          format: date-time
+          description: End of the time period, using IETC-RFC-3339 format
+        startDateTime:
+          type: string
+          format: date-time
+          description: Start of the time period, using IETC-RFC-3339 format. If you define a start, you must also define an end
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF646_AppointmentManagement/blob/v4.0.0/TMF646-Appointment-v4.0.0.swagger.json#/definitions/Appointment/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      format: uri
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF646_AppointmentManagement/blob/v4.0.0/TMF646-Appointment-v4.0.0.swagger.json#/definitions/Appointment/properties/@schemaLocation
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''Appointment'' or a sub-class / extension name. When sub-classing, this defines the sub-class entity name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF646_AppointmentManagement/blob/v4.0.0/TMF646-Appointment-v4.0.0.swagger.json#/definitions/Appointment/properties/@type
+  type: object
+  description: An Appointment is an arrangement to do something or meet someone at a particular time, at a place (for face to face appointment) or in a contact medium (for phone appointment). (TM Forum TMF646 Appointment 4.0.0, Swagger definition Appointment; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - validFor
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/Appointment/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,72 @@
+Device:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Device
+      description: NGSI-LD Entity type. It must be equal to 'Device'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    vendor:
+      type: string
+      description: Vendor of the device.
+      x-ngsi:
+        type: Property
+    generation:
+      type: string
+      description: Vendor-specific generation of the device.
+      x-ngsi:
+        type: Property
+    defaultOversubscriptionRatio:
+      type: integer
+      minimum: 1
+      description: Default over-subscription ratio for virtual machines (1 = no over-subscription).
+      x-ngsi:
+        type: Property
+    supportedOversubscriptionRatio:
+      type: integer
+      minimum: 1
+      description: Supported over-subscription ratio for virtual machines (1 = no over-subscription).
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://w3id.org/gaia-x/2.1.11#class/Device. Details with respect to properties and capabilities of a hardware or virtualized device. The source ontology treats this as an abstract root class with subclasses CPU, Disk, GPU, and Memory; included here per the full-ontology translation scope.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: GaiaX,Ontology,Infrastructure
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/gaiax-ontology-v2111/models/Device/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/gaiax-ontology-v2111
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,143 @@
+RelationshipRecord:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity.
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - RelationshipRecord
+      description: NGSI-LD Entity type. It must be equal to 'RelationshipRecord'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    relationshipType:
+      type: string
+      enum:
+      - fibo-be-le-lei:isDirectlyConsolidatedBy
+      - fibo-be-le-lei:isUltimatelyConsolidatedBy
+      - fibo-be-le-lei:isInternationalBranchOf
+      description: 'Not a FIBO term (Smart Data Models addition): the FIBO LEI property this record is about, as a compact IRI: fibo-be-le-lei:isDirectlyConsolidatedBy (GLEIF IS_DIRECTLY_CONSOLIDATED_BY), fibo-be-le-lei:isUltimatelyConsolidatedBy (IS_ULTIMATELY_CONSOLIDATED_BY) or fibo-be-le-lei:isInternationalBranchOf (IS_INTERNATIONAL_BRANCH_OF).'
+      x-ngsi:
+        type: Property
+        model: https://smartdatamodels.org/dataModel.FIBO/relationshipType
+    hasOwnedEntity:
+      type: string
+      format: uri
+      description: 'indicates a formal organization, including potentially a sole proprietorship, that is owned by a legal person. Points to the child LegalEntity (GLEIF StartNode). Flattened from the EntityOwnership that this record records (cmns-doc:records exactly 1 fibo-be-oac-opty:EntityOwnership); FIBO restriction on fibo-be-oac-opty:EntityOwnership: some (fibo-be-le-fbo:NotForProfitOrganization or fibo-be-le-lp:BusinessEntity or cmns-org:LegalEntity).'
+      x-ngsi:
+        type: Relationship
+        model: https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/OwnershipParties/hasOwnedEntity
+    hasOwningEntity:
+      type: string
+      format: uri
+      description: 'indicates a party that owns a formal organization. Points to the parent LegalEntity (GLEIF EndNode). Flattened from the EntityOwnership that this record records (cmns-doc:records exactly 1 fibo-be-oac-opty:EntityOwnership); FIBO restriction on fibo-be-oac-opty:EntityOwnership: some cmns-org:LegalPerson.'
+      x-ngsi:
+        type: Relationship
+        model: https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/OwnershipParties/hasOwningEntity
+    isClassifiedBy:
+      type: string
+      enum:
+      - fibo-be-le-lei:RelationshipStatusActive
+      - fibo-be-le-lei:RelationshipStatusInactive
+      description: 'is systematically grouped based on characteristics by. Values: FIBO individuals of fibo-be-le-lei:RelationshipStatus as compact IRIs: fibo-be-le-lei:RelationshipStatusActive (relationship status - active); fibo-be-le-lei:RelationshipStatusInactive (relationship status - inactive). GLEIF RelationshipStatus (ACTIVE / INACTIVE). Flattened from the EntityOwnership that this record records (cmns-doc:records exactly 1 fibo-be-oac-opty:EntityOwnership); FIBO restriction on fibo-be-oac-opty:EntityOwnership: exactly 1 fibo-be-le-lei:RelationshipStatus.'
+      x-ngsi:
+        type: Property
+        model: https://www.omg.org/spec/Commons/Classifiers/isClassifiedBy
+    holdsDuring:
+      type: array
+      items:
+        type: object
+        description: 'OMG Commons cmns-dt:DatePeriod, nested: time span over one or more calendar days. Properties from its restrictions.'
+        properties:
+          hasStartDate:
+            type: string
+            format: date
+            description: indicates the initial date associated with something
+            x-ngsi:
+              model: https://www.omg.org/spec/Commons/DatesAndTimes/hasStartDate
+          hasEndDate:
+            type: string
+            format: date
+            description: indicates the final or ending date associated with something
+            x-ngsi:
+              model: https://www.omg.org/spec/Commons/DatesAndTimes/hasEndDate
+          isQualifiedBy:
+            type: string
+            enum:
+            - fibo-be-le-lei:AccountingPeriod
+            - fibo-be-le-lei:DocumentFilingPeriod
+            description: 'indicates a constraint, limitation or refinement on something Here: the period qualifier (fibo-be-le-lei:RelationshipPeriodQualifier): fibo-be-le-lei:AccountingPeriod (accounting period); fibo-be-le-lei:DocumentFilingPeriod (document filing period). Omitted for the relationship period itself.'
+            x-ngsi:
+              model: https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/isQualifiedBy
+      description: 'indicates a date period during which something is true. GLEIF RelationshipPeriods: the relationship period has no qualifier; accounting and document filing periods carry isQualifiedBy. Flattened from the EntityOwnership that this record records (cmns-doc:records exactly 1 fibo-be-oac-opty:EntityOwnership); FIBO restriction on cmns-pts:Situation: min 0 cmns-dt:DatePeriod.'
+      x-ngsi:
+        type: Property
+        model: https://www.omg.org/spec/Commons/PartiesAndSituations/holdsDuring
+    hasOwnershipPercentage:
+      type: number
+      minimum: 0
+      maximum: 100
+      description: 'the percentage ownership interest in the owned entity owned by owning entity, if known. Flattened from the EntityOwnership that this record records (cmns-doc:records exactly 1 fibo-be-oac-opty:EntityOwnership); FIBO restriction on fibo-be-oac-opty:EntityOwnership: min 0 xsd:decimal.'
+      x-ngsi:
+        type: Property
+        model: https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LEIEntities/hasOwnershipPercentage
+        units: P1
+    isQualifiedBy:
+      type: array
+      items:
+        type: string
+        enum:
+        - fibo-be-le-lei:GenerallyAcceptedAccountingPrinciples
+        - fibo-be-le-lei:InternationalFinancialReportingStandard
+        - fibo-be-le-lei:OtherAccountingFramework
+      description: 'indicates a constraint, limitation or refinement on something. Values: FIBO individuals of fibo-be-le-lei:AccountingFramework as compact IRIs: fibo-be-le-lei:GenerallyAcceptedAccountingPrinciples (Generally Accepted Accounting Principles); fibo-be-le-lei:InternationalFinancialReportingStandard (International Financial Reporting Standard); fibo-be-le-lei:OtherAccountingFramework (other accounting framework). GLEIF RelationshipQualifiers (accounting standard). FIBO restriction: fibo-be-le-lei:RelationshipRecord min 0 fibo-be-le-lei:RelationshipQualifier.'
+      x-ngsi:
+        type: Property
+        model: https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/isQualifiedBy
+    isQuantifiedBy:
+      type: number
+      description: 'indicates that something is limited to or conditional due to some rate or other statistical value. GLEIF RelationshipQuantifiers (e.g. accounting consolidation or ownership percentage). FIBO restriction: fibo-be-le-lei:RelationshipRecord min 0 xsd:decimal.'
+      x-ngsi:
+        type: Property
+        model: https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LEIEntities/isQuantifiedBy
+  type: object
+  description: a record describing relationships between legal entities (FIBO Production 2026Q3 class fibo-be-le-lei:RelationshipRecord, 'relationship record'. Attributes derived from the OWL restrictions on this class and its superclasses cmns-col:Constituent; FIBO property names verbatim.)
+  required:
+  - id
+  - type
+  - hasOwnedEntity
+  - hasOwningEntity
+  - isClassifiedBy
+  x-version: 0.0.1
+  x-model-tags: FIBO,EDMCouncil,Finance,LEI,GLEIF,Ownership
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/fibo/models/RelationshipRecord/schema.json
+  x-license-url: https://spdx.org/licenses/MIT.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

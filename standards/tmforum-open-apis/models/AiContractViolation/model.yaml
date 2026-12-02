@@ -1,0 +1,269 @@
+AiContractViolation:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:AiContractViolation:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - AiContractViolation
+      description: NGSI-LD Entity type. It must be equal to 'AiContractViolation'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:AiContractViolation:<tmfId>.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF915_AIManagementSuite/blob/v4.0.0/TMF915-AIManagement-v4.0.0.swagger.json#/definitions/AiContractViolation/properties/id
+    href:
+      type: string
+      description: ''
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF915_AIManagementSuite/blob/v4.0.0/TMF915-AIManagement-v4.0.0.swagger.json#/definitions/AiContractViolation/properties/href.
+    date:
+      type: string
+      format: date-time
+      description: ''
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF915_AIManagementSuite/blob/v4.0.0/TMF915-AIManagement-v4.0.0.swagger.json#/definitions/AiContractViolation/properties/date.
+    aiContract:
+      type: object
+      description: Entity reference schema to be use for all entityRef class.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF915_AIManagementSuite/blob/v4.0.0/TMF915-AIManagement-v4.0.0.swagger.json#/definitions/AiContractViolation/properties/aiContract
+      required:
+      - id
+      properties:
+        id:
+          type: string
+          description: unique identifier
+        href:
+          type: string
+          format: uri
+          description: Hyperlink reference
+        name:
+          type: string
+          description: Name of the related entity.
+        '@baseType':
+          type: string
+          description: When sub-classing, this defines the super-class
+        '@schemaLocation':
+          type: string
+          format: uri
+          description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        '@type':
+          type: string
+          description: When sub-classing, this defines the sub-class Extensible name
+        '@referredType':
+          type: string
+          description: The actual type of the target instance when needed for disambiguation.
+    relatedParty:
+      type: array
+      items:
+        type: object
+        description: Related Entity reference. A related party defines party or party role linked to a specific entity.
+        required:
+        - '@referredType'
+        - id
+        properties:
+          id:
+            type: string
+            description: unique identifier
+          href:
+            type: string
+            format: uri
+            description: Hyperlink reference
+          name:
+            type: string
+            description: Name of the related entity.
+          role:
+            type: string
+            description: Role played by the related party
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@referredType':
+            type: string
+            description: The actual type of the target instance when needed for disambiguation.
+      description: Related Entity reference. A related party defines party or party role linked to a specific entity.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF915_AIManagementSuite/blob/v4.0.0/TMF915-AIManagement-v4.0.0.swagger.json#/definitions/AiContractViolation/properties/relatedParty
+    violation:
+      type: object
+      required:
+      - actualValue
+      - consequence
+      - operator
+      - referenceValue
+      properties:
+        id:
+          type: string
+          description: unique identifier
+        href:
+          type: string
+          format: uri
+          description: Hyperlink reference
+        actualValue:
+          type: string
+        comment:
+          type: string
+        consequence:
+          type: string
+        operator:
+          type: string
+        referenceValue:
+          type: string
+        tolerance:
+          type: string
+        unit:
+          type: string
+        violationAverage:
+          type: string
+        attachment:
+          type: object
+          description: Attachment reference. An attachment complements the description of an element (for instance a product) through video, pictures
+          properties:
+            id:
+              type: string
+              description: Unique-Identifier for this attachment
+            href:
+              type: string
+              format: uri
+              description: URL serving as reference for the attachment resource
+            description:
+              type: string
+              description: A narrative text describing the content of the attachment
+            name:
+              type: string
+              description: Name of the related entity.
+            url:
+              type: string
+              format: uri
+              description: Link to the attachment media/content
+            '@baseType':
+              type: string
+              description: When sub-classing, this defines the super-class
+            '@schemaLocation':
+              type: string
+              format: uri
+              description: A URI to a JSON-Schema file that defines additional attributes and relationships
+            '@type':
+              type: string
+              description: When sub-classing, this defines the sub-class Extensible name
+            '@referredType':
+              type: string
+              description: The actual type of the target instance when needed for disambiguation.
+          required:
+          - id
+        rule:
+          type: object
+          description: Rule reference. Rule is a common pattern or Template for the SLA parameters, metrics, and thresholds
+          properties:
+            id:
+              type: string
+              description: unique identifier
+            href:
+              type: string
+              format: uri
+              description: Hyperlink reference
+            name:
+              type: string
+              description: Name of the related entity.
+            '@baseType':
+              type: string
+              description: When sub-classing, this defines the super-class
+            '@schemaLocation':
+              type: string
+              format: uri
+              description: A URI to a JSON-Schema file that defines additional attributes and relationships
+            '@type':
+              type: string
+              description: When sub-classing, this defines the sub-class Extensible name
+            '@referredType':
+              type: string
+              description: The actual type of the target instance when needed for disambiguation.
+          required:
+          - id
+        '@baseType':
+          type: string
+          description: When sub-classing, this defines the super-class
+        '@schemaLocation':
+          type: string
+          format: uri
+          description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        '@type':
+          type: string
+          description: When sub-classing, this defines the sub-class Extensible name
+      description: ''
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF915_AIManagementSuite/blob/v4.0.0/TMF915-AIManagement-v4.0.0.swagger.json#/definitions/AiContractViolation/properties/violation.
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF915_AIManagementSuite/blob/v4.0.0/TMF915-AIManagement-v4.0.0.swagger.json#/definitions/AiContractViolation/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      format: uri
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF915_AIManagementSuite/blob/v4.0.0/TMF915-AIManagement-v4.0.0.swagger.json#/definitions/AiContractViolation/properties/@schemaLocation
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''AiContractViolation'' or a sub-class / extension name. When sub-classing, this defines the sub-class Extensible name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF915_AIManagementSuite/blob/v4.0.0/TMF915-AIManagement-v4.0.0.swagger.json#/definitions/AiContractViolation/properties/@type
+  type: object
+  description: AiContractViolation (TM Forum TMF915 Ai Management 4.0.0, Swagger definition AiContractViolation; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/AiContractViolation/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,104 @@
+Container:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Container
+      description: NGSI-LD Entity type. It must be equal to 'Container'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    location:
+      type: object
+      description: 'Geolocation of the container, expressed as a GeoJSON Point. Enrichment: Container formally subclasses geo:Feature in the ontology but the ontology itself does not fix a geometry type; Point was chosen as the practical representation for a single physical container.'
+      x-ngsi:
+        type: GeoProperty
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+        coordinates:
+          type: array
+          items:
+            type: number
+    serves:
+      type: string
+      format: uri
+      description: 'A container is intended to serve exactly one perimeter. Links to a Perimeter entity (or one of its subclasses: Building, City, Neighbourhood, CollectionOfBuildings).'
+      x-ngsi:
+        type: Relationship
+        model: https://saref.etsi.org/saref4envi/serves
+    hasCollectionPoint:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'A container can be assigned one or more collection points (ontology restriction: minimum 1). Links to CollectionPoint entities.'
+      x-ngsi:
+        type: Relationship
+        model: https://saref.etsi.org/saref4envi/hasCollectionPoint
+    acceptedWasteKinds:
+      type: array
+      items:
+        type: string
+      description: 'Open/enumerated vocabulary, flattened from the object property ''https://saref.etsi.org/saref4envi/accepts'' (ontology restriction: minimum 1), whose range is the controlled vocabulary s4envi:WasteKind -- not modelled as its own entity since its members are a fixed set of named individuals rather than independently instantiable things. One or more of the waste kinds this container is intended to accept. Known individuals from the ontology (non-exhaustive, open vocabulary): ''BiodegradableWaste'', ''FoodWaste'', ''GardenParkWaste'', ''ConstructionWaste'', ''ConcreteConstructionWaste'', ''WoodConstructionWaste'', ''WoodWaste'', ''GlassWaste'', ''HouseholdWaste'', ''PaperCardboardWaste'', ''PlasticWaste'', ''TextileWaste''.'
+      x-ngsi:
+        type: Property
+    containerKind:
+      type: string
+      description: 'Open/enumerated vocabulary, flattened from saref:hasFeatureKind whose range is the controlled vocabulary s4envi:ContainerKind -- not modelled as its own entity since its members are a fixed set of named individuals. The category of this container. Known individuals from the ontology (non-exhaustive, open vocabulary): ''IndividualHouseContainer'', ''NonResidentialBuildingContainer'', ''SharedResidentialBuildingContainer'', ''VoluntaryDropOffContainer''.'
+      x-ngsi:
+        type: Property
+    massCapacity:
+      type: number
+      description: 'Maximal capacity of the container in terms of mass. Unit of measure: kilogram (kg); the ontology does not fix a unit.'
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4envi/MassCapacity
+    volumeCapacity:
+      type: number
+      description: 'Maximal capacity of the container in terms of volume. Unit of measure: litre (L); the ontology does not fix a unit.'
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4envi/VolumeCapacity
+  type: object
+  description: 'https://saref.etsi.org/saref4envi/v2.1.1/Container. Vessel or receptacle used for the temporary holding of waste (source: ISO 24161:2022, clause 3.2.3.5). Subclass of geo:Feature and saref:FeatureOfInterest per the SAREF4ENVI ontology (ETSI TS 103 410-2, clause 6.2.1.1.1); geo:Feature/saref:FeatureOfInterest carry no properties of their own to inherit. A container is restricted to accept at least one waste kind, serve exactly one perimeter, and have at least one collection point.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENVI,WasteManagement,Waste
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4envi/models/Container/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4envi
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,292 @@
+PartyPrivacyProfile:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:PartyPrivacyProfile:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - PartyPrivacyProfile
+      description: NGSI-LD Entity type. It must be equal to 'PartyPrivacyProfile'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''PartyPrivacyProfile'' or a sub-class / extension name. When sub-classing, this defines the sub-class Extensible name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@type
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@schemaLocation
+    href:
+      type: string
+      description: Hyperlink reference
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Addressable/properties/href
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:PartyPrivacyProfile:<tmfId>. unique identifier
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Addressable/properties/id
+    applicableForParty:
+      allOf:
+      - '@type':
+          type: string
+          description: When sub-classing, this defines the sub-class Extensible name
+        '@baseType':
+          type: string
+          description: When sub-classing, this defines the super-class
+        '@schemaLocation':
+          type: string
+          description: A URI to a JSON-Schema file that defines additional attributes and relationships
+      - role:
+          description: Role played by the related party or party role in the context of the specific entity it is linked to. Such as 'initiator', 'customer', 'salesAgent', 'user'
+          type: string
+        partyOrPartyRole:
+          type: object
+          description: ''
+          anyOf:
+          - type: object
+            description: A Party reference
+            allOf:
+            - $ref: '#/$defs/EntityRef'
+          - allOf:
+            - $ref: '#/$defs/EntityRef'
+            - partyId:
+                type: string
+                description: The identifier of the engaged party that is linked to the PartyRole object.
+              partyName:
+                type: string
+                description: The name of the engaged party that is linked to the PartyRole object.
+      description: RelatedParty reference. A related party defines party or party role or its reference, linked to a specific entity
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/PartyPrivacyProfile/properties/applicableForParty
+    agreement:
+      type: string
+      format: uri
+      description: Reference to Party Privacy Agreement resource. In TMF this is a PartyPrivacyAgreementRef object; here the NGSI-LD id of the referenced PartyPrivacyAgreement entity (urn:ngsi-ld:PartyPrivacyAgreement:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/PartyPrivacyProfile/properties/agreement
+    creationDate:
+      type: string
+      format: date-time
+      description: The date on which the PartyPrivacyProfile was created
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/PartyPrivacyProfile/properties/creationDate
+    lastUpdate:
+      type: string
+      format: date-time
+      description: Date and time when the PartyPrivacyProfile was last updated
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/PartyPrivacyProfile/properties/lastUpdate
+    description:
+      type: string
+      description: Description of the privacy profile
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/PartyPrivacyProfile/properties/description
+    name:
+      type: string
+      description: Name of the privacy profile
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/PartyPrivacyProfile/properties/name
+    status:
+      type: string
+      description: 'The status of this profile (for example: created, terminated, etc.)'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/PartyPrivacyProfile/properties/status
+    validFor:
+      type: object
+      description: A period of time, either as a deadline (endDateTime only) a startDateTime only, or both
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/PartyPrivacyProfile/properties/validFor
+      properties:
+        startDateTime:
+          description: Start of the time period, using IETC-RFC-3339 format
+          type: string
+          format: date-time
+          examples:
+          - '1985-04-12T23:20:50.52Z'
+        endDateTime:
+          description: End of the time period, using IETC-RFC-3339 format
+          type: string
+          format: date-time
+          examples:
+          - '1985-04-12T23:20:50.52Z'
+    partyPrivacyProfileSpecification:
+      type: string
+      format: uri
+      description: Reference to Party Privacy Specification resource. In TMF this is a PartyPrivacyProfileSpecificationRef object; here the NGSI-LD id of the referenced PartyPrivacyProfileSpecification entity (urn:ngsi-ld:PartyPrivacyProfileSpecification:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/PartyPrivacyProfile/properties/partyPrivacyProfileSpecification
+    partyPrivacyProfileCharacteristic:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - characterisitc:
+            allOf:
+            - type: object
+              description: Base Extensible schema for use in TMForum Open-APIs - When used for in a schema it means that the Entity described by the schema MUST be extended with the @type
+              properties:
+                '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              required:
+              - '@type'
+            - type: object
+              description: 'Describes a given characteristic of an object or entity through a name/value pair. The value is given by the sub-class named in @type (discriminator in the TMF specification): StringCharacteristic, StringArrayCharacteristic, ObjectCharacteristic, ObjectArrayCharacteristic, NumberCharacteristic, NumberArrayCharacteristic, MapAnyCharacteristicValue, IntegerCharacteristic, IntegerArrayCharacteristic, FloatCharacteristic; see $defs.'
+              properties:
+                id:
+                  type: string
+                  description: Unique identifier of the characteristic
+                name:
+                  type: string
+                  description: Name of the characteristic
+                valueType:
+                  type: string
+                  description: Data type of the value of the characteristic
+                characteristicRelationship:
+                  type: array
+                  items:
+                    allOf:
+                    - {}
+                    - {}
+            type: object
+          relatedParty:
+            type: array
+            description: A list of parties to which the allowed use of the characteristic applies.
+            items:
+              allOf:
+              - '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              - role:
+                  description: Role played by the related party or party role in the context of the specific entity it is linked to. Such as 'initiator', 'customer', 'salesAgent', 'user'
+                  type: string
+                partyOrPartyRole:
+                  type: object
+                  description: ''
+                  anyOf:
+                  - {}
+                  - {}
+          privacyUsagePurpose:
+            type: string
+            description: Defines the purpose authorized or refused for the characteristic (e.g. ADMIN, INFORMATION, MARKETING, RESEARCH, etc.
+      description: List of characteristics of the privacy profile
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/PartyPrivacyProfile/properties/partyPrivacyProfileCharacteristic
+    agreedByParty:
+      allOf:
+      - '@type':
+          type: string
+          description: When sub-classing, this defines the sub-class Extensible name
+        '@baseType':
+          type: string
+          description: When sub-classing, this defines the super-class
+        '@schemaLocation':
+          type: string
+          description: A URI to a JSON-Schema file that defines additional attributes and relationships
+      - role:
+          description: Role played by the related party or party role in the context of the specific entity it is linked to. Such as 'initiator', 'customer', 'salesAgent', 'user'
+          type: string
+        partyOrPartyRole:
+          type: object
+          description: ''
+          anyOf:
+          - type: object
+            description: A Party reference
+            allOf:
+            - $ref: '#/$defs/EntityRef'
+          - allOf:
+            - $ref: '#/$defs/EntityRef'
+            - partyId:
+                type: string
+                description: The identifier of the engaged party that is linked to the PartyRole object.
+              partyName:
+                type: string
+                description: The name of the engaged party that is linked to the PartyRole object.
+      description: RelatedParty reference. A related party defines party or party role or its reference, linked to a specific entity
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/PartyPrivacyProfile/properties/agreedByParty
+  type: object
+  description: A Party Privacy Profile represents the set of Privacy settings defined for a Party (TM Forum TMF644 Privacy 5.0.0, OpenAPI component PartyPrivacyProfile; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - tmfType
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/PartyPrivacyProfile/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

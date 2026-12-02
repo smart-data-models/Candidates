@@ -1,0 +1,68 @@
+ContainerServiceOffering:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ContainerServiceOffering
+      description: NGSI-LD Entity type. It must be equal to 'ContainerServiceOffering'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    codeArtifact:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: All possible provided container images for this service offering. Links to one or more ContainerImage entities.
+      x-ngsi:
+        type: Relationship
+    instantiationReq:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: All possible provided container resource limits for this service offering. Links to one or more ContainerResourceLimits entities.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: https://w3id.org/gaia-x/2.1.11#class/ContainerServiceOffering. A digital service available for order and providing containers. Subclass of ComputeServiceOffering per the Gaia-X ontology; inherited properties are documented on the ComputeServiceOffering model and not repeated here.
+  required:
+  - id
+  - type
+  - codeArtifact
+  - instantiationReq
+  x-version: 0.0.1
+  x-model-tags: GaiaX,Ontology,Compute,Container,ServiceOffering
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/gaiax-ontology-v2111/models/ContainerServiceOffering/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/gaiax-ontology-v2111
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

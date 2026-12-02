@@ -1,0 +1,74 @@
+DocumentSet:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - DocumentSet
+      description: NGSI-LD Entity type. It must be equal to 'DocumentSet'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    statesCompliance:
+      type: string
+      format: uri
+      description: stating, through a collective set of evidence providing documents, a (non)compliance, instantiated as a `vpa:Compliance` Target type (Compliance) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+    submittedFor:
+      type: string
+      format: uri
+      description: supporting, holding evidence of compliance in order to enable the Permitting Body to verify and permit Target type (Request) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+    supportsCase:
+      type: string
+      format: uri
+      description: supporting, as a collective set of evidence providing documents, a specific case, as such also supporting the request Target type (Case) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+    supportsScope:
+      type: string
+      format: uri
+      description: supporting, as a collective set of evidence providing documents, a specific, material scope within a case, as such also supporting the request Target type (Scope) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'Application Document Set (era:DocumentSet''s own definition, verbatim, in the source ontology): A collection of documents belonging together, as they contain - as a set - evidence in an ERA process like registration or authorisation. Inherits attributes from era:Evidence (inlined here rather than via schema $ref, per this repo''s convention).'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: ERA,ERADIS,Railway,Certification,Compliance
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/era-eradis/models/DocumentSet/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/era-eradis
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,74 @@
+FailsafePowerLimit:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - FailsafePowerLimit
+      description: NGSI-LD Entity type. It must be equal to 'FailsafePowerLimit'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasFailsafeConsumptionMax:
+      type: object
+      properties:
+        value:
+          type: number
+          description: Numeric value.
+        unitCode:
+          type: string
+          description: Unit of measure code (UN/CEFACT common code where applicable).
+      description: 'The relationship between the failsafe power limit and the value indicating its consumption. Models saref:PropertyValue (core SAREF, not itself translated in this candidate): a value with its unit of measure.'
+      x-ngsi:
+        type: Property
+    hasFailsafeProductionMax:
+      type: object
+      properties:
+        value:
+          type: number
+          description: Numeric value.
+        unitCode:
+          type: string
+          description: Unit of measure code (UN/CEFACT common code where applicable).
+      description: 'The relationship between the failsafe power limit and the value indicating its production. Models saref:PropertyValue (core SAREF, not itself translated in this candidate): a value with its unit of measure.'
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4ener/FailsafePowerLimit. In case the communication between a device and the energy manager is interrupted, fail-safe values apply and the device enters fail-safe state until the communication is re-established. Subclass of PowerLimit per the SAREF4ENER ontology; inherited properties are documented on the PowerLimit model and not repeated here.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENER,PowerLimitation
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4ener/models/FailsafePowerLimit/schema.json
+  x-license-url: https://spdx.org/licenses/BSD-3-Clause.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,149 @@
+AutomotiveEntity:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - AutomotiveEntity
+      description: NGSI-LD Entity type. It must be equal to 'AutomotiveEntity'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: Description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    location:
+      type: object
+      description: Geojson reference to the item. WGS84 position, modeling s4auto:Position / s4auto:GeoPosition.
+      x-ngsi:
+        type: GeoProperty
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+        coordinates:
+          type: array
+          minItems: 2
+          items:
+            type: number
+          description: Coordinates of the Point, in WGS84 [longitude, latitude] order.
+          x-ngsi:
+            type: Property
+      required:
+      - type
+      - coordinates
+    shape:
+      type: object
+      properties:
+        shapeKind:
+          type: string
+          enum:
+          - rectangularShape
+          - circularShape
+          - polygonalShape
+          - ellipticalShape
+          description: 'Kind of shape used to describe the geometry: rectangularShape, circularShape, polygonalShape or ellipticalShape (s4auto:Shape).'
+        height:
+          type: number
+          description: Height of the shape/prism extending in the positive z-axis, in metres.
+      description: 'The shape of this automotive object (s4auto:Shape): a rectangular area/cuboid, circular area/cylinder, polygonal area/prism or elliptical area/cylinder.'
+      x-ngsi:
+        type: Property
+    heading:
+      type: number
+      description: Orientation of the horizontal velocity vector of the automotive object (s4auto:Heading), in degrees from WGS84 north or from a local Cartesian abscissa.
+      x-ngsi:
+        type: Property
+    speed:
+      type: number
+      description: Magnitude of the automotive object's velocity vector (s4auto:Velocity3d), in m/s.
+      x-ngsi:
+        type: Property
+    acceleration:
+      type: number
+      description: Magnitude of the automotive object's acceleration vector (s4auto:Acceleration3d), in m/s^2.
+      x-ngsi:
+        type: Property
+    stationarySince:
+      type: string
+      enum:
+      - lessThan1Minute
+      - lessThan2Minutes
+      - lessThan15Minutes
+      - equalOrGreater15Minutes
+      description: Duration since which the automotive object has been stationary (s4auto:StationarySince).
+      x-ngsi:
+        type: Property
+    automotiveObjectKind:
+      type: string
+      enum:
+      - singleObject
+      - multipleObjects
+      - bulkMaterial
+      description: Whether the automotive object represents a single object, a group of multiple objects, or a bulk material (s4auto:AutomotiveObject_*).
+      x-ngsi:
+        type: Property
+  type: object
+  description: The main objects of interest in the automotive domain (s4auto:AutomotiveEntity). A generic automotive object exposing the position, shape, kinematic and environmental properties shared by vehicles, traffic participants, vulnerable road users, roadside equipment and other automotive objects in SAREF4AUTO. More specific SAREF4AUTO entities (Vehicle, TrafficParticipant, VulnerableRoadUser, RoadSideUnit, etc.) conceptually extend this generic type and repeat these common properties directly, since NGSI-LD has no formal entity-type inheritance.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4AUTO,Transportation,ConnectedAndAutomatedVehicles,ITS
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4auto/models/AutomotiveEntity/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4auto
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

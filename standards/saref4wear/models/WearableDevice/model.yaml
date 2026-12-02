@@ -1,0 +1,241 @@
+WearableDevice:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - WearableDevice
+      description: NGSI-LD Entity type. It must be equal to 'WearableDevice'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    location:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+        coordinates:
+          type: array
+          items:
+            type: number
+          minItems: 2
+          maxItems: 2
+      description: Current geolocation of the wearable device (it is a subclass of geo:Feature).
+      x-ngsi:
+        type: GeoProperty
+        model: https://purl.org/geojson/vocab#Point
+    hasInterface:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Interface(s) with which this device transmits/receives data. Links to one or more Interface entities.
+      x-ngsi:
+        type: Relationship
+    hasPowerSupply:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Power supply equipping this device. Links to one or more PowerSupply entities.
+      x-ngsi:
+        type: Relationship
+    hasSensor:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Textile-based sensor(s) used by this device to acquire information from the wearer or the surrounding environment. Links to one or more TextileBasedSensor entities. (Declared in TS 103 410-9 Table 2; not yet in the published ttl.)
+      x-ngsi:
+        type: Relationship
+    consistsOf:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Memory storage component(s) installed within this device. Links to one or more MemoryStorage entities.
+      x-ngsi:
+        type: Relationship
+    followsPolicy:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Policy/policies followed by this wearable device. Links to one or more Policy entities.
+      x-ngsi:
+        type: Relationship
+    hasFunction:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Function(s) this device is capable of. Links to one or more CommunicatingFunction, ControllingFunction, NavigatingFunction or NotifyingFunction entities.
+      x-ngsi:
+        type: Relationship
+    isLocated:
+      type: string
+      format: uri
+      description: General geographical association between this wearable device and its Wearer. Links to a Wearer entity. (More specific subclasses use isLocatedIn/isLocatedOn/isLocatedNear.)
+      x-ngsi:
+        type: Relationship
+    sendsInformationTo:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Other wearable device(s) this device sends information to. Links to one or more WearableDevice entities.
+      x-ngsi:
+        type: Relationship
+    sendsNotificationsTo:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Wearer(s) this device sends notifications to. Links to one or more Wearer entities.
+      x-ngsi:
+        type: Relationship
+    monitors:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Other device(s) this device monitors. Links to one or more WearableDevice entities.
+      x-ngsi:
+        type: Relationship
+    measuresFeature:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Feature(s) of interest measured by this device, independently of any inferable measurement relationship. Links to one or more Wearer, User, LivingOrganism or Software entities. (Declared in TS 103 410-9 Table 2 narrative; not yet in the published ttl.)
+      x-ngsi:
+        type: Relationship
+    controlsFeature:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Feature(s) of interest controlled by this device. Links to one or more Wearer, User, LivingOrganism or Software entities. (Declared in TS 103 410-9 Table 2 narrative; not yet in the published ttl.)
+      x-ngsi:
+        type: Relationship
+    height:
+      type: number
+      description: Height dimension of the wearable device, in centimetres (s4wear:hasHeight).
+      x-ngsi:
+        type: Property
+    length:
+      type: number
+      description: Length dimension of the wearable device, in centimetres (s4wear:hasLength).
+      x-ngsi:
+        type: Property
+    width:
+      type: number
+      description: Width dimension of the wearable device, in centimetres (s4wear:hasWidth).
+      x-ngsi:
+        type: Property
+    weight:
+      type: number
+      description: Weight of the wearable device, in grams (s4wear:hasWeight).
+      x-ngsi:
+        type: Property
+    operatingTemperature:
+      type: number
+      description: Optimal operating temperature of the wearable device, in degrees Celsius (s4wear:hasOperatingTemperature).
+      x-ngsi:
+        type: Property
+    dataTransmissionRate:
+      type: number
+      description: Data transmission rate of the wearable device, in Mbps (s4wear:hasDataTransmissionRate).
+      x-ngsi:
+        type: Property
+    storage:
+      type: number
+      description: Memory storage capacity of the wearable device, in MB (s4wear:hasStorage).
+      x-ngsi:
+        type: Property
+    batteryRemainingTime:
+      type: number
+      description: Time until the device's battery is discharged, in minutes. Open-vocabulary value standing in for the s4wear:BatteryRemainingTime (ElectricalProperty) named individual.
+      x-ngsi:
+        type: Property
+    acousticEmission:
+      type: number
+      description: Acoustic emission of the wearable, in dB. Open-vocabulary value standing in for the s4wear:AcousticEmission (EmissionProperty) named individual.
+      x-ngsi:
+        type: Property
+    heatEmission:
+      type: number
+      description: Heat emission of the wearable, in degrees Celsius. Open-vocabulary value standing in for the s4wear:HeatEmission (EmissionProperty) named individual.
+      x-ngsi:
+        type: Property
+    radioFrequencyEmission:
+      type: number
+      description: Radio frequency emission of the wearable, in dBm. Open-vocabulary value standing in for the s4wear:RadioFrequencyEmission (EmissionProperty) named individual.
+      x-ngsi:
+        type: Property
+    airQuality:
+      type: number
+      description: Air quality index measured by the wearable's environmental sensor. Open-vocabulary value standing in for the s4wear:AirQuality (EnvironmentalProperty) named individual.
+      x-ngsi:
+        type: Property
+    soundLevel:
+      type: number
+      description: Ambient sound level measured by the wearable, in dB. Open-vocabulary value standing in for the s4wear:SoundLevel (EnvironmentalProperty) named individual.
+      x-ngsi:
+        type: Property
+    temperature:
+      type: number
+      description: Ambient temperature measured by the wearable, in degrees Celsius. Open-vocabulary value standing in for the s4wear:Temperature (EnvironmentalProperty) named individual.
+      x-ngsi:
+        type: Property
+    crowdSize:
+      type: integer
+      description: Size of a crowd detected by the wearable (e.g. a crowd-control device). Open-vocabulary value standing in for the s4wear:CrowdSize (CrowdProperty) named individual.
+      x-ngsi:
+        type: Property
+    queueSize:
+      type: integer
+      description: Size of a queue detected by the wearable. Open-vocabulary value standing in for the s4wear:QueueSize (CrowdProperty) named individual.
+      x-ngsi:
+        type: Property
+  type: object
+  description: 'https://saref.etsi.org/saref4wear/WearableDevice. A device that is intended to be located near, on or in an organism (its Wearer). Abstract parent of InBodyWearable, OnBodyWearable, NearBodyWearable, TextileBasedWearable and FabricWearable. Subclass of geo:Feature and saref:Device per the SAREF4WEAR ontology (ETSI TS 103 410-9 clause 4.2.3). The ontology''s WearableProperty/ElectricalProperty/ElectricalSafetyProperty/EmissionProperty grouping classes, plus EnvironmentalProperty/CrowdProperty (measured by a wearable''s environmental/crowd sensors per TS 103 410-9 Figures 6 and 9), are not modelled as separate top-level entities: per explicit translation instruction, each of their named-individual measurement kinds (BatteryRemainingTime, AcousticEmission, HeatEmission, RadioFrequencyEmission, AirQuality, SoundLevel, Temperature, CrowdSize, QueueSize) becomes a directly-named open-vocabulary attribute on this entity instead -- see standard-metadata.yaml for the full rationale. ElectricalSafetyProperty defines no named individual in SAREF4WEAR v2.1.1 and therefore yields no attribute here. hasSensor, measuresFeature and controlsFeature are declared in TS 103 410-9 Table 2 but not yet present in the published saref4wear.ttl v2.1.1 serialization; they are included here under the same s4wear namespace per the normative text.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4WEAR,Wearables,Device,eHealth
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4wear/models/WearableDevice/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4wear
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,131 @@
+Vehicle:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Vehicle
+      description: NGSI-LD Entity type. It must be equal to 'Vehicle'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasCompositeBrakeBlockRetrofitted:
+      type: boolean
+      description: Indicates if a vehicle's composite brake block is retrofitted
+      x-ngsi:
+        type: Property
+    inVehicleSeries:
+      type: string
+      format: uri
+      description: Manufacturing series of a vehicle.
+      x-ngsi:
+        type: Relationship
+    manufacturingCountry:
+      type: string
+      format: uri
+      description: 'Indicates the country in which a vehicle or vehicle type is manufactured. Controlled-vocabulary value: IRI of a skos:Concept from the relevant ERA code list (see era-skos), not enumerated here as the source ontology leaves this range open.'
+      x-ngsi:
+        type: Property
+    manufacturingSerialNumber:
+      type: string
+      description: Manufacturing serial number as marked on the vehicle frame.
+      x-ngsi:
+        type: Property
+    manufacturingYear:
+      type: integer
+      description: Indicates the year in which a vehicle is manufactured. (xsd:gYear)
+      x-ngsi:
+        type: Property
+    operationalRestriction:
+      type: string
+      format: uri
+      description: 'Indicates an operational restriction of vehicle or wagon. Parking brake type (if the vehicle is fitted with it). Controlled-vocabulary value: IRI of a skos:Concept from ERA''s ''Restrictions'' SKOS concept scheme (http://data.europa.eu/949/concepts/restrictions/Restrictions), 7 concepts, enumerated below from era-skos.'
+      x-ngsi:
+        type: Property
+      enum:
+      - http://data.europa.eu/949/concepts/restrictions/eratv/2-7-1
+      - http://data.europa.eu/949/concepts/restrictions/eratv/2-7-2
+      - http://data.europa.eu/949/concepts/restrictions/eratv/2-7-3
+      - http://data.europa.eu/949/concepts/restrictions/eratv/2-7-4
+      - http://data.europa.eu/949/concepts/restrictions/eratv/2-7-5
+      - http://data.europa.eu/949/concepts/restrictions/eratv/2-7-6
+      - http://data.europa.eu/949/concepts/restrictions/eratv/2-7-7
+    previousVehicleNumber:
+      type: string
+      description: ''
+      x-ngsi:
+        type: Property
+    vehicleECM:
+      type: string
+      format: uri
+      description: Indicates the organization that is charge of maintenance. Target type (OrganisationRole) is published under the era-rinf standard.
+      x-ngsi:
+        type: Relationship
+    vehicleKeeper:
+      type: string
+      format: uri
+      description: Indicates the organization that owns/operated a vehicle or wagon. Target type (OrganisationRole) is published under the era-rinf standard.
+      x-ngsi:
+        type: Relationship
+    vehicleKeeperMarking:
+      type: string
+      format: uri
+      description: Indicates the Vehicle Keeper Marking (VKM) associated with a vehicle.
+      x-ngsi:
+        type: Relationship
+    vehicleNumber:
+      type: string
+      description: European Vehicle Number. Numeric identification code as defined in Appendix 6 of Annex II of the EVR Regulation.
+      x-ngsi:
+        type: Property
+    vehicleOwner:
+      type: string
+      format: uri
+      description: Indicates the organization that owns a vehicle or wagon. Target type (OrganisationRole) is published under the era-rinf standard.
+      x-ngsi:
+        type: Relationship
+    vehicleType:
+      type: string
+      format: uri
+      description: Indicates the vehicle type of a specific vehicle or wagon. Target type (VehicleType) is published under the era-eratv standard.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'Vehicle (era:Vehicle''s own definition, verbatim, in the source ontology): A specific vehicle or wagon able and allowed to operate over railway infrastructure.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: ERA,EVR,Railway,VehicleRegister
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/era-evr/models/Vehicle/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/era-evr
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

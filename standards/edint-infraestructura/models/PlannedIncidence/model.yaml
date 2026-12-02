@@ -1,0 +1,151 @@
+PlannedIncidence:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - PlannedIncidence
+      description: NGSI-LD Entity type. It must be equal to 'PlannedIncidence'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: Description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    location:
+      type: object
+      description: Geojson reference to the item. Point providing the geographical position of the entity.
+      x-ngsi:
+        type: GeoProperty
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+        coordinates:
+          type: array
+          minItems: 2
+          items:
+            type: number
+          description: Coordinates of the Point, in WGS84 [longitude, latitude] order.
+          x-ngsi:
+            type: Property
+      required:
+      - type
+      - coordinates
+    incidenceInSection:
+      type: string
+      format: uri
+      description: The StreetSection where the incidence takes place (edinttrafico:incidenceInSection).
+      x-ngsi:
+        type: Relationship
+    incidenceType:
+      type: string
+      format: uri
+      description: Type of incidence. The source ontology does not publish a controlled vocabulary for this yet (unlike e.g. Facility.infrastructureType); kept as a generic Relationship.
+      x-ngsi:
+        type: Relationship
+    startDate:
+      type: string
+      format: date-time
+      description: The start date and time of the incidence (edinttrafico:startDate, schema:startDate).
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    endDate:
+      type: string
+      format: date-time
+      description: The end date and time of the incidence (edinttrafico:endDate, schema:endDate).
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    incidenceAttachment:
+      type: string
+      format: uri
+      description: A document where more information about the incidence can be found (edinttrafico:incidenceAttachment).
+      x-ngsi:
+        type: Property
+    numDirections:
+      type: integer
+      description: Number of directions of traffic affected (edinttrafico:numDirections).
+      x-ngsi:
+        type: Property
+    expectedEndDate:
+      type: string
+      format: date-time
+      description: The expected end date and time of a planned incidence (edinttrafico:expectedEndDate).
+      x-ngsi:
+        type: Property
+    isRecurrent:
+      type: boolean
+      description: Whether the planned incidence is recurrent or not (edinttrafico:isRecurrent).
+      x-ngsi:
+        type: Property
+    recurrence:
+      type: string
+      description: Description of the recurrence pattern, e.g. an iCalendar RRULE or free text (edinttrafico:recurrence). The source ontology does not constrain the format.
+      x-ngsi:
+        type: Property
+  type: object
+  description: Planned traffic incidence, can be recurrent or not (edinttrafico:PlannedIncidence, subclass of edinttrafico:Incidence and geosparql:Feature). Carries Incidence's own base properties (incidenceInSection, incidenceType, startDate, endDate, incidenceAttachment, numDirections) plus its own (expectedEndDate, isRecurrent, recurrence). Formerly excluded as part of an external-ontology traffic branch; now natively defined as of source ontology v0.2.1.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: EDINT,UrbanInfrastructure,Traffic
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/edint-infraestructura/models/PlannedIncidence/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-SA-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

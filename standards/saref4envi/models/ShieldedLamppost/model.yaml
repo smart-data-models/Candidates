@@ -1,0 +1,95 @@
+ShieldedLamppost:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ShieldedLamppost
+      description: NGSI-LD Entity type. It must be equal to 'ShieldedLamppost'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    location:
+      type: object
+      description: Geolocation of the shielded lamppost, expressed as a GeoJSON Point.
+      x-ngsi:
+        type: GeoProperty
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+        coordinates:
+          type: array
+          items: {}
+    hasLightPoint:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: A relation between a lamppost and its light points (sub-property of saref:consistsOf). Links to LightPoint entities.
+      x-ngsi:
+        type: Relationship
+        model: https://saref.etsi.org/saref4envi/hasLightPoint
+    projectsLight:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: A relation between a lamppost or a light point and the light (or lights) they might project. Links to Light entities.
+      x-ngsi:
+        type: Relationship
+        model: https://saref.etsi.org/saref4envi/projectsLight
+    usesCommunicationInterface:
+      type: string
+      format: uri
+      description: A relation between a device and the communication interface it uses. Links to a CommunicationInterface entity.
+      x-ngsi:
+        type: Relationship
+        model: https://saref.etsi.org/saref4envi/usesCommunicationInterface
+    usesCommunicationProtocol:
+      type: string
+      format: uri
+      description: A relation between a device and the communication protocol it uses. Links to a CommunicationProtocol entity.
+      x-ngsi:
+        type: Relationship
+        model: https://saref.etsi.org/saref4envi/usesCommunicationProtocol
+  type: object
+  description: 'https://saref.etsi.org/saref4envi/ShieldedLamppost. A lampost with a shield. Device kind in the Lighting Domain (ETSI TS 103 410-2 clause 6.1.4.2), broader device kind: s4envi:Lamppost (skos:broader -- NOT a formal OWL rdfs:subClassOf relationship in the ttl, so its full Lamppost-like attribute set is repeated here rather than inherited from the Lamppost model).'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENVI,Lighting
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4envi/models/ShieldedLamppost/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4envi
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

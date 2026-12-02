@@ -1,0 +1,76 @@
+LinearPositioningSystem:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - LinearPositioningSystem
+      description: NGSI-LD Entity type. It must be equal to 'LinearPositioningSystem'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    lineId:
+      type: string
+      description: 'Unique line identification or unique line number within Member State. (RINF register parameter index: 1.1.0.0.0.2)'
+      x-ngsi:
+        type: Property
+    lrsMethod:
+      type: string
+      format: uri
+      description: 'The preferred line referencing system. Controlled-vocabulary value: IRI of a skos:Concept from ERA''s ''Line reference systems'' SKOS concept scheme (http://data.europa.eu/949/concepts/lines/ReferenceSystems), 6 concepts, enumerated below from era-skos.'
+      x-ngsi:
+        type: Property
+      enum:
+      - http://data.europa.eu/949/concepts/lines/00
+      - http://data.europa.eu/949/concepts/lines/01
+      - http://data.europa.eu/949/concepts/lines/02
+      - http://data.europa.eu/949/concepts/lines/03
+      - http://data.europa.eu/949/concepts/lines/04
+      - http://data.europa.eu/949/concepts/lines/05
+    netReference:
+      type: string
+      format: uri
+      description: The reference that a physical infrastructure element has it on the topology. It may be used to define the positioning or a representation as a point, line or area
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: |-
+    Linear Positioning System (era:LinearPositioningSystem's own definition, verbatim, in the source ontology): Represents a linear positioning system used for referencing positions on the network.
+    It can also represent a sequence of one or more sections of line, used for regular railway operations.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: ERA,RINF,Railway,Infrastructure
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/era-rinf/models/LinearPositioningSystem/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/era-rinf
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,81 @@
+CommunicationInterface:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - CommunicationInterface
+      description: NGSI-LD Entity type. It must be equal to 'CommunicationInterface'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasMACAddress:
+      type: string
+      description: The MAC address of the communication interface. ttl-confirmed, domain CommunicationInterface, subPropertyOf saref:hasIdentifier.
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4ehaw/hasMACAddress
+    hasIPv4Address:
+      type: string
+      format: ipv4
+      description: The IPv4 address of the communication interface. ttl-confirmed, domain CommunicationInterface.
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4ehaw/hasIPv4Address
+    hasPortNumber:
+      type: integer
+      description: The port number used by the communication interface. ttl-confirmed, domain CommunicationInterface.
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4ehaw/hasPortNumber
+    interfaceAddress:
+      type: string
+      description: The interface address. The interface may have many addresses like MAC address, IP address or others. Attested in ETSI TS 103 410-8 Table 5 with domain 'Interface'; not found as a declared OWL property in the currently-published saref4ehaw.ttl (dcterms:modified 2025-04-25) -- flagged as a possible ttl/TS synchronisation gap, provisional IRI constructed by namespace pattern. Overlaps in purpose with hasMACAddress/hasIPv4Address above (likely a more generic/later abstraction over the same three granular properties).
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4ehaw/interfaceAddress
+    transmissionRate:
+      type: number
+      description: The transmission rate of the interface, i.e. the number of bits transmitted per second (usually expressed in kbps or Mbps), in bps. ttl individual, undomained saref:Property; attached here to CommunicationInterface as the best-fitting class.
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4ehaw/TransmissionRate
+  type: object
+  description: https://saref.etsi.org/saref4ehaw/CommunicationInterface. A communication interface of a device to a communication network (ttl rdfs:comment). subClassOf s4syst:ConnectionPoint, saref:FeatureOfInterest; restricted to be a connectionPoint of some saref:Device.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4EHAW,eHealth,Communication
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4ehaw/models/CommunicationInterface/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4ehaw
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

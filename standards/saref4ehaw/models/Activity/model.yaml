@@ -1,0 +1,62 @@
+Activity:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Activity
+      description: NGSI-LD Entity type. It must be equal to 'Activity'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    activityDuration:
+      type: number
+      description: The duration of an activity, in seconds. ttl-confirmed, domain Activity, range xsd:float (s4ehaw:activityDuration).
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4ehaw/activityDuration
+    velocity:
+      type: number
+      description: The velocity of a moving entity, typically expressed in m/s. The source ttl declares s4ehaw:Velocity as an undomained saref:Property individual (no rdfs:domain); attached here to Activity as the best-fitting class (e.g. the speed of a walking or running activity).
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4ehaw/Velocity
+  type: object
+  description: https://saref.etsi.org/saref4ehaw/Activity. The activity of a patient/user, i.e. daily and nocturnal activities (ttl rdfs:comment). Superclass of DailyActivity and NocturnalActivity (both zero-own-property candidates that inherit activityDuration and velocity from here). Activity is the range of HealthActor.hasActivity.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4EHAW,eHealth,Activity
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4ehaw/models/Activity/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4ehaw
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

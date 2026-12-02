@@ -1,0 +1,50 @@
+HealthActuator:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - HealthActuator
+      description: NGSI-LD Entity type. It must be equal to 'HealthActuator'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+  type: object
+  description: 'https://saref.etsi.org/saref4ehaw/HealthActuator. Health-related Actuator, sub-class of SAREF Actuator (ttl rdfs:comment). Modelled as a subClassOf HealthDevice AND saref:Actuator (equivalence declared with SAREF core Actuator per ETSI TS 103 410-8 clause 4.2.4: ''HealthSensor and HealthActuator classes are both equivalent to SAREF Sensor/Actuator ones. They will therefore not be described within clause 4.2.3... in order to reduce duplication with SAREF documentation, see ETSI TS 103 264 for details''). It therefore inherits every property of HealthDevice (serialNb, isAttachedTo, hasInterface, locationRelativeToBody, availableFlash, availableRam, remainingBatteryLevel, computingPower, powerSource, rechargeable, numberOfPowerSource, availablePowerLevel, dimensions, weight, sendingFrequency, precision, hasFunction -- see standards/saref4ehaw/models/HealthDevice/schema.json) plus SAREF core Actuator''s own properties (out of this candidate''s 21-class scope, since SAREF core itself is not part of this translation), with nothing of its own declared in the SAREF4EHAW ontology.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4EHAW,eHealth,Device
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4ehaw/models/HealthActuator/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4ehaw
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

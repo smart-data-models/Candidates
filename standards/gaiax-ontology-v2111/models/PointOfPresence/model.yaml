@@ -1,0 +1,75 @@
+PointOfPresence:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - PointOfPresence
+      description: NGSI-LD Entity type. It must be equal to 'PointOfPresence'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    interconnectedParticipants:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Legal persons interconnecting their networks via this point of presence. Links to one or more LegalPerson entities.
+      x-ngsi:
+        type: Relationship
+    interconnectionPointIdentifier:
+      type: string
+      format: uri
+      description: Definition of the location where resources can interconnect. Links to an InterconnectionPointIdentifier entity.
+      x-ngsi:
+        type: Relationship
+    maintainedBy:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: ISP in charge of managing the IP transit (or internet transit) of this point of presence. Links to one or more InternetServiceProvider entities.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'https://w3id.org/gaia-x/2.1.11#class/PointOfPresence. Point of connection between separate communicating entities. Subclass of PhysicalResource per the Gaia-X ontology; inherited properties are documented on the PhysicalResource model and not repeated here. Note: ''maintainedBy'' is re-declared here with a narrower range (InternetServiceProvider) than PhysicalResource''s own ''maintainedBy'' (LegalPerson), per the source ontology''s slot_usage override mechanism.'
+  required:
+  - id
+  - type
+  - interconnectedParticipants
+  - interconnectionPointIdentifier
+  - maintainedBy
+  x-version: 0.0.1
+  x-model-tags: GaiaX,Ontology,Network,Infrastructure
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/gaiax-ontology-v2111/models/PointOfPresence/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/gaiax-ontology-v2111
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

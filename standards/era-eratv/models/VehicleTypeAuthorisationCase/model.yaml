@@ -1,0 +1,140 @@
+VehicleTypeAuthorisationCase:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - VehicleTypeAuthorisationCase
+      description: NGSI-LD Entity type. It must be equal to 'VehicleTypeAuthorisationCase'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    areaOfUse:
+      type: string
+      format: uri
+      description: '(32) ‘area of use of a vehicle’ means a network or networks within a Member State or a group of Member States in which a vehicle is intended to be used; Controlled-vocabulary value: IRI of a skos:Concept from the relevant ERA code list (see era-skos), not enumerated here as the source ontology leaves this range open.'
+      x-ngsi:
+        type: Property
+    authorisingMemberState:
+      type: string
+      format: uri
+      description: 'Indicates the member state where a vehicle type has been authorized. Not to be confused with Area Of Use. Controlled-vocabulary value: IRI of a skos:Concept from the relevant ERA code list (see era-skos), not enumerated here as the source ontology leaves this range open.'
+      x-ngsi:
+        type: Property
+    certificate:
+      type: string
+      format: uri
+      description: |-
+        For this Vehicle Type (and its underlying authorisation cases),
+        - the type or design examination certificate (`era:CertificationLevelDocument`) described in the relevant verification module as issued by Notified Bodies, supporting the EC Declaration(s) of Verification for the subsystems in scope of the type's authorisation by an authorizing entity.
+        - a National certificate reference (`vpa:EvidenceDocument`)
+
+        Use only if no link can be made with the underlying authorisation and its presented certificates. Target type (EvidenceDocument) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+    configDependentCompliance:
+      type: string
+      format: uri
+      description: This property is used to link a vehicle type with its conformity checks, through the authorisation case(s) Target type (Compliance) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+    configDependentCondition:
+      type: string
+      format: uri
+      description: This property is used to link a vehicle type with its restrictions, through the authorisation case(s) Target type (Compliance) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+    safetyDeclaration:
+      type: string
+      format: uri
+      description: Reference to the written declaration by the proposer referred to in Article 3(11) of Regulation (EU) No 402/2013
+      x-ngsi:
+        type: Property
+    typeRegistrationMethod:
+      type: string
+      format: uri
+      description: 'The registration method which was used in the vehicle type authorisation process. Controlled-vocabulary value: IRI of a skos:Concept from ERA''s ''Vehicle Type Registration Methods'' SKOS concept scheme (http://data.europa.eu/949/concepts/vehicle-type-registration-methods/VehicleTypeRegistrationMethods), 12 concepts, enumerated below from era-skos.'
+      x-ngsi:
+        type: Property
+      enum:
+      - http://data.europa.eu/949/concepts/vehicle-type-registration-methods/NCM
+      - http://data.europa.eu/949/concepts/vehicle-type-registration-methods/NT
+      - http://data.europa.eu/949/concepts/vehicle-type-registration-methods/NTFNP
+      - http://data.europa.eu/949/concepts/vehicle-type-registration-methods/NTFRP
+      - http://data.europa.eu/949/concepts/vehicle-type-registration-methods/NTFT2008
+      - http://data.europa.eu/949/concepts/vehicle-type-registration-methods/NTFT2016
+      - http://data.europa.eu/949/concepts/vehicle-type-registration-methods/NVAR
+      - http://data.europa.eu/949/concepts/vehicle-type-registration-methods/NVARFT2008
+      - http://data.europa.eu/949/concepts/vehicle-type-registration-methods/NVER
+      - http://data.europa.eu/949/concepts/vehicle-type-registration-methods/NVERFRP
+      - http://data.europa.eu/949/concepts/vehicle-type-registration-methods/NVERFT2008
+      - http://data.europa.eu/949/concepts/vehicle-type-registration-methods/NVERFVAR
+    concerns:
+      type: string
+      format: uri
+      description: holds as material content, constitutes, embodies the material components of the Scope. Target type (Scope) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+    constitutes:
+      type: string
+      format: uri
+      description: forms a complete, independent, possibly sole part of a request Target type (Request) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+    permissionType:
+      type: string
+      format: uri
+      description: 'the detailed process which constitutes this Case''s permission conditions Controlled-vocabulary value: IRI of a skos:Concept from the relevant ERA code list (see era-skos), not enumerated here as the source ontology leaves this range open.'
+      x-ngsi:
+        type: Property
+    status:
+      type: string
+      format: uri
+      description: 'the status of the Request, or constituting Case(s), as it is being treated by the PermittingBody Controlled-vocabulary value: IRI of a skos:Concept from the relevant ERA code list (see era-skos), not enumerated here as the source ontology leaves this range open.'
+      x-ngsi:
+        type: Property
+  type: object
+  description: |-
+    Vehicle Type Authorisation Case (era:VehicleTypeAuthorisationCase's own definition, verbatim, in the source ontology): The process, as selected by the Applicant in line with (EU)2018/545, allowing the vehicle type authorisation and/or the vehicle authorisation for placing on the market.
+    The type of authorisation cases are described in Art. 14 of (EU)2018/545, and for authorisations before the Fourth Railway Package, a HistoricalAuthorisationCase must be used.
+
+    Each authorisation case supports a VehicleTypeAuthorisationApplication and is determined by exactly one VehicleType, and a set of Vehicles, which can be empty in some cases.
+
+    For authorisations before the (EU)2018/545 legislation, use `era:VehicleAuthorisationCase. Inherits attributes from era:Case (inlined here rather than via schema $ref, per this repo's convention).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: ERA,ERATV,Railway,VehicleType
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/era-eratv/models/VehicleTypeAuthorisationCase/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/era-eratv
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

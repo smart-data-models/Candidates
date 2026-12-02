@@ -1,0 +1,474 @@
+CdrTransaction:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:CdrTransaction:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - CdrTransaction
+      description: NGSI-LD Entity type. It must be equal to 'CdrTransaction'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''CdrTransaction'' or a sub-class / extension name. When sub-classing, this defines the sub-class Extensible name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF735_CDRTransactionManagement/blob/v5.0.0/TMF735-CDR_Transaction_Management-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@type
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF735_CDRTransactionManagement/blob/v5.0.0/TMF735-CDR_Transaction_Management-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF735_CDRTransactionManagement/blob/v5.0.0/TMF735-CDR_Transaction_Management-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@schemaLocation
+    href:
+      type: string
+      description: Hyperlink reference
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF735_CDRTransactionManagement/blob/v5.0.0/TMF735-CDR_Transaction_Management-v5.0.0.oas.yaml#/components/schemas/Addressable/properties/href
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:CdrTransaction:<tmfId>. unique identifier
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF735_CDRTransactionManagement/blob/v5.0.0/TMF735-CDR_Transaction_Management-v5.0.0.oas.yaml#/components/schemas/Addressable/properties/id
+    relatedParty:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - role:
+            description: Role played by the related party or party role in the context of the specific entity it is linked to. Such as 'initiator', 'customer', 'salesAgent', 'user'
+            type: string
+          partyOrPartyRole:
+            type: object
+            description: ''
+            anyOf:
+            - type: object
+              description: A Party reference
+              allOf:
+              - $ref: '#/$defs/EntityRef'
+            - allOf:
+              - $ref: '#/$defs/EntityRef'
+              - partyId:
+                  type: string
+                  description: The identifier of the engaged party that is linked to the PartyRole object.
+                partyName:
+                  type: string
+                  description: The name of the engaged party that is linked to the PartyRole object.
+      minItems: 1
+      description: The associated party or partyRole
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF735_CDRTransactionManagement/blob/v5.0.0/TMF735-CDR_Transaction_Management-v5.0.0.oas.yaml#/components/schemas/CdrTransaction/properties/relatedParty
+    state:
+      enum:
+      - charged
+      - billed
+      - paid
+      - completed
+      type: string
+      description: Possible values for the state of the Cdr transaction
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF735_CDRTransactionManagement/blob/v5.0.0/TMF735-CDR_Transaction_Management-v5.0.0.oas.yaml#/components/schemas/CdrTransaction/properties/state
+    requestedInitialState:
+      default: created
+      enum:
+      - charged
+      type: string
+      description: Possible values for the requested initial state of the transaction from client- by default created is considered
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF735_CDRTransactionManagement/blob/v5.0.0/TMF735-CDR_Transaction_Management-v5.0.0.oas.yaml#/components/schemas/CdrTransaction/properties/requestedInitialState
+    cancellationDate:
+      type: string
+      format: date-time
+      description: Date when the transaction is cancelled. This is used when transaction is cancelled.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF735_CDRTransactionManagement/blob/v5.0.0/TMF735-CDR_Transaction_Management-v5.0.0.oas.yaml#/components/schemas/CdrTransaction/properties/cancellationDate
+    cancellationReason:
+      type: string
+      description: Reason why the transaction is cancelled. This is used when transaction is cancelled.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF735_CDRTransactionManagement/blob/v5.0.0/TMF735-CDR_Transaction_Management-v5.0.0.oas.yaml#/components/schemas/CdrTransaction/properties/cancellationReason
+    channel:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - role:
+            type: string
+          channel:
+            type: object
+            description: The channel to which the resource reference to. e.g. channel for selling product offerings, channel for opening a trouble ticket etc..
+            allOf:
+            - allOf:
+              - $ref: '#/$defs/Extensible'
+              - $ref: '#/$defs/Addressable'
+              - id:
+                  type: string
+                  description: The identifier of the referred entity.
+                href:
+                  type: string
+                  description: The URI of the referred entity.
+                name:
+                  type: string
+                  description: Name of the referred entity.
+                '@referredType':
+                  type: string
+                  description: The actual type of the target instance when needed for disambiguation.
+      description: Related channel to another entity. May be online web, mobile app, social ,etc.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF735_CDRTransactionManagement/blob/v5.0.0/TMF735-CDR_Transaction_Management-v5.0.0.oas.yaml#/components/schemas/CdrTransaction/properties/channel
+    description:
+      type: string
+      description: Description of the transaction
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF735_CDRTransactionManagement/blob/v5.0.0/TMF735-CDR_Transaction_Management-v5.0.0.oas.yaml#/components/schemas/CdrTransaction/properties/description
+    note:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - id:
+            type: string
+            description: Identifier of the note within its containing entity
+            examples:
+            - afa9-3d90aaa8da0f
+          author:
+            type: string
+            description: Author of the note
+            examples:
+            - Mr. N. Bene
+          date:
+            type: string
+            format: date-time
+            description: Date of the note
+            examples:
+            - '2020-11-20T08:00:00Z'
+          text:
+            type: string
+            description: Text of the note
+            examples:
+            - This is important
+      description: Extra information about a given entity
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF735_CDRTransactionManagement/blob/v5.0.0/TMF735-CDR_Transaction_Management-v5.0.0.oas.yaml#/components/schemas/CdrTransaction/properties/note
+    transactionItem:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - action:
+            enum:
+            - add
+            - modify
+            - delete
+            - noChange
+            type: string
+            description: action to be performed on the entity managed by the item
+          cdr:
+            type: array
+            items:
+              type: object
+              description: An occurrence of employing a product for its intended purpose with all rating details
+              properties:
+                cdrDate:
+                  type: string
+                  format: date-time
+                  description: Date of cdr
+                  examples:
+                  - '2020-09-21T09:13:16-07:00'
+                description:
+                  type: string
+                  description: Description of cdr
+                  examples:
+                  - Voicemail Retrieval
+                status:
+                  enum:
+                  - settlement
+                  - charging
+                  - charged
+                  type: string
+                  description: Possible values for the status of the Cdr
+                cdrType:
+                  type: string
+                  description: Type of cdr
+                cdrCharacteristic:
+                  type: array
+                  items:
+                    type: object
+                    description: Provides the value of a given characteristic
+                    allOf:
+                    - {}
+                cdrDirectionType:
+                  enum:
+                  - charge
+                  - refund
+                  type: string
+                  description: Possible values for the Direction of the Cdr
+                  minItems: 1
+                relatedParty:
+                  allOf:
+                  - $ref: '#/$defs/Extensible'
+                  - type: object
+                    description: RelatedParty reference. A related party defines party or party role or its reference, linked to a specific entity
+                    properties:
+                      role:
+                        description: Role played by the related party or party role in the context of the specific entity it is linked to. Such as 'initiator', 'customer', 'salesAgent', 'user'
+                        type: string
+                      partyOrPartyRole:
+                        $ref: '#/$defs/PartyRefOrPartyRoleRef'
+                  minItems: 1
+                ratedCdr:
+                  type: array
+                  items:
+                    type: object
+                    description: An occurrence of employing a cdr for its intended purpose with all rating details
+                    properties:
+                      isBilled:
+                        type: boolean
+                        description: Boolean indicating if usage have been billed or not
+                      offerTariffType:
+                        type: string
+                        description: Type of tariff applied
+                      ratingAmountType:
+                        type: string
+                        description: Type of amount
+                      ratingDate:
+                        type: string
+                        format: date-time
+                        description: Date of usage rating
+                      isTaxExempt:
+                        type: boolean
+                        description: Indicates if the rated amount is exempt of tax
+                      productRef:
+                        $ref: '#/$defs/ProductRef'
+                      taxExcludedRatingAmount:
+                        $ref: '#/$defs/Money'
+                      taxIncludedRatingAmount:
+                        $ref: '#/$defs/Money'
+                      taxRate:
+                        type: number
+                        format: float
+                        description: Tax rate
+                isBilled:
+                  type: boolean
+                  description: Boolean indicating if usage have been billed or not
+                offerTariffType:
+                  type: string
+                  description: Type of tariff applied
+                ratingAmountType:
+                  type: string
+                  description: Type of amount
+                amount:
+                  type: object
+                  description: A base / value business entity used to represent money
+                  properties:
+                    unit: {}
+                    value: {}
+                ratingDate:
+                  type: string
+                  format: date-time
+                  description: Date of usage rating
+                isTaxExempt:
+                  type: boolean
+                  description: Indicates if the rated amount is exempt of tax
+                productRef:
+                  type: object
+                  description: A Product reference
+                  allOf:
+                  - $ref: '#/$defs/Extensible'
+                  - $ref: '#/$defs/EntityRef'
+                taxExcludedRatingAmount:
+                  type: object
+                  description: A base / value business entity used to represent money
+                  properties:
+                    unit: {}
+                    value: {}
+                taxIncludedRatingAmount:
+                  type: object
+                  description: A base / value business entity used to represent money
+                  properties:
+                    unit: {}
+                    value: {}
+                taxRate:
+                  type: number
+                  format: float
+                  description: Tax rate
+            minItems: 1
+          relatedParty:
+            allOf:
+            - type: object
+              description: Base Extensible schema for use in TMForum Open-APIs - When used for in a schema it means that the Entity described by the schema MUST be extended with the @type
+              properties:
+                '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              required:
+              - '@type'
+            - type: object
+              description: RelatedParty reference. A related party defines party or party role or its reference, linked to a specific entity
+              properties:
+                role:
+                  description: Role played by the related party or party role in the context of the specific entity it is linked to. Such as 'initiator', 'customer', 'salesAgent', 'user'
+                  type: string
+                partyOrPartyRole:
+                  type: object
+                  description: ''
+                  anyOf:
+                  - $ref: '#/$defs/PartyRef'
+                  - $ref: '#/$defs/PartyRoleRef'
+            minItems: 1
+          bill:
+            type: array
+            items:
+              type: object
+              description: Bill reference.
+              allOf:
+              - allOf:
+                - {}
+                - {}
+                - {}
+            description: The bills related to this report item
+          payment:
+            type: array
+            items:
+              type: object
+              description: If an immediate payment has been done at the product order submission, the payment information are captured and stored (as a reference) in the order.
+              allOf:
+              - '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              - allOf:
+                - {}
+                - {}
+                - {}
+            description: The payments related to this report item
+          state:
+            enum:
+            - charged
+            - billed
+            - paid
+            - completed
+            type: string
+            description: Possible values for the state of the party revenue sharing transaction
+          id:
+            type: string
+            description: Identifier of the transaction item (generally it is a sequence number 01, 02, 03, ...)
+      minItems: 1
+      description: An identified part of the transaction. A transaction is decomposed into one or more transaction items.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF735_CDRTransactionManagement/blob/v5.0.0/TMF735-CDR_Transaction_Management-v5.0.0.oas.yaml#/components/schemas/CdrTransaction/properties/transactionItem
+    creationDate:
+      type: string
+      format: date-time
+      description: Date and time when the ProductOrder was created
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF735_CDRTransactionManagement/blob/v5.0.0/TMF735-CDR_Transaction_Management-v5.0.0.oas.yaml#/components/schemas/CdrTransaction/properties/creationDate
+    completionDate:
+      type: string
+      format: date-time
+      description: Date when the ProductOrder was completed
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF735_CDRTransactionManagement/blob/v5.0.0/TMF735-CDR_Transaction_Management-v5.0.0.oas.yaml#/components/schemas/CdrTransaction/properties/completionDate
+  type: object
+  description: A party revenue sharing transaction is a type of transaction which can be used to launch a revenue share between a partner and a service provider or between multiple partners (TM Forum TMF735 CDR Transaction Management 5.0.0, OpenAPI component CdrTransaction; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - tmfType
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/CdrTransaction/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

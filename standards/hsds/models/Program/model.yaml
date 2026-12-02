@@ -1,0 +1,383 @@
+Program:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity (NGSI-LD): urn:ngsi-ld:Program:<HSDS id>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Program
+      description: NGSI-LD Entity type. It must be equal to 'Program'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hsdsId:
+      type: string
+      description: The identifier for the program. Each program must have a unique identifier. HSDS field 'id', renamed because 'id' is reserved in NGSI-LD.
+      x-ngsi:
+        type: Property
+        model: https://raw.githubusercontent.com/openreferral/specification/v3.3.1/schema/program.json#/properties/id
+      format: uuid
+    organization_id:
+      type: string
+      format: uri
+      description: The identifier for the organization which the program belongs to. Each program must belong to a single organization, and the identifier for that organization should be given here. In HSDS this is an HSDS identifier (uuid); here it holds the URN of the Organization entity (urn:ngsi-ld:Organization:<HSDS id>).
+      x-ngsi:
+        type: Relationship
+        model: https://raw.githubusercontent.com/openreferral/specification/v3.3.1/schema/program.json#/properties/organization_id
+    name:
+      type: string
+      description: The name of the program.
+      x-ngsi:
+        type: Property
+        model: https://raw.githubusercontent.com/openreferral/specification/v3.3.1/schema/program.json#/properties/name
+    alternate_name:
+      type: string
+      description: The (optional) alternative name for the program.
+      x-ngsi:
+        type: Property
+        model: https://raw.githubusercontent.com/openreferral/specification/v3.3.1/schema/program.json#/properties/alternate_name
+    description:
+      type: string
+      description: A free text description of the program
+      x-ngsi:
+        type: Property
+        model: https://raw.githubusercontent.com/openreferral/specification/v3.3.1/schema/program.json#/properties/description
+    attributes:
+      type: array
+      description: A link between a service and one or more classifications that describe the nature of the service provided.
+      x-ngsi:
+        type: Property
+        model: https://raw.githubusercontent.com/openreferral/specification/v3.3.1/schema/program.json#/properties/attributes
+      items:
+        title: attribute
+        description: 'A link between a service and one or more classifications that describe the nature of the service provided. (HSDS object ''attribute'': https://raw.githubusercontent.com/openreferral/specification/v3.3.1/schema/attribute.json)'
+        type: object
+        properties:
+          id:
+            type: string
+            title: Identifier
+            description: The identifier of the attribute entry. Each attribute entry should have a unique identifier.
+            format: uuid
+          link_id:
+            type: string
+            title: Link Identifier
+            description: The identifier of the entity to which this taxonomy term applies.
+            format: uuid
+          taxonomy_term_id:
+            type: string
+            title: Taxonomy Term Identifier
+            description: The identifier of this taxonomy term from the taxonomy table.
+            format: uuid
+          link_type:
+            type: string
+            title: Link Type
+            description: A code taken from an enumerated open codelist to indicate what the taxonomy term describes, e.g. the service eligibility or intended audience.
+          link_entity:
+            type: string
+            title: Link Entity
+            description: The table of the Link Identifier.
+          value:
+            type: string
+            title: Value
+            description: The value (if any) of an attribute.
+          taxonomy_term:
+            title: Taxonomy Term
+            description: Each service can be categorized according to one or more taxonomy terms. The taxonomy_term object contains a list of taxonomy terms, their names, and, for hierarchical taxonomies, their structure.
+            type: object
+            properties:
+              id:
+                type: string
+                title: Identifier
+                description: The identifier for this taxonomy term. Each taxonomy term must have a unique identifier, within the scope of the dataset.
+                format: uuid
+              code:
+                type: string
+                title: Code
+                description: The term identfier as used in the taxonomy. This and the taxonomy_id combined define the term.
+              name:
+                type: string
+                title: Name
+                description: The taxonomy term itself.
+              description:
+                type: string
+                title: Description
+                description: A free text description of the term.
+              parent_id:
+                type: string
+                title: Parent Identifier
+                description: If this is a child term in a hierarchical taxonomy, give the identifier of the parent category. For top-level categories, this is not required.
+                format: uuid
+              taxonomy:
+                type: string
+                title: Taxonomy
+                description: If this is an established taxonomy, a free text description of which taxonomy is in use. If possible, provide a URI.
+              taxonomy_detail:
+                title: Taxonomy
+                description: Taxonomies from which taxonomy terms are taken
+                type: object
+                properties:
+                  id:
+                    type: string
+                    title: Identifier
+                    description: The identifier of the taxonomy. Each entry must have a unique identifier
+                    format: uuid
+                  name:
+                    type: string
+                    title: Name
+                    description: The name of the taxonomy from which terms are sourced.
+                  description:
+                    type: string
+                    title: Description
+                    description: A free text description of the taxonomy.
+                  uri:
+                    type: string
+                    title: URI
+                    description: The URI of the taxonomy.
+                    format: uri
+                  version:
+                    type: string
+                    title: Version
+                    description: The version of the taxonomy.
+                  metadata:
+                    type: array
+                    title: Metadata
+                    description: A record of the changes that have been made to the data in order to maintain provenance information.
+                    items:
+                      $ref: '#/$defs/metadata'
+                required:
+                - id
+                - name
+                - description
+              language:
+                type: string
+                title: Language
+                description: An ISO 639-1, ISO 639-2, or ISO 639-3 [language code](http://www.loc.gov/standards/iso639-2/php/code_list.php) to represent the language of the term. The three-letter codes from ISO 639-2 and ISO 639-3 provide greater accuracy when describing variants of languages, which may be relevant to particular communities.
+              taxonomy_id:
+                type: string
+                title: Taxonomy Identifier
+                description: The identifier of the taxonomy containing the term.
+                format: uuid
+              term_uri:
+                type: string
+                title: Term URI
+                description: URI of the term.
+                format: uri
+              metadata:
+                type: array
+                title: Metadata
+                description: A record of the changes that have been made to the data in order to maintain provenance information.
+                items:
+                  title: metadata
+                  description: 'A record of the changes that have been made to the data in order to maintain provenance information. (HSDS object ''metadata'': https://raw.githubusercontent.com/openreferral/specification/v3.3.1/schema/metadata.json)'
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      title: Identifier
+                      description: The identifier for this metadata. Each entry must have a unique identifier.
+                      format: uuid
+                    resource_id:
+                      type: string
+                      title: Resource Identifier
+                      description: The identifier of the resource (service, program, location, address, or contact) that this metadata describes.
+                      format: uuid
+                    resource_type:
+                      type: string
+                      title: Resource Type
+                      description: The type of entity being referenced.
+                    last_action_date:
+                      type: string
+                      title: Last Action Date
+                      description: 'The date when data was changed. (HSDS tabular type: date.)'
+                    last_action_type:
+                      type: string
+                      title: Last Action Type
+                      description: The kind of change made to the data.
+                    field_name:
+                      type: string
+                      title: Field Name
+                      description: The name of field that has been modified.
+                    previous_value:
+                      type: string
+                      title: Previous Value
+                      description: The previous value of the field that has been modified.
+                    replacement_value:
+                      type: string
+                      title: Replacement Value
+                      description: The new value of the field that has been modified.
+                    updated_by:
+                      type: string
+                      title: Updated By
+                      description: The name of the person who modified the field.
+                  required:
+                  - id
+                  - last_action_date
+                  - last_action_type
+                  - field_name
+                  - previous_value
+                  - replacement_value
+                  - updated_by
+            required:
+            - id
+            - name
+            - description
+          metadata:
+            type: array
+            title: Metadata
+            description: A record of the changes that have been made to the data in order to maintain provenance information.
+            items:
+              title: metadata
+              description: 'A record of the changes that have been made to the data in order to maintain provenance information. (HSDS object ''metadata'': https://raw.githubusercontent.com/openreferral/specification/v3.3.1/schema/metadata.json)'
+              type: object
+              properties:
+                id:
+                  type: string
+                  title: Identifier
+                  description: The identifier for this metadata. Each entry must have a unique identifier.
+                  format: uuid
+                resource_id:
+                  type: string
+                  title: Resource Identifier
+                  description: The identifier of the resource (service, program, location, address, or contact) that this metadata describes.
+                  format: uuid
+                resource_type:
+                  type: string
+                  title: Resource Type
+                  description: The type of entity being referenced.
+                last_action_date:
+                  type: string
+                  title: Last Action Date
+                  description: 'The date when data was changed. (HSDS tabular type: date.)'
+                last_action_type:
+                  type: string
+                  title: Last Action Type
+                  description: The kind of change made to the data.
+                field_name:
+                  type: string
+                  title: Field Name
+                  description: The name of field that has been modified.
+                previous_value:
+                  type: string
+                  title: Previous Value
+                  description: The previous value of the field that has been modified.
+                replacement_value:
+                  type: string
+                  title: Replacement Value
+                  description: The new value of the field that has been modified.
+                updated_by:
+                  type: string
+                  title: Updated By
+                  description: The name of the person who modified the field.
+              required:
+              - id
+              - last_action_date
+              - last_action_type
+              - field_name
+              - previous_value
+              - replacement_value
+              - updated_by
+          label:
+            type: string
+            title: Label
+            description: A free text label of the attribute.
+        required:
+        - id
+    metadata:
+      type: array
+      description: A record of the changes that have been made to the data in order to maintain provenance information.
+      x-ngsi:
+        type: Property
+        model: https://raw.githubusercontent.com/openreferral/specification/v3.3.1/schema/program.json#/properties/metadata
+      items:
+        title: metadata
+        description: 'A record of the changes that have been made to the data in order to maintain provenance information. (HSDS object ''metadata'': https://raw.githubusercontent.com/openreferral/specification/v3.3.1/schema/metadata.json)'
+        type: object
+        properties:
+          id:
+            type: string
+            title: Identifier
+            description: The identifier for this metadata. Each entry must have a unique identifier.
+            format: uuid
+          resource_id:
+            type: string
+            title: Resource Identifier
+            description: The identifier of the resource (service, program, location, address, or contact) that this metadata describes.
+            format: uuid
+          resource_type:
+            type: string
+            title: Resource Type
+            description: The type of entity being referenced.
+          last_action_date:
+            type: string
+            title: Last Action Date
+            description: 'The date when data was changed. (HSDS tabular type: date.)'
+          last_action_type:
+            type: string
+            title: Last Action Type
+            description: The kind of change made to the data.
+          field_name:
+            type: string
+            title: Field Name
+            description: The name of field that has been modified.
+          previous_value:
+            type: string
+            title: Previous Value
+            description: The previous value of the field that has been modified.
+          replacement_value:
+            type: string
+            title: Replacement Value
+            description: The new value of the field that has been modified.
+          updated_by:
+            type: string
+            title: Updated By
+            description: The name of the person who modified the field.
+        required:
+        - id
+        - last_action_date
+        - last_action_type
+        - field_name
+        - previous_value
+        - replacement_value
+        - updated_by
+  type: object
+  description: 'The details of collections of related services. (Human Services Data Specification 3.3.1, object ''program'': https://raw.githubusercontent.com/openreferral/specification/v3.3.1/schema/program.json. Field names are kept verbatim (snake_case) except ''id'' -> ''hsdsId''.)'
+  required:
+  - id
+  - type
+  - hsdsId
+  - name
+  - description
+  - organization_id
+  x-version: 0.0.1
+  x-model-tags: HSDS,OpenReferral,HumanServices,SocialServices
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/hsds/models/Program/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-SA-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

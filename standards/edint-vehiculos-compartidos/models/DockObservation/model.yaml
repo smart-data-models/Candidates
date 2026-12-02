@@ -1,0 +1,117 @@
+DockObservation:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - DockObservation
+      description: NGSI-LD Entity type. It must be equal to 'DockObservation'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: Description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    madeBySensor:
+      type: string
+      format: uri
+      description: The DockSensor that made this observation (sosa:madeBySensor).
+      x-ngsi:
+        type: Relationship
+    featureOfInterest:
+      type: string
+      format: uri
+      description: The Dock whose availability was observed (sosa:hasFeatureOfInterest).
+      x-ngsi:
+        type: Relationship
+    observedProperty:
+      type: string
+      format: uri
+      description: The property that was observed (sosa:observedProperty).
+      x-ngsi:
+        type: Relationship
+    result:
+      type:
+      - string
+      - number
+      - boolean
+      description: The simple value of the observation, typically free/occupied (sosa:hasSimpleResult). The source ontology does not constrain its datatype; left permissive.
+      x-ngsi:
+        type: Property
+    resultTime:
+      type: string
+      format: date-time
+      description: Instant when the observation result was generated (sosa:resultTime).
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    phenomenonTime:
+      type: string
+      format: date-time
+      description: Instant or interval when the observed situation occurred (sosa:phenomenonTime).
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+  type: object
+  description: Observation by a dock sensor that detects the dock's availability -- free to park a vehicle, or occupied (edintvc:DockObservation, subclass of sosa:Observation).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: EDINT,Transportation
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/edint-vehiculos-compartidos/models/DockObservation/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,112 @@
+WaterMeter:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - WaterMeter
+      description: NGSI-LD Entity type. It must be equal to 'WaterMeter'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    location:
+      type: object
+      description: Geoproperty. Geojson reference to the item. Maps to geo:hasGeometry in the SAREF4WATR/GeoSPARQL ontology.
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+        coordinates:
+          type: array
+          items:
+            type: number
+    hasFabricationNumber:
+      type: string
+      description: subPropertyOf saref:hasIdentifier. The fabrication number of a device. Maps to s4watr:hasFabricationNumber.
+      x-ngsi:
+        type: Property
+    hasFirmwareVersion:
+      type: string
+      description: subPropertyOf saref:hasVersion. The firmware version of a device. Maps to s4watr:hasFirmwareVersion.
+      x-ngsi:
+        type: Property
+    hasHardwareVersion:
+      type: string
+      description: subPropertyOf saref:hasVersion. The hardware version of a device. Maps to s4watr:hasHardwareVersion.
+      x-ngsi:
+        type: Property
+    operatesAtRadioFrequency:
+      type: number
+      description: The radio frequency (Hz) at which a device operates. Maps to s4watr:operatesAtRadioFrequency.
+      x-ngsi:
+        type: Property
+    requiresPower:
+      type: number
+      description: The power (W) required by a device. Maps to s4watr:requiresPower.
+      x-ngsi:
+        type: Property
+    hasProperty:
+      type: array
+      description: The water-meter-specific properties (battery/operating-time telemetry) this meter reports, drawn from the SAREF4WATR WaterMeterProperty taxonomy. Maps to saref:hasProperty.
+      x-ngsi:
+        type: Property
+      items:
+        type: string
+        enum:
+        - BatteryOperatingTime
+        - BatteryRemainingTime
+        - BatteryLastChange
+        - MeterOnTime
+        - MeterOperatingTime
+    observes:
+      type: array
+      description: The water-flow properties this meter observes/measures, drawn from the SAREF4WATR WaterFlowProperty taxonomy. Maps to saref:observes.
+      x-ngsi:
+        type: Property
+      items:
+        type: string
+        enum:
+        - FlowPressure
+        - FlowRate
+        - FlowTemperature
+        - FlowVolume
+  type: object
+  description: 'https://saref.etsi.org/saref4watr/WaterMeter. A water meter is an instrument intended to measure continuously, memorize, and display the volume of water passing through the meter. Subclass of WaterDevice and saref:Meter (saref:Meter imported, not separately modeled here) per the SAREF4WATR ontology, restricted to saref:hasProperty allValuesFrom s4watr:WaterMeterProperty and saref:observes someValuesFrom s4watr:WaterFlowProperty. WaterMeter adds real restrictions beyond WaterDevice so it is given a full schema here rather than a bare stub. Own properties: hasFabricationNumber, hasFirmwareVersion, hasHardwareVersion, operatesAtRadioFrequency, requiresPower (repeated from WaterDevice), plus hasProperty, observes.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4WATR,Water,Device
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4watr/models/WaterMeter/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4watr
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

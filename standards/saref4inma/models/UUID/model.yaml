@@ -1,0 +1,59 @@
+UUID:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - UUID
+      description: NGSI-LD Entity type. It must be equal to 'UUID'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasUUIDValue:
+      type: string
+      format: uuid
+      pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$
+      description: The value of the UUID in its canonical 8-4-4-4-12 hexadecimal textual representation.
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4inma/hasUUIDValue
+  type: object
+  description: https://saref.etsi.org/saref4inma/UUID . A universally unique identifier (UUID) is a 128-bit number used to identify items, also known as a globally unique identifier (GUID); documented in ISO/IEC 11578:1996 and ITU-T Rec. X.667 | ISO/IEC 9834-8:2005. Subclass of s4inma:ID per the SAREF4INMA ontology; the generic hasIDValue property is inherited from ID and documented there (this class uses the equivalent, more specific hasUUIDValue property instead, which is declared in the ontology as a sub-property of hasIDValue).
+  required:
+  - id
+  - type
+  - hasUUIDValue
+  x-version: 0.0.1
+  x-model-tags: SAREF4INMA,Identifier,Manufacturing
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4inma/models/UUID/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4inma
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

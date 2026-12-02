@@ -1,0 +1,104 @@
+StorageConfiguration:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - StorageConfiguration
+      description: NGSI-LD Entity type. It must be equal to 'StorageConfiguration'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    storageCompression:
+      type: array
+      items:
+        type: string
+      description: Available compression features. Controlled-vocabulary value (CompressionAlgorithm), enumeration not resolved in this pass.
+      x-ngsi:
+        type: Property
+    storageDeduplication:
+      type: array
+      items:
+        type: string
+      description: Deduplication features available for the storage service (e.g. inline or post-processing). Controlled-vocabulary value (DeduplicationMethod), enumeration not resolved in this pass.
+      x-ngsi:
+        type: Property
+    storageEncryption:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Available encryption features. Links to one or more Encryption entities.
+      x-ngsi:
+        type: Relationship
+    storageRedundancyMechanism:
+      type: array
+      items:
+        type: string
+      description: Underlying data protection mechanism (e.g. RAID levels or Erasure Codes). Controlled-vocabulary value (StorageRedundancyMechanism), enumeration not resolved in this pass.
+      x-ngsi:
+        type: Property
+    storageProtection:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Available data protection features. Links to one or more DataProtectionPolicy entities.
+      x-ngsi:
+        type: Relationship
+    storageQoS:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Available QoS class for the storage service. Links to one or more QoS entities.
+      x-ngsi:
+        type: Relationship
+    blockSize:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Available block size(s) to be used. Links to one or more MemorySize entities.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: https://w3id.org/gaia-x/2.1.11#class/StorageConfiguration. Represents the attributes that are configurable at service instantiation for storage service offerings. Subclass of InstantiationRequirement per the Gaia-X ontology; inherited properties are documented on the InstantiationRequirement model and not repeated here.
+  required:
+  - id
+  - type
+  - storageEncryption
+  x-version: 0.0.1
+  x-model-tags: GaiaX,Ontology,Storage
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/gaiax-ontology-v2111/models/StorageConfiguration/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/gaiax-ontology-v2111
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,218 @@
+Bridge:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Bridge
+      description: NGSI-LD Entity type. It must be equal to 'Bridge'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    conditionOfConstruction:
+      type: string
+      enum:
+      - declined
+      - demolished
+      - functional
+      - projected
+      - ruin
+      - underConstruction
+      description: Indicates the life-cycle status of the construction. [cf. INSPIRE]
+      x-ngsi:
+        type: Property
+    dateOfConstruction:
+      type: string
+      format: date
+      description: Indicates the date at which the construction was completed.
+      x-ngsi:
+        type: Property
+    dateOfDemolition:
+      type: string
+      format: date
+      description: Indicates the date at which the construction was demolished.
+      x-ngsi:
+        type: Property
+    class:
+      type: string
+      description: Indicates the specific type of the Bridge or BridgePart. Coded value, typically drawn from an OGC CityGML code list (not resolved to a closed enum in this pass).
+      x-ngsi:
+        type: Property
+    function:
+      type: array
+      items:
+        type: string
+      description: Specifies the intended purposes of the Bridge or BridgePart. Coded value, typically drawn from an OGC CityGML code list (not resolved to a closed enum in this pass).
+      x-ngsi:
+        type: Property
+    usage:
+      type: array
+      items:
+        type: string
+      description: Specifies the actual uses of the Bridge or BridgePart. Coded value, typically drawn from an OGC CityGML code list (not resolved to a closed enum in this pass).
+      x-ngsi:
+        type: Property
+    isMovable:
+      type: boolean
+      description: Indicates whether the Bridge or BridgePart can be moved to allow for watercraft to pass.
+      x-ngsi:
+        type: Property
+    height:
+      type: array
+      items:
+        type: object
+        properties:
+          highReference:
+            type: string
+            description: gml:CodeType. The high point used to calculate this height value. [cf. INSPIRE]
+          lowReference:
+            type: string
+            description: gml:CodeType. The low point used to calculate this height value. [cf. INSPIRE]
+          status:
+            type: string
+            enum:
+            - estimated
+            - measured
+            description: How this height was captured. [cf. INSPIRE]
+          value:
+            type: number
+            description: The height value, in metres, above or below ground.
+      description: Specifies qualified heights of the construction above or below ground -- CityGML 3.0's structured replacement for the classic flat 'measuredHeight' attribute. Each entry has highReference/lowReference (gml:CodeType, the reference points the height was measured between), status (estimated/measured/calculated), and value (the height, in metres). [cf. INSPIRE]
+      x-ngsi:
+        type: Property
+    genericAttributes:
+      type: object
+      description: 'Open StructuredValue for additional name/value attributes beyond the typed properties above, per CityGML 3.0''s own formal generic-attribute extension mechanism (generics.xsd: CodeAttribute, StringAttribute, DoubleAttribute, IntAttribute, DateAttribute, UriAttribute, MeasureAttribute, GenericAttributeSet). Not schema-validated by this candidate; use the typed properties above where one exists.'
+      x-ngsi:
+        type: Property
+    geographicalExtent:
+      type: array
+      items:
+        type: number
+      minItems: 6
+      maxItems: 6
+      description: Bounding box of the City Object as [minx, miny, minz, maxx, maxy, maxz], per the source CityJSON schema's shared _AbstractCityObject.geographicalExtent.
+      x-ngsi:
+        type: Property
+    parents:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: IDs of the parent City Object(s) in the same dataset, per the source CityJSON schema's shared _AbstractCityObject.parents.
+      x-ngsi:
+        type: Relationship
+    children:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: IDs of the child City Object(s) in the same dataset, per the source CityJSON schema's shared _AbstractCityObject.children.
+      x-ngsi:
+        type: Relationship
+    address:
+      type: array
+      items:
+        type: object
+        properties:
+          location:
+            type: object
+            description: Dereferenced GeoJSON MultiPoint for this address entry, flattened from the source schema's address[].location (a CityJSON MultiPoint of vertex indices).
+            x-ngsi:
+              type: GeoProperty
+            properties:
+              type:
+                type: string
+                enum:
+                - MultiPoint
+              coordinates:
+                type: array
+        description: Per the source schema, an address entry may carry additional fields beyond `location` (e.g. street/house-number conventions inherited from CityGML xAL addressing) that are not fixed by this JSON Schema; only `location` is structurally declared.
+      description: Property/Relationship mix. One or more addresses associated with this Bridge, per the source schema's address property (present only on Building, BuildingUnit, Bridge, BridgePart).
+    geometryLoD0:
+      type: object
+      description: Dereferenced GeoJSON geometry (MultiPolygon) for this Bridge at major Level of Detail 0 (covers source `lod` values 0 and 0.0-0.3), flattened from CityJSON's native shared-vertex-array + boundary-index representation. Optional; present only if the source CityJSON file provides a Geometry entry at this LoD for this object. Surface `semantics`, `material`, and `texture` are not carried into this GeoProperty -- only boundary coordinates.
+      x-ngsi:
+        type: GeoProperty
+      properties:
+        type:
+          type: string
+          enum:
+          - MultiPolygon
+        coordinates:
+          type: array
+    geometryLoD1:
+      type: object
+      description: Dereferenced GeoJSON geometry (MultiPolygon) for this Bridge at major Level of Detail 1 (covers source `lod` values 1 and 1.0-1.3), flattened from CityJSON's native shared-vertex-array + boundary-index representation. Optional; present only if the source CityJSON file provides a Geometry entry at this LoD for this object. Surface `semantics`, `material`, and `texture` are not carried into this GeoProperty -- only boundary coordinates.
+      x-ngsi:
+        type: GeoProperty
+      properties:
+        type:
+          type: string
+          enum:
+          - MultiPolygon
+        coordinates:
+          type: array
+    geometryLoD2:
+      type: object
+      description: Dereferenced GeoJSON geometry (MultiPolygon) for this Bridge at major Level of Detail 2 (covers source `lod` values 2 and 2.0-2.3), flattened from CityJSON's native shared-vertex-array + boundary-index representation. Optional; present only if the source CityJSON file provides a Geometry entry at this LoD for this object. Surface `semantics`, `material`, and `texture` are not carried into this GeoProperty -- only boundary coordinates.
+      x-ngsi:
+        type: GeoProperty
+      properties:
+        type:
+          type: string
+          enum:
+          - MultiPolygon
+        coordinates:
+          type: array
+    geometryLoD3:
+      type: object
+      description: Dereferenced GeoJSON geometry (MultiPolygon) for this Bridge at major Level of Detail 3 (covers source `lod` values 3 and 3.0-3.3), flattened from CityJSON's native shared-vertex-array + boundary-index representation. Optional; present only if the source CityJSON file provides a Geometry entry at this LoD for this object. Surface `semantics`, `material`, and `texture` are not carried into this GeoProperty -- only boundary coordinates.
+      x-ngsi:
+        type: GeoProperty
+      properties:
+        type:
+          type: string
+          enum:
+          - MultiPolygon
+        coordinates:
+          type: array
+  type: object
+  description: https://www.cityjson.org/schemas/2.0.2/cityobjects.schema.json#Bridge. A structure providing passage over an obstacle, e.g. a road or rail bridge. Part of the Bridge family of City Objects. Typed attributes cross-referenced from the CityGML 3.0 Bridge module (schemas.opengis.net/citygml/), the data model CityJSON's own attributes are informally derived from.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: CityJSON,Bridge
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/cityjson-v2/models/Bridge/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/cityjson-v2
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

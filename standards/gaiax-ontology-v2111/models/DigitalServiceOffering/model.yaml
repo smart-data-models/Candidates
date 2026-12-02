@@ -1,0 +1,129 @@
+DigitalServiceOffering:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - DigitalServiceOffering
+      description: NGSI-LD Entity type. It must be equal to 'DigitalServiceOffering'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    digitalServiceOfferingName:
+      type: string
+      description: A human readable name of the service offering.
+      x-ngsi:
+        type: Property
+    digitalServiceOfferingShortDescription:
+      type: string
+      description: A short textual description (not contractual).
+      x-ngsi:
+        type: Property
+    digitalServiceOfferingProvider:
+      type: string
+      format: uri
+      description: A resolvable link to the Gaia-X Credential of the participant providing the service. Links to a LegalPerson entity.
+      x-ngsi:
+        type: Relationship
+    digitalServiceOfferingIdentifier:
+      type: string
+      description: A unique UUID identifier for the service offering.
+      x-ngsi:
+        type: Property
+    keyword:
+      type: array
+      items:
+        type: string
+      description: Keywords that describe/tag the service.
+      x-ngsi:
+        type: Property
+    digitalServiceOfferingLaunchDate:
+      type: string
+      description: Date and time when the service offering can be instantiated (xsd:string in the source ontology).
+      x-ngsi:
+        type: Property
+    digitalServiceOfferingEndDate:
+      type: string
+      description: Date and time when the service instances will be stopped (xsd:string in the source ontology).
+      x-ngsi:
+        type: Property
+    digitalServiceOfferingTermsAndConditions:
+      type: string
+      format: uri
+      description: The terms and conditions that apply to the provider (SLA, ...). Links to a ServiceTermsAndConditions entity.
+      x-ngsi:
+        type: Relationship
+    digitalServiceUsageTermsAndConditions:
+      type: string
+      format: uri
+      description: The terms and conditions that apply to the consumer. Links to a UsageTermsAndConditions entity.
+      x-ngsi:
+        type: Relationship
+    digitalServiceUsageDataPolicy:
+      type: string
+      format: uri
+      description: Defines how the supplier can use the data related to customer usage. Links to a TermsAndConditions entity.
+      x-ngsi:
+        type: Relationship
+    digitalServiceLegalDocuments:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: A list of legal documents governing the service offering delivery. Links to one or more LegalDocument entities.
+      x-ngsi:
+        type: Relationship
+    digitalServiceOfferingContactInformation:
+      type: string
+      format: uri
+      description: The contact information where prospects/customers can reach the provider. Links to a ContactInformation entity.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: https://w3id.org/gaia-x/2.1.11#class/DigitalServiceOffering. The virtual base class for any kind of digital service (for inheritance, not for instantiation). Subclass of GaiaXEntity per the Gaia-X ontology; inherited properties are documented on the GaiaXEntity model and not repeated here. Included here per the full-ontology translation scope even though the source ontology marks it as a base class not meant for direct instantiation.
+  required:
+  - id
+  - type
+  - digitalServiceOfferingName
+  - digitalServiceOfferingShortDescription
+  - digitalServiceOfferingProvider
+  - digitalServiceOfferingIdentifier
+  - digitalServiceOfferingLaunchDate
+  - digitalServiceOfferingTermsAndConditions
+  - digitalServiceUsageTermsAndConditions
+  - digitalServiceUsageDataPolicy
+  - digitalServiceLegalDocuments
+  x-version: 0.0.1
+  x-model-tags: GaiaX,Ontology,ServiceOffering
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/gaiax-ontology-v2111/models/DigitalServiceOffering/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/gaiax-ontology-v2111
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,125 @@
+DischargeOrder:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - DischargeOrder
+      description: NGSI-LD Entity type. It must be equal to 'DischargeOrder'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Human-readable label.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    createdBy:
+      type: string
+      description: businessService:createdBy (inherited from BusinessTransaction via Order). Creator of the business transaction.
+      x-ngsi:
+        type: Property
+    hasSequenceNumber:
+      type: string
+      description: businessService:hasSequenceNumber (inherited from BusinessTransaction via Order).
+      x-ngsi:
+        type: Property
+    transportPlanIssuanceTime:
+      type: string
+      format: date-time
+      description: businessService:transportPlanIssuanceTime (inherited from BusinessTransaction via Order).
+      x-ngsi:
+        type: Property
+    transportPlanSequenceNumber:
+      type: string
+      description: businessService:transportPlanSequenceNumber (inherited from BusinessTransaction via Order).
+      x-ngsi:
+        type: Property
+    transportPlanTotalNumber:
+      type: string
+      description: businessService:transportPlanTotalNumber (inherited from BusinessTransaction via Order).
+      x-ngsi:
+        type: Property
+    dischargePortOfCall:
+      type: string
+      description: simple-bs:dischargePortOfCall (SIMPLE extension, domain BusinessTransaction, inherited via Order). Port attended within a voyage to discharge the cargo.
+      x-ngsi:
+        type: Property
+    loadPortOfCall:
+      type: string
+      description: simple-bs:loadPortOfCall (SIMPLE extension, domain BusinessTransaction, inherited via Order). Port attended within a voyage to load the cargo.
+      x-ngsi:
+        type: Property
+    summaryDeclaration:
+      type: string
+      description: simple-bs:summaryDeclaration. The Entry Summary Declaration number, required as a prerequisite for assigning a customs destination to goods introduced into a customs territory.
+      x-ngsi:
+        type: Property
+    hasService:
+      type: string
+      format: uri
+      description: 'businessService:hasService (inherited from BusinessTransaction via Order). The logistics service this order is part of. Range: LogisticsService (this candidate''s TransportService or CargoHandlingService).'
+      x-ngsi:
+        type: Relationship
+    involvedActor:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'businessService:involvedActor (inherited from BusinessTransaction via Order). Legal persons playing a role in this order. Range: LegalPerson (out of scope of this candidate).'
+      x-ngsi:
+        type: Relationship
+    involvedEvent:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'businessService:involvedEvent (inherited from BusinessTransaction via Order). Logistics events involved with this order. Range: Event (out of scope of this candidate).'
+      x-ngsi:
+        type: Relationship
+    partOfTransportMovementType:
+      type: string
+      format: uri
+      description: 'businessService:partOfTransportMovementType (inherited from BusinessTransaction via Order). Whether this order is part of main-, on- or pre-carriage. Range: Classifications:TransportMovementType (out of scope of this candidate).'
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: Order in which an organisation is made responsible of / agrees to discharge some cargo, e.g. inside a rail terminal (simple-bs:DischargeOrder, SIMPLE extension to the FEDeRATED Business Service ontology, subclass of Order, itself a subclass of BusinessTransaction).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: FEDeRATED,SIMPLE,Logistics,BusinessService
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/simple-federated-businessservice/models/DischargeOrder/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/simple-federated-businessservice
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

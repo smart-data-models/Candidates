@@ -1,0 +1,143 @@
+CadastralConstruction:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - CadastralConstruction
+      description: NGSI-LD Entity type. It must be equal to 'CadastralConstruction'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: Description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    onCadastralProperty:
+      type: string
+      format: uri
+      description: The CadastralProperty this construction is located on (edintcat:onCadastralProperty).
+      x-ngsi:
+        type: Relationship
+    hasUse:
+      type: string
+      enum:
+      - Residential
+      - Industrial
+      - Offices
+      - Commercial
+      - Sports
+      - Entertainment
+      - LeisureHospitality
+      - Healthcare
+      - Cultural
+      - Religious
+      - Educational
+      - Singular
+      - StorageParking
+      - GreenSpace
+      - Agricultural
+      description: Primary use of the construction, from the Uso controlled vocabulary (edintcat:hasUse).
+      x-ngsi:
+        type: Property
+    hasRenovation:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Renovation event(s) this construction has undergone (edintcat:hasRenovation).
+      x-ngsi:
+        type: Relationship
+    constructionYear:
+      type: string
+      description: Year the building was constructed (edintcat:constructionYear), xsd:gYear, e.g. '2012'.
+      x-ngsi:
+        type: Property
+    staircase:
+      type: string
+      description: Staircase identifier for the construction unit within a building (edintcat:staircase).
+      x-ngsi:
+        type: Property
+    floor:
+      type: string
+      description: Floor level identifier, can include basement levels like '-1', '-2' (edintcat:floor).
+      x-ngsi:
+        type: Property
+    door:
+      type: string
+      description: Door or unit identifier within a floor and staircase (edintcat:door).
+      x-ngsi:
+        type: Property
+    supportPercentage:
+      type: number
+      description: Percentage of the construction area considered support area / common elements (edintcat:supportPercentage).
+      x-ngsi:
+        type: Property
+    hasGeometry:
+      type: string
+      format: uri
+      description: Reference to the construction's geometry, typically carrying its area (geosparql:hasGeometry); see CadastralParcel.hasGeometry for the modeling rationale.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'Building or construction registered on a cadastral property: area, use, construction characteristics, and renovations (edintcat:CadastralConstruction, subclass of geosparql:Feature). Located on exactly one cadastral property.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: EDINT,UrbanInfrastructure
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/edint-catastro/models/CadastralConstruction/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

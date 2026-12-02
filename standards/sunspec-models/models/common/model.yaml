@@ -1,0 +1,94 @@
+common:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:common:<Mn>-<SN> (manufacturer and serial number of the device).'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - common
+      description: NGSI-LD Entity type. It must be equal to 'common'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    Mn:
+      type: string
+      maxLength: 32
+      description: 'Manufacturer. Well known value registered with SunSpec for compliance. SunSpec type string. Static value (does not change during operation). Mandatory in SunSpec. Standards: IEEE 1547-2018.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_1.json#Mn
+    Md:
+      type: string
+      maxLength: 32
+      description: 'Model. Manufacturer specific value (32 chars). SunSpec type string. Static value (does not change during operation). Mandatory in SunSpec. Standards: IEEE 1547-2018.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_1.json#Md
+    Opt:
+      type: string
+      maxLength: 16
+      description: Options. Manufacturer specific value (16 chars). SunSpec type string. Static value (does not change during operation).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_1.json#Opt
+    Vr:
+      type: string
+      maxLength: 16
+      description: 'Version. Manufacturer specific value (16 chars). SunSpec type string. Static value (does not change during operation). Standards: IEEE 1547-2018.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_1.json#Vr
+    SN:
+      type: string
+      maxLength: 32
+      description: 'Serial Number. Manufacturer specific value (32 chars). SunSpec type string. Static value (does not change during operation). Mandatory in SunSpec. Standards: IEEE 1547-2018.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_1.json#SN
+    DA:
+      type: integer
+      description: Device Address. Modbus device address. This point is mandatory for all SunSpec RTU devices and, for those devices, they must support values from 1-247. SunSpec type uint16. Read-write setting.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_1.json#DA
+  type: object
+  description: Common. All SunSpec compliant devices must include this as the first model. SunSpec Information Model 1 (common), sunspec/models v2026-04-20. Point names kept verbatim; values are given already scaled, so the scale-factor (*_SF), padding and model framing (ID, L) points are left out.
+  required:
+  - id
+  - type
+  - Mn
+  - Md
+  - SN
+  x-version: 0.0.1
+  x-model-tags: SunSpec,DER,Solar,PV,Inverter,Modbus,IEEE1547
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/sunspec-models/models/common/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,162 @@
+EntityCategory:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:EntityCategory:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - EntityCategory
+      description: NGSI-LD Entity type. It must be equal to 'EntityCategory'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:EntityCategory:<tmfId>. unique identifier
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF662_EntityCatalog/blob/v4.0.0/TMF662-EntityCatalog-v4.0.0.swagger.json#/definitions/EntityCategory/properties/id
+    href:
+      type: string
+      format: uri
+      description: Hyperlink reference
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF662_EntityCatalog/blob/v4.0.0/TMF662-EntityCatalog-v4.0.0.swagger.json#/definitions/EntityCategory/properties/href
+    description:
+      type: string
+      description: Description of the category
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF662_EntityCatalog/blob/v4.0.0/TMF662-EntityCatalog-v4.0.0.swagger.json#/definitions/EntityCategory/properties/description
+    isRoot:
+      type: boolean
+      description: If true, this Boolean indicates that the category is a root of categories
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF662_EntityCatalog/blob/v4.0.0/TMF662-EntityCatalog-v4.0.0.swagger.json#/definitions/EntityCategory/properties/isRoot
+    lastUpdate:
+      type: string
+      format: date-time
+      description: Date and time of the last update
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF662_EntityCatalog/blob/v4.0.0/TMF662-EntityCatalog-v4.0.0.swagger.json#/definitions/EntityCategory/properties/lastUpdate
+    lifecycleStatus:
+      type: string
+      description: Used to indicate the current lifecycle status
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF662_EntityCatalog/blob/v4.0.0/TMF662-EntityCatalog-v4.0.0.swagger.json#/definitions/EntityCategory/properties/lifecycleStatus
+    name:
+      type: string
+      description: Name of the category
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF662_EntityCatalog/blob/v4.0.0/TMF662-EntityCatalog-v4.0.0.swagger.json#/definitions/EntityCategory/properties/name
+    parentId:
+      type: string
+      description: Unique identifier of the parent category
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF662_EntityCatalog/blob/v4.0.0/TMF662-EntityCatalog-v4.0.0.swagger.json#/definitions/EntityCategory/properties/parentId
+    version:
+      type: string
+      description: Category version
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF662_EntityCatalog/blob/v4.0.0/TMF662-EntityCatalog-v4.0.0.swagger.json#/definitions/EntityCategory/properties/version
+    childCategory:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: The child category(ies) if any, contained in this category. In TMF this is an array of EntityCategoryRef objects; here the NGSI-LD ids of the referenced EntityCategory entities (urn:ngsi-ld:EntityCategory:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF662_EntityCatalog/blob/v4.0.0/TMF662-EntityCatalog-v4.0.0.swagger.json#/definitions/EntityCategory/properties/childCategory
+    entityCatalogItem:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: The catalog items referred to by this category. In TMF this is an array of EntityCatalogItemRef objects; here the NGSI-LD ids of the referenced EntityCatalogItem entities (urn:ngsi-ld:EntityCatalogItem:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF662_EntityCatalog/blob/v4.0.0/TMF662-EntityCatalog-v4.0.0.swagger.json#/definitions/EntityCategory/properties/entityCatalogItem
+    validFor:
+      type: object
+      description: The period for which the category is valid
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF662_EntityCatalog/blob/v4.0.0/TMF662-EntityCatalog-v4.0.0.swagger.json#/definitions/EntityCategory/properties/validFor
+      properties:
+        endDateTime:
+          examples:
+          - '1985-04-12T23:20:50.52Z'
+          type: string
+          format: date-time
+          description: End of the time period, using IETC-RFC-3339 format
+        startDateTime:
+          examples:
+          - '1985-04-12T23:20:50.52Z'
+          type: string
+          format: date-time
+          description: Start of the time period, using IETC-RFC-3339 format
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF662_EntityCatalog/blob/v4.0.0/TMF662-EntityCatalog-v4.0.0.swagger.json#/definitions/EntityCategory/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      format: uri
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF662_EntityCatalog/blob/v4.0.0/TMF662-EntityCatalog-v4.0.0.swagger.json#/definitions/EntityCategory/properties/@schemaLocation
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''EntityCategory'' or a sub-class / extension name. When sub-classing, this defines the sub-class Extensible name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF662_EntityCatalog/blob/v4.0.0/TMF662-EntityCatalog-v4.0.0.swagger.json#/definitions/EntityCategory/properties/@type
+  type: object
+  description: The (entity) category resource is used to group entity catalog items in logical containers. Categories can contain other categories. Resource IDs for categories are strings and are defined by the catalog application. (TM Forum TMF662 Entity Catalog Management 4.0.0, Swagger definition EntityCategory; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/EntityCategory/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

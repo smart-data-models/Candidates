@@ -1,0 +1,50 @@
+GetOperationOutput:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - GetOperationOutput
+      description: NGSI-LD Entity type. It must be equal to 'GetOperationOutput'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4grid/GetOperationOutput. This class specifies the output of a get operation, which can be either a class or a datatype. Subclass of oneM2M:OperationOutput. SAREF4GRID further specializes this class as GetOperationDataOutput and GetOperationObjectOutput (documented on their own models).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4GRID,SmartGrid,COSEM,RemoteControl
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4grid/models/GetOperationOutput/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4grid
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

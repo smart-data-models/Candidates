@@ -1,0 +1,50 @@
+WaterMeterProperty:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - WaterMeterProperty
+      description: NGSI-LD Entity type. It must be equal to 'WaterMeterProperty'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+  type: object
+  description: 'https://saref.etsi.org/saref4watr/WaterMeterProperty. Class to group those properties related to water meters. Subclass of saref:Property (an imported SAREF core class, not separately modeled in this repository), with no properties of its own. Named individuals of this class defined in the ontology (used elsewhere as controlled-vocabulary values, e.g. as enum items of WaterMeter.hasProperty): BatteryOperatingTime, BatteryRemainingTime, BatteryLastChange, MeterOnTime, MeterOperatingTime.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4WATR,Water,Device
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4watr/models/WaterMeterProperty/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4watr
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

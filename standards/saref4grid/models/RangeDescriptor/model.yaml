@@ -1,0 +1,62 @@
+RangeDescriptor:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - RangeDescriptor
+      description: NGSI-LD Entity type. It must be equal to 'RangeDescriptor'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    obtainFromValue:
+      type: string
+      description: It restricts the range of entries to be retrieved from a profile generic, defining the oldest or smallest entry to retrieve; represented here as a string since its range varies with the captured object's own datatype.
+      x-ngsi:
+        type: Property
+    obtainToValue:
+      type: string
+      description: It restricts the range of entries to be retrieved from a profile generic, defining the newest or largest entry to retrieve; represented here as a string since its range varies with the captured object's own datatype.
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4grid/RangeDescriptor. In the case of a get service of a profile generic class a selective access can be specified. This indicates the range of values to be retrieved from the profile generic class. Subclass of SAREF4GRID's own SelectiveAccess.
+  required:
+  - id
+  - type
+  - obtainFromValue
+  - obtainToValue
+  x-version: 0.0.1
+  x-model-tags: SAREF4GRID,SmartGrid,COSEM,RemoteControl
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4grid/models/RangeDescriptor/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4grid
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

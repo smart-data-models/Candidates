@@ -1,0 +1,129 @@
+CommercialCampaign:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - CommercialCampaign
+      description: NGSI-LD Entity type. It must be equal to 'CommercialCampaign'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: Description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    identifier:
+      type: string
+      description: A human-readable code identifying the campaign in the source data (dct:identifier), e.g. 'CAMP-2025-CH-001'.
+      x-ngsi:
+        type: Property
+    startDate:
+      type: string
+      format: date-time
+      description: The date and time the campaign starts (schema:startDate).
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    endDate:
+      type: string
+      format: date-time
+      description: The date and time the campaign ends (schema:endDate).
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    hasCommercialCampaignType:
+      type: string
+      enum:
+      - Voucher
+      - Discount
+      - Revitalization
+      description: Type of commercial campaign, from the CommercialCampaignType controlled vocabulary (edintpro:hasCommercialCampaignType).
+      x-ngsi:
+        type: Property
+    includesCommercialSpace:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'The CommercialSpace(s) (edint-censo-locales) that have joined this campaign (edintpro:includesCommercialSpace). NOTE: the source ontology''s own real example data uses a different, undeclared property name (''includes'') for this relationship instead; modeled here under the formally declared name -- see standard-metadata.yaml.'
+      x-ngsi:
+        type: Relationship
+    locatedInZone:
+      type: string
+      format: uri
+      description: The zone (e.g. edint-zona-regulatoria's RegulatedZone with zoneType=EconomicInterestZone) this campaign is located in (edintpro:locatedInZone).
+      x-ngsi:
+        type: Relationship
+    budget:
+      type: number
+      description: An estimate of expenditure for the campaign (edintpro:budget). The source ontology does not constrain the currency/unit.
+      x-ngsi:
+        type: Property
+    numberOfCommercialSpaces:
+      type: integer
+      description: The number of commercial spaces joined to the campaign (edintpro:numberOfCommercialSpaces).
+      x-ngsi:
+        type: Property
+  type: object
+  description: A commercial promotion campaign, e.g. a voucher or discount campaign run across several commercial spaces (edintpro:CommercialCampaign). This ontology's own CommercialSpace declaration is a pointer (rdfs:isDefinedBy) to edint-censo-locales's real CommercialSpace, not a separate definition; not re-modeled here.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: EDINT,UrbanInfrastructure
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/edint-promocion-comercial/models/CommercialCampaign/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,178 @@
+NoiseObservation:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - NoiseObservation
+      description: NGSI-LD Entity type. It must be equal to 'NoiseObservation'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: Description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    identifier:
+      type: string
+      description: A human-readable code shared by all values calculated for the same measurement session (dct:identifier).
+      x-ngsi:
+        type: Property
+    madeBySensor:
+      type: string
+      format: uri
+      description: The EnvironmentalSensor (noise sensor) that made this observation (sosa:madeBySensor). Inherited from EnvironmentalObservation.
+      x-ngsi:
+        type: Relationship
+    featureOfInterest:
+      type: string
+      format: uri
+      description: The environmental medium observed, e.g. the acoustic environment (sosa:hasFeatureOfInterest). Inherited from EnvironmentalObservation.
+      x-ngsi:
+        type: Relationship
+    result:
+      type: number
+      description: The simple value of the observation, typically a sound pressure level (sosa:hasSimpleResult). Inherited from EnvironmentalObservation.
+      x-ngsi:
+        type: Property
+    unitCode:
+      type: string
+      description: The unit the result is expressed in, e.g. 'DeciB'. Inherited from EnvironmentalObservation.
+      x-ngsi:
+        type: Property
+    resultTime:
+      type: string
+      format: date-time
+      description: Instant when the observation result was generated (sosa:resultTime). Inherited from EnvironmentalObservation.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    phenomenonTime:
+      type: string
+      format: date-time
+      description: Instant or interval when the observed situation occurred (sosa:phenomenonTime). Inherited from EnvironmentalObservation.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    noiseReferenceInterval:
+      type: string
+      enum:
+      - EquivalentLevel
+      - Day_evening_night
+      - Day
+      - Evening
+      - Night
+      - PeakLevel
+      description: The measurement period this noise observation refers to (edintacus:noiseReferenceInterval).
+      x-ngsi:
+        type: Property
+    noisePonderation:
+      type: string
+      enum:
+      - A
+      - C
+      description: The frequency weighting applied to the noise measurement, per ISO 1996 (edintacus:noisePonderation).
+      x-ngsi:
+        type: Property
+    noiseEmitterPredominantType:
+      type: string
+      enum:
+      - motorvehicle
+      - train
+      - aircraft
+      - transportationindustry
+      - railwayindustry
+      - airportinfrastructure
+      - machineryandequipment
+      - constructionsite
+      - industrialactivity
+      - commercialactivity
+      - sportandleisureactivity
+      - portinfrastructure
+      description: The predominant type of noise emitter for this observation (edintacus:noiseEmitterPredominantType).
+      x-ngsi:
+        type: Property
+    noiseRateType:
+      type: string
+      enum:
+      - Max
+      - Min
+      - P01
+      - P10
+      - P50
+      - P90
+      - P99
+      description: The type of level statistic for the noise pressure level -- maximum, minimum, or a percentile (P01/P10/P50/P90/P99), from the source's own numeric concept notations '01'/'10'/'50'/'90'/'99' (edintacus:noiseRateType).
+      x-ngsi:
+        type: Property
+    noiseTimeConstantType:
+      type: string
+      enum:
+      - Slow
+      - Fast
+      - Impulse
+      description: The time constant used for the noise measurement, per IEC 61672 (edintacus:noiseTimeConstantType).
+      x-ngsi:
+        type: Property
+  type: object
+  description: An observation of a noise property made by a noise sensor (edintacus:NoiseObservation, subclass of edint-medio-ambiente's EnvironmentalObservation). Small domain extension adding acoustic-measurement-specific properties on top of the base EnvironmentalObservation pattern.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: EDINT,Environment
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/edint-contaminacion-acustica/models/NoiseObservation/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

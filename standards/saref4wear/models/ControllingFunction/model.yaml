@@ -1,0 +1,58 @@
+ControllingFunction:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ControllingFunction
+      description: NGSI-LD Entity type. It must be equal to 'ControllingFunction'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    controlsDevice:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Device(s) controlled by this function. Links to one or more device entities (URIs).
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: https://saref.etsi.org/saref4wear/ControllingFunction. A function that allows a device to control another device (ETSI TS 103 410-9 clause 4.2.4), e.g. the audio-control wearable of TS 103 410-9 Figure 10 that controls a facility's speakers. Subclass of saref:Function. controlsDevice is added for a usable candidate model, grounded in the ontology's own example (saref:controls).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4WEAR,Wearables,Function
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4wear/models/ControllingFunction/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4wear
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

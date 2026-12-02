@@ -1,0 +1,67 @@
+LivingOrganism:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - LivingOrganism
+      description: NGSI-LD Entity type. It must be equal to 'LivingOrganism'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    location:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+        coordinates:
+          type: array
+          items:
+            type: number
+          minItems: 2
+          maxItems: 2
+      description: Current geolocation of the living organism (it is a subclass of geo:Feature).
+      x-ngsi:
+        type: GeoProperty
+        model: https://purl.org/geojson/vocab#Point
+  type: object
+  description: https://saref.etsi.org/saref4wear/LivingOrganism. Any entity composed of cells; the generic SAREF4WEAR actor that can be equipped with a wearable device, before it is specifically known to be sensed by one (at which point it is more specifically a Wearer). Subclass of geo:Feature and saref:FeatureOfInterest per the SAREF4WEAR ontology (ETSI TS 103 410-9 clause 4.2.2). Covers humans as well as other organisms (e.g. livestock or pets fitted with animal wearables), which the ontology leaves open.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4WEAR,Wearables,eHealth
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4wear/models/LivingOrganism/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4wear
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

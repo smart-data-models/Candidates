@@ -1,0 +1,57 @@
+InBodyWearable:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - InBodyWearable
+      description: NGSI-LD Entity type. It must be equal to 'InBodyWearable'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    isLocatedIn:
+      type: string
+      format: uri
+      description: The Wearer inside whose body this wearable is located (s4wear:isLocatedIn, sub-property of isLocated). Links to a Wearer entity.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: https://saref.etsi.org/saref4wear/InBodyWearable. A wearable device located inside the physical body of its Wearer (e.g. an implanted continuous glucose monitor). Subclass of WearableDevice per the SAREF4WEAR ontology; inherited properties (dimensions, hasInterface, hasPowerSupply, etc.) are documented on the WearableDevice model and not repeated here. Its own defining axiom is the isLocatedIn relationship (a sub-property of WearableDevice.isLocated) to a Wearer.
+  required:
+  - id
+  - type
+  - isLocatedIn
+  x-version: 0.0.1
+  x-model-tags: SAREF4WEAR,Wearables,Device,eHealth
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4wear/models/InBodyWearable/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4wear
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

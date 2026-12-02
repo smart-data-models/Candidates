@@ -1,0 +1,160 @@
+Platoon:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Platoon
+      description: NGSI-LD Entity type. It must be equal to 'Platoon'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: Description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    location:
+      type: object
+      description: Geojson reference to the item. WGS84 position, modeling s4auto:Position / s4auto:GeoPosition.
+      x-ngsi:
+        type: GeoProperty
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+        coordinates:
+          type: array
+          minItems: 2
+          items:
+            type: number
+          description: Coordinates of the Point, in WGS84 [longitude, latitude] order.
+          x-ngsi:
+            type: Property
+      required:
+      - type
+      - coordinates
+    heading:
+      type: number
+      description: Orientation of the horizontal velocity vector of the platoon (s4auto:Heading), in degrees.
+      x-ngsi:
+        type: Property
+    platoonMaxSize:
+      type: integer
+      description: Fixed/static maximum size of the platoon (s4auto:PlatoonMaxSize).
+      x-ngsi:
+        type: Property
+    platoonSize:
+      type: integer
+      description: Total number of vehicles currently in the platoon (s4auto:PlatoonSize).
+      x-ngsi:
+        type: Property
+    platoonLength:
+      type: number
+      description: Sum of all member vehicles' length plus inter-vehicle distances, in metres (s4auto:PlatoonLength).
+      x-ngsi:
+        type: Property
+    platoonState:
+      type: string
+      enum:
+      - unknown
+      - standalone
+      - assembling
+      - platooning
+      - disengaging
+      description: State of the platoon (s4auto:PlatoonState).
+      x-ngsi:
+        type: Property
+    itineraryPath:
+      type: array
+      items:
+        type: object
+        properties:
+          type:
+            type: string
+            enum:
+            - Point
+          coordinates:
+            type: array
+            minItems: 2
+            items:
+              type: number
+      description: Ordered list of waypoints forming the platoon's planned itinerary (s4auto:ItineraryPath).
+      x-ngsi:
+        type: Property
+    leader:
+      type: string
+      format: uri
+      description: The leading Vehicle of the platoon.
+      x-ngsi:
+        type: Relationship
+    members:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: The Vehicles that are members of this platoon (s4auto:Platoon saref:consistsOf Vehicle).
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: A platoon is a group of vehicles automatically following each other at a relatively close distance (s4auto:Platoon, subclass of s4auto:TrafficParticipant).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4AUTO,Transportation,ConnectedAndAutomatedVehicles,ITS
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4auto/models/Platoon/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4auto
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

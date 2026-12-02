@@ -1,0 +1,72 @@
+PowerSequenceContainer:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - PowerSequenceContainer
+      description: NGSI-LD Entity type. It must be equal to 'PowerSequenceContainer'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasPowerSequence:
+      type: string
+      format: uri
+      description: The various Sequences contained in a Power Sequence Container among which the EMS can choose the proper PowerSequence for the current energy demands. Relationship to PowerSequence.
+      x-ngsi:
+        type: Relationship
+    hasPowerSequenceStatus:
+      type: string
+      enum:
+      - Aborted
+      - Executing
+      - Finished
+      - Interrupted
+      - NotScheduled
+      description: This property indicates the current status of this Power Sequence. Controlled vocabulary (PowerSequenceStatus).
+      x-ngsi:
+        type: Property
+    progress:
+      type: string
+      description: Time that has passed since the selected sequence has started. A value must be provided, unless no sequence has been selected or the selected sequence hasn't started yet. ISO 8601 duration (e.g. 'PT30M').
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4ener/PowerSequenceContainer. A container containing the various Power Sequences among which the EMS may choose for the appropriate Power Sequence at a given time. Subclass of Thing (http://www.w3.org/2002/07/owl#Thing, not itself translated in this candidate).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENER,PowerSequenceStructure
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4ener/models/PowerSequenceContainer/schema.json
+  x-license-url: https://spdx.org/licenses/BSD-3-Clause.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

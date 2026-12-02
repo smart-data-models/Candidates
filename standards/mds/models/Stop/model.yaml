@@ -1,0 +1,399 @@
+Stop:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:Stop:<stop_id>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Stop
+      description: NGSI-LD Entity type. It must be equal to 'Stop'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    stop_id:
+      type: string
+      format: uuid
+      description: Unique ID for stop.
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/stop_id
+    name:
+      type: string
+      description: Name of stop.
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/name
+    last_updated:
+      type: integer
+      minimum: 0
+      description: Date/Time that the stop was last updated
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/last_updated
+        units: milliseconds since the Unix epoch (MDS Timestamp).
+    mdsLocation:
+      type: object
+      properties:
+        lat:
+          type: number
+          description: Latitude of the location.
+          minimum: -90
+          maximum: 90
+        lng:
+          type: number
+          description: Longitude of the location.
+          minimum: -180
+          maximum: 180
+        altitude:
+          type: number
+          description: Altitude above mean sea level in meters. (Required if Available.) Units:'meters'.
+        heading:
+          type: number
+          description: Degrees - clockwise starting at 0 degrees at true North. (Required if Available.) Units:'degrees'.
+        speed:
+          type: number
+          description: Estimated speed in meters / sec as reported by the GPS chipset. (Required if Available.) Units:'meters per second'.
+        horizontal_accuracy:
+          type: number
+          description: Horizontal accuracy, in meters. (Required if Available.) Units:'meters'.
+        vertical_accuracy:
+          type: number
+          description: Vertical accuracy, in meters. (Required if Available.) Units:'meters'.
+        satellites:
+          type: integer
+          description: Number of GPS or GNSS satellites. (Required if Available.)
+        accelerometer_x:
+          type: number
+          description: The x-axis acceleration in G's (gravitational force). (Required if Available.) Units:'g'.
+        accelerometer_y:
+          type: number
+          description: The y-axis acceleration in G's (gravitational force). (Required if Available.) Units:'g'.
+        accelerometer_z:
+          type: number
+          description: The z-axis acceleration in G's (gravitational force). (Required if Available.) Units:'g'.
+      required:
+      - lat
+      - lng
+      description: Simple centerpoint location of the Stop. The use of the optional 'geography_id' is recommended to provide more detail.
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/location
+    status:
+      type: object
+      properties:
+        is_installed:
+          type: boolean
+          description: See GBFS station_status.json.
+        is_renting:
+          type: boolean
+          description: See GBFS station_status.json.
+        is_returning:
+          type: boolean
+          description: See GBFS station_status.json.
+      required:
+      - is_installed
+      - is_renting
+      - is_returning
+      description: Object representing the status of the Stop. See Stop Status.
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/status
+    capacity:
+      type: object
+      propertyNames:
+        enum:
+        - bicycle
+        - bus
+        - cargo_bicycle
+        - car
+        - delivery_robot
+        - moped
+        - motorcycle
+        - scooter
+        - scooter_standing
+        - scooter_seated
+        - truck
+        - van
+        - freight
+        - other
+      additionalProperties:
+        type: integer
+        minimum: 0
+      description: Number of total places per vehicle_type.
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/capacity
+    num_vehicles_available:
+      type: object
+      propertyNames:
+        enum:
+        - bicycle
+        - bus
+        - cargo_bicycle
+        - car
+        - delivery_robot
+        - moped
+        - motorcycle
+        - scooter
+        - scooter_standing
+        - scooter_seated
+        - truck
+        - van
+        - freight
+        - other
+      additionalProperties:
+        type: integer
+        minimum: 0
+      description: How many vehicles are available per vehicle_type at this stop?
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/num_vehicles_available
+    num_vehicles_disabled:
+      type: object
+      propertyNames:
+        enum:
+        - bicycle
+        - bus
+        - cargo_bicycle
+        - car
+        - delivery_robot
+        - moped
+        - motorcycle
+        - scooter
+        - scooter_standing
+        - scooter_seated
+        - truck
+        - van
+        - freight
+        - other
+      additionalProperties:
+        type: integer
+        minimum: 0
+      description: How many vehicles are unavailable/reserved per vehicle_type at this stop?
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/num_vehicles_disabled
+    provider_id:
+      type: string
+      format: uuid
+      description: UUID for the Provider managing this stop. Null/undefined if managed by an Agency. See MDS provider list.
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/provider_id
+    data_provider_id:
+      type: string
+      format: uuid
+      description: UUID for the data provider managing the data coming from this stop. Null/undefined if managed by an agency or a provider. See MDS provider list.
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/data_provider_id
+    geography_id:
+      type: string
+      format: uri
+      description: Pointer to the Geography that represents the Stop geospatially via Polygon or MultiPolygon. Points to Geography entities (urn:ngsi-ld:Geography:<MDS UUID>).
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/geography_id
+    region_id:
+      type: string
+      description: ID of the region where station is located, see GBFS Station Information.
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/region_id
+    short_name:
+      type: string
+      description: Abbreviated stop name.
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/short_name
+    address:
+      type: string
+      description: Postal address (useful for directions)
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/address
+    post_code:
+      type: string
+      description: Postal code (e.g. '10036')
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/post_code
+    rental_methods:
+      type: array
+      uniqueItems: true
+      items:
+        type: string
+      description: List of payment methods accepted at stop, see GBFS Rental Methods.
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/rental_methods
+    cross_street:
+      type: string
+      description: Cross street of where the station is located.
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/cross_street
+    num_places_available:
+      type: object
+      propertyNames:
+        enum:
+        - bicycle
+        - bus
+        - cargo_bicycle
+        - car
+        - delivery_robot
+        - moped
+        - motorcycle
+        - scooter
+        - scooter_standing
+        - scooter_seated
+        - truck
+        - van
+        - freight
+        - other
+      additionalProperties:
+        type: integer
+        minimum: 0
+      description: How many places are free to be populated with vehicles at this stop? Required if the program has station based availability requirements or service level agreements pertaining to stations. (Conditionally Required.)
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/num_places_available
+    num_places_disabled:
+      type: object
+      propertyNames:
+        enum:
+        - bicycle
+        - bus
+        - cargo_bicycle
+        - car
+        - delivery_robot
+        - moped
+        - motorcycle
+        - scooter
+        - scooter_standing
+        - scooter_seated
+        - truck
+        - van
+        - freight
+        - other
+      additionalProperties:
+        type: integer
+        minimum: 0
+      description: How many places are disabled and unable to accept vehicles at this stop? Required if the program has station based availability requirements or service level agreements pertaining to stations. (Conditionally Required.)
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/num_places_disabled
+    parent_stop:
+      type: string
+      format: uri
+      description: Describe a basic hierarchy of stops (e.g.a stop inside of a greater stop) Points to Stop entities (urn:ngsi-ld:Stop:<MDS UUID>).
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/parent_stop
+    devices:
+      type: array
+      uniqueItems: true
+      items:
+        type: string
+        format: uri
+      description: List of device_ids for vehicles which are currently at this stop. Required if the program has station based availability requirements or service level agreements pertaining to stations. (Conditionally Required.) Points to Vehicle entities (urn:ngsi-ld:Vehicle:<MDS UUID>).
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/devices
+    image_url:
+      type: string
+      format: uri
+      description: Link to an image, photo, or diagram of the stop. Could be used by providers to help riders find or use the stop.
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/image_url
+    external_references:
+      type: array
+      items:
+        type: object
+        properties:
+          reference_url:
+            type: string
+            format: uri
+            description: A web-accessible identifier URL for the source of the publicly or privately accessible data feed, document, website, etc. This MUST be a full HTTPS URL pointing to a location which contains more information impacting or explaining the location, event, or policy, etc.
+          name:
+            type: string
+            description: Name of the data source for reference. E.g. WZDx, CWZ, CDS, GBFS, GTFS, MDS.
+          public:
+            type: boolean
+            description: Is this data source able to be viewed with out any sort of authentication? If 'true', the 'reference_url' is public. If 'false', the 'reference_url' requires some sort of authentication, authorization, or API key to access. This is an informational field to set access expectations for the data source user, and does not provide any credentials directly unless explicitly contained in the 'reference_url'.
+          identifier_name:
+            type: string
+            description: The name of the data field identifier or object that is referenced by the unique 'ids'. E.g. id, report_id, trip_id, vehicle_id, RoadEventFeature, etc, if relevant and available in 'reference_url'.
+          ids:
+            type: array
+            items:
+              type: string
+            description: An array of one or more ids from the data sources that impacts the use of or relationship to part of MDS, e.g. Trips, Events, Stops, etc. The ids and their details are be found in the referenced 'reference_url'.
+        required:
+        - reference_url
+      description: One or more references impacting or related to this Stop.
+      x-ngsi:
+        type: Property
+        model: https://github.com/openmobilityfoundation/mobility-data-specification/blob/2.1.0/data-types.md#stops/external_references
+    location:
+      type: object
+      description: 'Geojson reference to the item. Not an MDS field (Smart Data Models addition): a GeoJSON Point built from lng/lat of the MDS GPS object (mdsLocation), so that NGSI-LD geo-queries work. The MDS object is kept unchanged.'
+      x-ngsi:
+        type: GeoProperty
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+        coordinates:
+          type: array
+      required:
+      - type
+      - coordinates
+  type: object
+  description: 'An MDS stop: a pre-designated physical place where trips start and end (docking station, corral, suggested parking area), with capacity and availability per vehicle type. (MDS 2.1.0, data-types.md section ''Stops''; field names kept verbatim; MDS timestamps are integer milliseconds since the Unix epoch.)'
+  required:
+  - id
+  - type
+  - stop_id
+  - name
+  - last_updated
+  - mdsLocation
+  - status
+  - capacity
+  - num_vehicles_available
+  - num_vehicles_disabled
+  x-version: 0.0.1
+  x-model-tags: MDS,OpenMobilityFoundation,SharedMobility,Micromobility,MobilityRegulation
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/mds/models/Stop/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,410 @@
+TestSuiteExecution:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:TestSuiteExecution:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - TestSuiteExecution
+      description: NGSI-LD Entity type. It must be equal to 'TestSuiteExecution'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:TestSuiteExecution:<tmfId>. unique identifier
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF708_TestExecution/blob/v4.0.0/TMF708-TestExecution-v4.0.0.swagger.json#/definitions/TestSuiteExecution/properties/id
+    href:
+      type: string
+      format: uri
+      description: Hyperlink reference
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF708_TestExecution/blob/v4.0.0/TMF708-TestExecution-v4.0.0.swagger.json#/definitions/TestSuiteExecution/properties/href
+    dataCorrelationId:
+      examples:
+      - aac9969d-219d-4ff1-b256-1765dcf9b342
+      type: string
+      description: Data correlation ID passed in by the API consumer
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF708_TestExecution/blob/v4.0.0/TMF708-TestExecution-v4.0.0.swagger.json#/definitions/TestSuiteExecution/properties/dataCorrelationId
+    name:
+      type: string
+      description: Name of the related entity.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF708_TestExecution/blob/v4.0.0/TMF708-TestExecution-v4.0.0.swagger.json#/definitions/TestSuiteExecution/properties/name
+    generalTestArtifact:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: A reference to a managed general test artifact resource. In TMF this is an array of GeneralTestArtifactRef objects; here the NGSI-LD ids of the referenced GeneralTestArtifact entities (urn:ngsi-ld:GeneralTestArtifact:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF708_TestExecution/blob/v4.0.0/TMF708-TestExecution-v4.0.0.swagger.json#/definitions/TestSuiteExecution/properties/generalTestArtifact
+    state:
+      type: string
+      enum:
+      - acknowledged
+      - rejected
+      - pending
+      - inProgress
+      - cancelled
+      - completed
+      - failed
+      description: Possible values for the state of the execution
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF708_TestExecution/blob/v4.0.0/TMF708-TestExecution-v4.0.0.swagger.json#/definitions/TestSuiteExecution/properties/state
+    testDataInstance:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: A reference to a managed test data instance resource. In TMF this is an array of TestDataInstanceRef objects; here the NGSI-LD ids of the referenced TestDataInstance entities (urn:ngsi-ld:TestDataInstance:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF708_TestExecution/blob/v4.0.0/TMF708-TestExecution-v4.0.0.swagger.json#/definitions/TestSuiteExecution/properties/testDataInstance
+    testEnvironmentProvisioningExecution:
+      type: object
+      description: REST resource for test environment provisioning lifecycle
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF708_TestExecution/blob/v4.0.0/TMF708-TestExecution-v4.0.0.swagger.json#/definitions/TestSuiteExecution/properties/testEnvironmentProvisioningExecution
+      required:
+      - testEnvironmentAllocationExecution
+      properties:
+        id:
+          type: string
+          description: unique identifier
+        href:
+          type: string
+          format: uri
+          description: Hyperlink reference
+        dataCorrelationId:
+          examples:
+          - aac9969d-219d-4ff1-b256-1765dcf9b342
+          type: string
+          description: Data correlation ID passed in by the API consumer
+        generalTestArtifact:
+          type: array
+          items:
+            type: object
+            description: A reference to a managed general test artifact resource
+            properties:
+              id:
+                type: string
+                description: unique identifier
+              href:
+                type: string
+                format: uri
+                description: Hyperlink reference
+              name:
+                type: string
+                description: Name of the related entity.
+              '@baseType':
+                type: string
+                description: When sub-classing, this defines the super-class
+              '@schemaLocation':
+                type: string
+                format: uri
+                description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              '@type':
+                type: string
+                description: When sub-classing, this defines the sub-class Extensible name
+              '@referredType':
+                type: string
+                description: The actual type of the target instance when needed for disambiguation.
+            required:
+            - id
+        provisioningArtifact:
+          type: array
+          items:
+            type: object
+            description: A reference to a managed provisioning artifact resource
+            properties:
+              id:
+                type: string
+                description: unique identifier
+              href:
+                type: string
+                format: uri
+                description: Hyperlink reference
+              name:
+                type: string
+                description: Name of the related entity.
+              '@baseType':
+                type: string
+                description: When sub-classing, this defines the super-class
+              '@schemaLocation':
+                type: string
+                format: uri
+                description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              '@type':
+                type: string
+                description: When sub-classing, this defines the sub-class Extensible name
+              '@referredType':
+                type: string
+                description: The actual type of the target instance when needed for disambiguation.
+            required:
+            - id
+        state:
+          type: string
+          description: Possible values for the state of the execution
+          enum:
+          - acknowledged
+          - rejected
+          - pending
+          - inProgress
+          - cancelled
+          - completed
+          - failed
+        testEnvironmentAllocationExecution:
+          type: object
+          description: REST resource for test environment allocation lifecycle
+          required:
+          - resourceManagerUrl
+          properties:
+            id:
+              type: string
+              description: unique identifier
+            href:
+              type: string
+              format: uri
+              description: Hyperlink reference
+            dataCorrelationId:
+              examples:
+              - aac9969d-219d-4ff1-b256-1765dcf9b342
+              type: string
+              description: Data correlation ID passed in by the API consumer
+            resourceManagerUrl:
+              examples:
+              - https://myserver.com/resourceManager
+              type: string
+              format: uri
+            abstractEnvironment:
+              type: object
+              description: A reference to a managed test abstract environment resource
+              properties:
+                id:
+                  type: string
+                  description: unique identifier
+                href:
+                  type: string
+                  format: uri
+                  description: Hyperlink reference
+                name:
+                  type: string
+                  description: Name of the related entity.
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  format: uri
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+                '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@referredType':
+                  type: string
+                  description: The actual type of the target instance when needed for disambiguation.
+              required:
+              - id
+            concreteResourceMapping:
+              type: array
+              items:
+                type: object
+                description: Individual mapping from an abstract resource to a list of concrete resources
+                properties:
+                  id:
+                    type: string
+                    description: unique identifier
+                  href:
+                    type: string
+                    format: uri
+                    description: Hyperlink reference
+                  abstractResource:
+                    examples:
+                    - phone
+                    type: string
+                  concreteResource:
+                    type: array
+                    items:
+                      $ref: '#/$defs/ConcreteResource'
+                  '@baseType':
+                    type: string
+                    description: When sub-classing, this defines the super-class
+                  '@schemaLocation':
+                    type: string
+                    format: uri
+                    description: A URI to a JSON-Schema file that defines additional attributes and relationships
+                  '@type':
+                    type: string
+                    description: When sub-classing, this defines the sub-class Extensible name
+            generalTestArtifact:
+              type: array
+              items:
+                type: object
+                description: A reference to a managed general test artifact resource
+                properties:
+                  id:
+                    type: string
+                    description: unique identifier
+                  href:
+                    type: string
+                    format: uri
+                    description: Hyperlink reference
+                  name:
+                    type: string
+                    description: Name of the related entity.
+                  '@baseType':
+                    type: string
+                    description: When sub-classing, this defines the super-class
+                  '@schemaLocation':
+                    type: string
+                    format: uri
+                    description: A URI to a JSON-Schema file that defines additional attributes and relationships
+                  '@type':
+                    type: string
+                    description: When sub-classing, this defines the sub-class Extensible name
+                  '@referredType':
+                    type: string
+                    description: The actual type of the target instance when needed for disambiguation.
+                required:
+                - id
+            state:
+              type: string
+              description: Possible values for the state of the execution
+              enum:
+              - acknowledged
+              - rejected
+              - pending
+              - inProgress
+              - cancelled
+              - completed
+              - failed
+            testScenario:
+              type: object
+              description: A reference to a managed test scenario resource
+              properties:
+                id:
+                  type: string
+                  description: unique identifier
+                href:
+                  type: string
+                  format: uri
+                  description: Hyperlink reference
+                name:
+                  type: string
+                  description: Name of the related entity.
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  format: uri
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+                '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@referredType':
+                  type: string
+                  description: The actual type of the target instance when needed for disambiguation.
+              required:
+              - id
+            '@baseType':
+              type: string
+              description: When sub-classing, this defines the super-class
+            '@schemaLocation':
+              type: string
+              format: uri
+              description: A URI to a JSON-Schema file that defines additional attributes and relationships
+            '@type':
+              type: string
+              description: When sub-classing, this defines the sub-class Extensible name
+        '@baseType':
+          type: string
+          description: When sub-classing, this defines the super-class
+        '@schemaLocation':
+          type: string
+          format: uri
+          description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        '@type':
+          type: string
+          description: When sub-classing, this defines the sub-class Extensible name
+    testSuite:
+      type: string
+      format: uri
+      description: A reference to a managed test suite resource. In TMF this is a TestSuiteRef object; here the NGSI-LD id of the referenced TestSuite entity (urn:ngsi-ld:TestSuite:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF708_TestExecution/blob/v4.0.0/TMF708-TestExecution-v4.0.0.swagger.json#/definitions/TestSuiteExecution/properties/testSuite
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF708_TestExecution/blob/v4.0.0/TMF708-TestExecution-v4.0.0.swagger.json#/definitions/TestSuiteExecution/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      format: uri
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF708_TestExecution/blob/v4.0.0/TMF708-TestExecution-v4.0.0.swagger.json#/definitions/TestSuiteExecution/properties/@schemaLocation
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''TestSuiteExecution'' or a sub-class / extension name. When sub-classing, this defines the sub-class Extensible name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF708_TestExecution/blob/v4.0.0/TMF708-TestExecution-v4.0.0.swagger.json#/definitions/TestSuiteExecution/properties/@type
+    tmfReferredType:
+      type: string
+      description: Renamed from TMF '@referredType' (JSON-LD keyword). The actual type of the target instance when needed for disambiguation.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF708_TestExecution/blob/v4.0.0/TMF708-TestExecution-v4.0.0.swagger.json#/definitions/TestSuiteExecution/properties/@referredType
+  type: object
+  description: REST resource for the test suite execution lifecycle (TM Forum TMF708 Test Execution 4.0.0, Swagger definition TestSuiteExecution; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - testEnvironmentProvisioningExecution
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/TestSuiteExecution/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

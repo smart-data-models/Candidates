@@ -1,0 +1,264 @@
+PaymentMethod:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:PaymentMethod:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - PaymentMethod
+      description: NGSI-LD Entity type. It must be equal to 'PaymentMethod'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:PaymentMethod:<tmfId>. unique identifier
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF670_PaymentMethods/blob/v4.0.0/TMF670-PaymentMethod-v4.0.0.swagger.json#/definitions/Entity/properties/id
+    href:
+      type: string
+      format: uri
+      description: Hyperlink reference
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF670_PaymentMethods/blob/v4.0.0/TMF670-PaymentMethod-v4.0.0.swagger.json#/definitions/Entity/properties/href
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF670_PaymentMethods/blob/v4.0.0/TMF670-PaymentMethod-v4.0.0.swagger.json#/definitions/Entity/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      format: uri
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF670_PaymentMethods/blob/v4.0.0/TMF670-PaymentMethod-v4.0.0.swagger.json#/definitions/Entity/properties/@schemaLocation
+    tmfType:
+      type: string
+      enum:
+      - cash
+      - digitalWallet
+      - tokenizedCard
+      - bankAccountTransfer
+      - bankAccountDebit
+      - bankCard
+      - voucher
+      - check
+      - bucketPaymentMethod
+      - accountPaymentMethod
+      - loyaltyPaymentMethod
+      - directDebit
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''PaymentMethod'' or a sub-class / extension name. Type of payment method (e.g.: bank card, cash, voucher…). The details field type depends on the value assigned to this one.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF670_PaymentMethods/blob/v4.0.0/TMF670-PaymentMethod-v4.0.0.swagger.json#/definitions/PaymentMethod/properties/@type
+    name:
+      type: string
+      description: Friendly name assigned to the payment method
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF670_PaymentMethods/blob/v4.0.0/TMF670-PaymentMethod-v4.0.0.swagger.json#/definitions/PaymentMethod/properties/name
+    description:
+      type: string
+      description: Text description of the contents of the payment method
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF670_PaymentMethods/blob/v4.0.0/TMF670-PaymentMethod-v4.0.0.swagger.json#/definitions/PaymentMethod/properties/description
+    isPreferred:
+      type: boolean
+      description: If the method is the preferred one by the owner. Typically used when querying for the payment methods of a specific customer or account
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF670_PaymentMethods/blob/v4.0.0/TMF670-PaymentMethod-v4.0.0.swagger.json#/definitions/PaymentMethod/properties/isPreferred
+    authorizationCode:
+      type: string
+      description: 'Review: Authorization code provided by a financial institution. Typically this would be populated for recurring payments using the method, as payments have an authorization code of their own.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF670_PaymentMethods/blob/v4.0.0/TMF670-PaymentMethod-v4.0.0.swagger.json#/definitions/PaymentMethod/properties/authorizationCode
+    status:
+      type: string
+      description: Status of the payment method
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF670_PaymentMethods/blob/v4.0.0/TMF670-PaymentMethod-v4.0.0.swagger.json#/definitions/PaymentMethod/properties/status
+    statusDate:
+      type: string
+      format: date-time
+      description: The last time the payment method status changed.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF670_PaymentMethods/blob/v4.0.0/TMF670-PaymentMethod-v4.0.0.swagger.json#/definitions/PaymentMethod/properties/statusDate
+    statusReason:
+      type: string
+      description: The reason for the last status change.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF670_PaymentMethods/blob/v4.0.0/TMF670-PaymentMethod-v4.0.0.swagger.json#/definitions/PaymentMethod/properties/statusReason
+    validFor:
+      type: object
+      description: Date interval in which the payment method is valid
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF670_PaymentMethods/blob/v4.0.0/TMF670-PaymentMethod-v4.0.0.swagger.json#/definitions/PaymentMethod/properties/validFor
+      properties:
+        endDateTime:
+          examples:
+          - '1985-04-12T23:20:50.52Z'
+          type: string
+          format: date-time
+          description: End of the time period, using IETC-RFC-3339 format
+        startDateTime:
+          examples:
+          - '1985-04-12T23:20:50.52Z'
+          type: string
+          format: date-time
+          description: Start of the time period, using IETC-RFC-3339 format
+    relatedParty:
+      type: object
+      description: Reference to the customer or party that owns that payment method or can use it.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF670_PaymentMethods/blob/v4.0.0/TMF670-PaymentMethod-v4.0.0.swagger.json#/definitions/PaymentMethod/properties/relatedParty
+      required:
+      - '@referredType'
+      - id
+      properties:
+        id:
+          type: string
+          description: unique identifier
+        href:
+          type: string
+          format: uri
+          description: Hyperlink reference
+        name:
+          type: string
+          description: Name of the related entity.
+        role:
+          type: string
+          description: Role played by the related party
+        '@baseType':
+          type: string
+          description: When sub-classing, this defines the super-class
+        '@schemaLocation':
+          type: string
+          format: uri
+          description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        '@type':
+          type: string
+          description: When sub-classing, this defines the sub-class Extensible name
+        '@referredType':
+          type: string
+          description: The actual type of the target instance when needed for disambiguation.
+    relatedPlace:
+      type: object
+      description: Reference to a place for billing or delivery address, if different to that of the related party.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF670_PaymentMethods/blob/v4.0.0/TMF670-PaymentMethod-v4.0.0.swagger.json#/definitions/PaymentMethod/properties/relatedPlace
+      properties:
+        id:
+          type: string
+          description: Unique identifier of the place
+        href:
+          type: string
+          description: Unique reference of the place
+        name:
+          type: string
+          description: A user-friendly name for the place, such as [Paris Store], [London Store], [Main Home]
+        role:
+          type: string
+          description: 'Role of the place, such as: [home delivery], [shop retrieval])'
+        '@baseType':
+          type: string
+          description: When sub-classing, this defines the super-class
+        '@schemaLocation':
+          type: string
+          format: uri
+          description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        '@type':
+          type: string
+          description: When sub-classing, this defines the sub-class Extensible name
+        '@referredType':
+          type: string
+          description: The actual type of the target instance when needed for disambiguation.
+    account:
+      type: array
+      items:
+        type: object
+        description: Account reference. A account may be a party account or a financial account.
+        properties:
+          id:
+            type: string
+            description: Unique identifier of the account
+          href:
+            type: string
+            description: Reference of the account
+          description:
+            type: string
+            description: Detailed description of the account
+          name:
+            type: string
+            description: Name of the account
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@referredType':
+            type: string
+            description: The actual type of the target instance when needed for disambiguation.
+        required:
+        - id
+      description: Reference to the accounts that are linked to the payment method. May be a party account or a financial account.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF670_PaymentMethods/blob/v4.0.0/TMF670-PaymentMethod-v4.0.0.swagger.json#/definitions/PaymentMethod/properties/account
+  type: object
+  description: Defines a specific method of payment (e.g. direct debit with all details associated) (TM Forum TMF670 Payment Method 4.0.0, Swagger definition PaymentMethod; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - tmfType
+  - name
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/PaymentMethod/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

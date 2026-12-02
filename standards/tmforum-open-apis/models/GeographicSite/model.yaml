@@ -1,0 +1,602 @@
+GeographicSite:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:GeographicSite:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - GeographicSite
+      description: NGSI-LD Entity type. It must be equal to 'GeographicSite'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''GeographicSite'' or a sub-class / extension name. When sub-classing, this defines the sub-class Extensible name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF674_GeographicSite/blob/v5.0.0/TMF674-Geographic_Site-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@type
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF674_GeographicSite/blob/v5.0.0/TMF674-Geographic_Site-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF674_GeographicSite/blob/v5.0.0/TMF674-Geographic_Site-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@schemaLocation
+    href:
+      type: string
+      description: Hyperlink reference
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF674_GeographicSite/blob/v5.0.0/TMF674-Geographic_Site-v5.0.0.oas.yaml#/components/schemas/Addressable/properties/href
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:GeographicSite:<tmfId>. unique identifier
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF674_GeographicSite/blob/v5.0.0/TMF674-Geographic_Site-v5.0.0.oas.yaml#/components/schemas/Addressable/properties/id
+    name:
+      type: string
+      examples:
+      - Fountain House
+      description: A user-friendly name for the Place
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF674_GeographicSite/blob/v5.0.0/TMF674-Geographic_Site-v5.0.0.oas.yaml#/components/schemas/Place/properties/name
+    description:
+      type: string
+      examples:
+      - A three-storey office building
+      description: Additional information of a user-friendly description of the Place
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF674_GeographicSite/blob/v5.0.0/TMF674-Geographic_Site-v5.0.0.oas.yaml#/components/schemas/Place/properties/description
+    externalIdentifier:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - owner:
+            type: string
+            description: Name of the external system that owns the entity.
+            examples:
+            - MagentoCommerce
+          externalIdentifierType:
+            type: string
+            description: Type of the identification, typically would be the type of the entity within the external system
+            examples:
+            - ProductOrder
+          id:
+            type: string
+            description: identification of the entity within the external system.
+      description: 'Collection of external identifiers: This Place may be known to external systems by other identifiers'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF674_GeographicSite/blob/v5.0.0/TMF674-Geographic_Site-v5.0.0.oas.yaml#/components/schemas/Place/properties/externalIdentifier
+    note:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - id:
+            type: string
+            description: Identifier of the note within its containing entity
+            examples:
+            - afa9-3d90aaa8da0f
+          author:
+            type: string
+            description: Author of the note
+            examples:
+            - Mr. N. Bene
+          date:
+            type: string
+            format: date-time
+            description: Date of the note
+            examples:
+            - '2020-11-20T08:00:00Z'
+          text:
+            type: string
+            description: Text of the note
+            examples:
+            - This is important
+      description: Unstructured notes made about this site
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF674_GeographicSite/blob/v5.0.0/TMF674-Geographic_Site-v5.0.0.oas.yaml#/components/schemas/GeographicSite/properties/note
+    capacity:
+      type: array
+      items:
+        type: object
+        description: An amount in a given unit
+        properties:
+          amount:
+            type: number
+            format: float
+            default: 1
+            description: Numeric value in a given unit
+          units:
+            type: string
+            description: Unit
+      description: 'Capacities for the site indicating maximum operational thresholds (for example: people, floorspace, racks)'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF674_GeographicSite/blob/v5.0.0/TMF674-Geographic_Site-v5.0.0.oas.yaml#/components/schemas/GeographicSite/properties/capacity
+    creationDate:
+      type: string
+      format: date-time
+      examples:
+      - '2024-09-23T00:00:00Z'
+      description: Date and time when the GeographicSite was created
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF674_GeographicSite/blob/v5.0.0/TMF674-Geographic_Site-v5.0.0.oas.yaml#/components/schemas/GeographicSite/properties/creationDate
+    lastUpdate:
+      type: string
+      format: date-time
+      examples:
+      - '2024-10-03T00:00:00Z'
+      description: Date and time when the GeographicSite was last updated
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF674_GeographicSite/blob/v5.0.0/TMF674-Geographic_Site-v5.0.0.oas.yaml#/components/schemas/GeographicSite/properties/lastUpdate
+    status:
+      type: string
+      examples:
+      - planned
+      description: The condition of the GeographicSite, such as planned, underConstruction, cancelled, active, inactive, former
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF674_GeographicSite/blob/v5.0.0/TMF674-Geographic_Site-v5.0.0.oas.yaml#/components/schemas/GeographicSite/properties/status
+    relatedParty:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - role:
+            description: Role played by the related party or party role in the context of the specific entity it is linked to. Such as 'initiator', 'customer', 'salesAgent', 'user'
+            type: string
+          partyOrPartyRole:
+            type: object
+            description: ''
+            anyOf:
+            - allOf:
+              - $ref: '#/$defs/EntityRef'
+              - '@type':
+                  type: string
+                  enum:
+                  - PartyRef
+            - allOf:
+              - $ref: '#/$defs/EntityRef'
+              - '@type':
+                  type: string
+                  enum:
+                  - PartyRoleRef
+                partyId:
+                  type: string
+                  description: The identifier of the engaged party that is linked to the PartyRole object.
+                partyName:
+                  type: string
+                  description: The name of the engaged party that is linked to the PartyRole object.
+      description: Collection of related roles and parties references (such as site manager, site owner, site operator)
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF674_GeographicSite/blob/v5.0.0/TMF674-Geographic_Site-v5.0.0.oas.yaml#/components/schemas/GeographicSite/properties/relatedParty
+    calendar:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - day:
+            enum:
+            - mon
+            - tue
+            - wed
+            - thu
+            - fri
+            - sat
+            - sun
+            - weekdays
+            - weekend
+            type: string
+            description: Possible values for the days of the week.
+          timeZone:
+            type: string
+            pattern: ^(Z|[+-][0-1]\d:[0-5]\d)$
+            description: 'Indication of the timezone applicable to the calendar information in ISO 8601 timezone: either ''Z'' for UTC or an offset like +02:00 or -05:30.'
+          hourPeriod:
+            type: array
+            description: Start and end time range in 24-hour HH:mm format.
+            items:
+              type: object
+              description: Hour interval
+              properties:
+                endHour:
+                  type: string
+                  description: The end of the hour period, expressed in 24-hour HH:mm format (e.g., 12:00 for noon, 23:59 for one minute before midnight).
+                  pattern: ^([01]\d|2[0-3]):([0-5]\d)$
+                  examples:
+                  - '12:00'
+                startHour:
+                  type: string
+                  description: The beginning of the hour period, expressed in 24-hour HH:mm format (e.g., 09:00 for 9 AM, 17:30 for 5:30 PM).
+                  pattern: ^([01]\d|2[0-3]):([0-5]\d)$
+                  examples:
+                  - 09:00
+          status:
+            type: string
+            description: 'Indication of the availability of the calendar period (e.g.: available, booked, etc.)'
+      description: Periods of (for example) access, opening, alarm, unavailability of this site
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF674_GeographicSite/blob/v5.0.0/TMF674-Geographic_Site-v5.0.0.oas.yaml#/components/schemas/GeographicSite/properties/calendar
+    relatedAddress:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - role:
+            type: string
+            description: The context in which this Address is being used
+            examples:
+            - Installation Address
+          address:
+            type: object
+            description: Reference to a Geographic Address.
+            allOf:
+            - allOf:
+              - $ref: '#/$defs/Extensible'
+              - $ref: '#/$defs/Addressable'
+              - id:
+                  type: string
+                  description: The identifier of the referred entity.
+                href:
+                  type: string
+                  description: The URI of the referred entity.
+                name:
+                  type: string
+                  description: Name of the referred entity.
+                '@referredType':
+                  type: string
+                  description: The actual type of the target instance when needed for disambiguation.
+      description: Collection of related address references (such as delivery-address, office-address)
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF674_GeographicSite/blob/v5.0.0/TMF674-Geographic_Site-v5.0.0.oas.yaml#/components/schemas/GeographicSite/properties/relatedAddress
+    relatedLocation:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - role:
+            type: string
+            description: The context in which this location is being used
+            examples:
+            - Manhole Cover
+          location:
+            type: object
+            description: Reference to a Geographic Location
+            allOf:
+            - allOf:
+              - $ref: '#/$defs/Extensible'
+              - $ref: '#/$defs/Addressable'
+              - id:
+                  type: string
+                  description: The identifier of the referred entity.
+                href:
+                  type: string
+                  description: The URI of the referred entity.
+                name:
+                  type: string
+                  description: Name of the referred entity.
+                '@referredType':
+                  type: string
+                  description: The actual type of the target instance when needed for disambiguation.
+      description: Collection of related location references (such as retail-complex, service-access)
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF674_GeographicSite/blob/v5.0.0/TMF674-Geographic_Site-v5.0.0.oas.yaml#/components/schemas/GeographicSite/properties/relatedLocation
+    geographicSiteRelationship:
+      type: array
+      items:
+        allOf:
+        - href:
+            type: string
+          name:
+            type: string
+          role:
+            type: string
+            description: The association role for this entity
+          validFor:
+            type: object
+            description: A period of time, either as a deadline (endDateTime only) a startDateTime only, or both
+            properties:
+              startDateTime:
+                description: Start of the time period, using IETC-RFC-3339 format
+                type: string
+                format: date-time
+                examples:
+                - '1985-04-12T23:20:50.52Z'
+              endDateTime:
+                description: End of the time period, using IETC-RFC-3339 format
+                type: string
+                format: date-time
+                examples:
+                - '1985-04-12T23:20:50.52Z'
+          associationSpec:
+            allOf:
+            - $ref: '#/$defs/Extensible'
+            - $ref: '#/$defs/Addressable'
+            - type: object
+              description: Entity reference schema to be use for all entityRef class.
+              properties:
+                id:
+                  type: string
+                  description: The identifier of the referred entity.
+                href:
+                  type: string
+                  description: The URI of the referred entity.
+                name:
+                  type: string
+                  description: Name of the referred entity.
+                '@referredType':
+                  type: string
+                  description: The actual type of the target instance when needed for disambiguation.
+              required:
+              - id
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          relationshipType:
+            type: string
+            description: Type of relationship such as migration, substitution, dependency, exclusivity
+          id:
+            type: string
+          '@referredType':
+            type: string
+          '@type':
+            type: string
+        - relationshipType:
+            type: string
+            description: Type of relationship between GeographicSites, such as adjacentTo, connectedBy
+      description: This site might have relationships to other sites
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF674_GeographicSite/blob/v5.0.0/TMF674-Geographic_Site-v5.0.0.oas.yaml#/components/schemas/GeographicSite/properties/geographicSiteRelationship
+    siteCategory:
+      type: string
+      examples:
+      - ShoppingUnit
+      description: Site classification/category.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF674_GeographicSite/blob/v5.0.0/TMF674-Geographic_Site-v5.0.0.oas.yaml#/components/schemas/GeographicSite/properties/siteCategory
+    contactMedium:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - id:
+            type: string
+            description: Identifier for this contact medium.
+          preferred:
+            type: boolean
+            description: If true, indicates that is the preferred contact medium
+          contactType:
+            type: string
+            description: Type of the contact medium to qualify it like pro email / personal email. This is not used to define the contact medium used.
+          validFor:
+            type: object
+            description: A period of time, either as a deadline (endDateTime only) a startDateTime only, or both
+            properties:
+              startDateTime:
+                description: Start of the time period, using IETC-RFC-3339 format
+                type: string
+                format: date-time
+                examples:
+                - '1985-04-12T23:20:50.52Z'
+              endDateTime:
+                description: End of the time period, using IETC-RFC-3339 format
+                type: string
+                format: date-time
+                examples:
+                - '1985-04-12T23:20:50.52Z'
+      description: Contact information for people with responsibility for this site
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF674_GeographicSite/blob/v5.0.0/TMF674-Geographic_Site-v5.0.0.oas.yaml#/components/schemas/GeographicSite/properties/contactMedium
+    siteFeature:
+      type: array
+      items:
+        type: object
+        description: Geographic Site Feature captures various site information, ranging from survey data to safety guidelines and hazard information
+        allOf:
+        - allOf:
+          - '@type':
+              type: string
+              description: When sub-classing, this defines the sub-class Extensible name
+            '@baseType':
+              type: string
+              description: When sub-classing, this defines the super-class
+            '@schemaLocation':
+              type: string
+              description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          - id:
+              type: string
+              description: Unique identifier
+            name:
+              description: The name for the feature.
+              type: string
+            isEnabled:
+              description: True if this feature is enabled. Default is true.
+              type: boolean
+            isBundle:
+              description: True if this is a feature group. Default is false.
+              type: boolean
+            featureCategory:
+              type: array
+              description: Collection of feature categories
+              items:
+                type: string
+                description: A feature category which may be assigned to certain groups of features.
+                examples:
+                - Access Information
+            featureRelationship:
+              type: array
+              description: Collection of feature relationships
+              items:
+                allOf:
+                - {}
+                - {}
+            featureCharacteristic:
+              description: This is a list of Characteristics for a particular feature.
+              type: array
+              items:
+                allOf:
+                - {}
+                - {}
+            policyConstraint:
+              description: Reference to manage a list of feature specification policy constraints
+              type: array
+              items:
+                allOf:
+                - {}
+                - {}
+            attachment:
+              type: array
+              description: Attachments relevant to this Feature, such as documentation
+              items:
+                type: object
+                description: The polymorphic attributes @type, @schemaLocation & @referredType are related to the Attachment entity and not the AttachmentRefOrValue class itself
+                anyOf:
+                - {}
+                - {}
+            note:
+              type: array
+              description: Notes relevant to this Feature
+              items:
+                allOf:
+                - {}
+                - {}
+            validFor:
+              type: array
+              description: Validity period of this Feature
+              items:
+                allOf:
+                - {}
+                - {}
+            relatedParty:
+              type: array
+              items:
+                allOf:
+                - {}
+                - {}
+              description: Party that may be relevant to this Feature.
+              minItems: 1
+      description: Collection of site features
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF674_GeographicSite/blob/v5.0.0/TMF674-Geographic_Site-v5.0.0.oas.yaml#/components/schemas/GeographicSite/properties/siteFeature
+  type: object
+  description: A GeographicSite is a managed place, such as a retail store, warehouse or data centre. It will have related responsible parties, a calendar of access times and be described by addresses and/or locations (TM Forum TMF674 Geographic Site 5.0.0, OpenAPI component GeographicSite; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - tmfType
+  - name
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/GeographicSite/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

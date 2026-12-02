@@ -1,0 +1,62 @@
+PEBCInstruction:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - PEBCInstruction
+      description: NGSI-LD Entity type. It must be equal to 'PEBCInstruction'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasConstraints:
+      type: string
+      format: uri
+      description: 'This property relates a Power Envelop Instruction or Profile to the constraints it needs to follow. There are two types of constraints modelled: Power constraints and energy constraints. Relationship to PowerConstraint/EnergyConstraint.'
+      x-ngsi:
+        type: Relationship
+    hasPowerEnvelope:
+      type: string
+      format: uri
+      description: The PEBC.PowerEnvelope(s) that should be followed by the Resource Manager. There shall be at least one PEBC.PowerEnvelope, but at most one PEBC.PowerEnvelope for each Commodity. Relationship to PowerEnvelope.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: https://saref.etsi.org/saref4ener/PEBCInstruction. An instruction for the Power Envelope Based Profile. Subclass of FlexibilityInstruction per the SAREF4ENER ontology; inherited properties are documented on the FlexibilityInstruction model and not repeated here.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENER,FlexibilityInstructions
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4ener/models/PEBCInstruction/schema.json
+  x-license-url: https://spdx.org/licenses/BSD-3-Clause.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

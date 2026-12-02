@@ -1,0 +1,58 @@
+GTIN8ID:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - GTIN8ID
+      description: NGSI-LD Entity type. It must be equal to 'GTIN8ID'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasGTIN8IDValue:
+      type: string
+      pattern: ^[0-9]{8}$
+      description: The value of the GTIN-8 identifier as an 8-digit string.
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4inma/hasGTIN8IDValue
+  type: object
+  description: https://saref.etsi.org/saref4inma/GTIN8ID . GTIN-8 (EAN/UCC-8) is an 8-digit number used predominately outside of North America. Subclass of s4inma:ID per the SAREF4INMA ontology; the generic hasIDValue property is inherited from ID and documented there (this class uses the equivalent, more specific hasGTIN8IDValue property instead, which is declared in the ontology as a sub-property of hasIDValue).
+  required:
+  - id
+  - type
+  - hasGTIN8IDValue
+  x-version: 0.0.1
+  x-model-tags: SAREF4INMA,Identifier,Manufacturing
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4inma/models/GTIN8ID/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4inma
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

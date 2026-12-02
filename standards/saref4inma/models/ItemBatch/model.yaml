@@ -1,0 +1,64 @@
+ItemBatch:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ItemBatch
+      description: NGSI-LD Entity type. It must be equal to 'ItemBatch'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    belongsToCategory:
+      type: string
+      format: uri
+      description: 'The category of items this item batch belongs to. Target model: ''ItemCategory''.'
+      x-ngsi:
+        type: Relationship
+    containsItem:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'The individual items contained in this item batch (inverse of Item''s belongsToItemBatch). Target model: ''Item''.'
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: https://saref.etsi.org/saref4inma/ItemBatch . A uniform collection of tangible objects relevant for the production process, consisting of a set of objects with similar properties (e.g. a certain type of sensor or metal sheet). Unlike MaterialBatch, individual items can be traced within an ItemBatch (e.g. an individual metal sheet), because they carry a unique identifier (e.g. a GTIN code as a barcode/QR-code or RFID tag). Subclass of s4inma:Batch per the SAREF4INMA ontology; inherited properties (hasIdentifier, hasSize, needsEquipment, consistsOf) are documented on the Batch model and not repeated here.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4INMA,Manufacturing,Batch
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4inma/models/ItemBatch/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4inma
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

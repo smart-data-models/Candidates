@@ -1,0 +1,138 @@
+Lease:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Lease
+      description: NGSI-LD Entity type. It must be equal to 'Lease'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    name:
+      type: string
+      description: Human-readable name (REC 'name' in DTDL, rdfs:label in the SHACL source).
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    description:
+      type: string
+      description: A description of this item. Not a REC term.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    identifiers:
+      type: object
+      additionalProperties:
+        type: string
+      description: Map of external identifiers for this entity, keyed by the namespace/system that issued them (REC 'identifiers', DTDL Map<string,string>).
+      x-ngsi:
+        type: Property
+    customTags:
+      type: object
+      additionalProperties:
+        type: boolean
+      description: Map of free-form boolean tags (REC 'customTags', DTDL Map<string,boolean>).
+      x-ngsi:
+        type: Property
+    customProperties:
+      type: object
+      additionalProperties:
+        type: object
+        additionalProperties:
+          type: string
+      description: 'Namespaced extension properties: a map from namespace to a map of property name to string value (REC ''customProperties'', DTDL Map<string,Map<string,string>>).'
+      x-ngsi:
+        type: Property
+    start:
+      type: string
+      format: date-time
+      description: Lease start timestamp (rec:start).
+      x-ngsi:
+        type: Property
+    end:
+      type: string
+      format: date-time
+      description: Lease end timestamp (rec:end).
+      x-ngsi:
+        type: Property
+    timestamp:
+      type: string
+      format: date-time
+      description: Timestamp of the event, for instantaneous events (rec:timestamp).
+      x-ngsi:
+        type: Property
+    leaseOf:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: The object(s) being leased, e.g. a Building, Room, Premises or Asset (SHACL minCount 1).
+      x-ngsi:
+        type: Relationship
+    leasee:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: The agent(s) leasing the object, i.e. the user/tenant (SHACL minCount 1).
+      x-ngsi:
+        type: Relationship
+    leasor:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: The agent(s) leasing out the object, i.e. the owner/landlord (SHACL minCount 1).
+      x-ngsi:
+        type: Relationship
+    regulatedBy:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Lease contract documents (rec:LeaseContract) regulating the terms of this lease.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: A lease of some leasable object such as a property or a piece of equipment (rec:Lease, an rec:Event, RealEstateCore 4.1; REC gives no definition of its own). Temporal extent comes from start/end.
+  required:
+  - id
+  - type
+  - leaseOf
+  - leasee
+  - leasor
+  x-version: 0.0.1
+  x-model-tags: RealEstateCore,REC,RealEstate,Lease
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/realestatecore/models/Lease/schema.json
+  x-license-url: https://spdx.org/licenses/BSD-3-Clause.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

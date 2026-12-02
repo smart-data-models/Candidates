@@ -1,0 +1,417 @@
+Attribute:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:Attribute:<identifier>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Attribute
+      description: NGSI-LD Entity type. It must be equal to 'Attribute'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    name:
+      type: string
+      description: Attribute name. Should be unique within the containing element.
+      x-ngsi:
+        type: Property
+        model: https://github.com/gmggroup/omf-rust/blob/main/omf.schema.json#/definitions/Attribute/properties/name
+    description:
+      type: string
+      description: Optional attribute description.
+      x-ngsi:
+        type: Property
+        model: https://github.com/gmggroup/omf-rust/blob/main/omf.schema.json#/definitions/Attribute/properties/description
+    units:
+      type: string
+      description: 'Optional unit of the attribute data, default empty. OMF does not currently attempt to standardize the strings you can use here, but our recommendations are: Use full names, so kilometers rather than km. The abbreviations for non-metric units aren''t consistent and complex units can be confusing. Use plurals, so feet rather than foot. Avoid ambiguity, so long tons rather than just tons. Accept American and British spellings, so meter and metre are the same.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/gmggroup/omf-rust/blob/main/omf.schema.json#/definitions/Attribute/properties/units
+    metadata:
+      type: object
+      additionalProperties: true
+      description: Attribute metadata.
+      x-ngsi:
+        type: Property
+        model: https://github.com/gmggroup/omf-rust/blob/main/omf.schema.json#/definitions/Attribute/properties/metadata
+    data:
+      oneOf:
+      - colormap:
+          anyOf:
+          - oneOf:
+            - gradient:
+                type: object
+                required:
+                - filename
+                - item_count
+                properties:
+                  filename: {}
+                  item_count: {}
+                description: Array with Gradient type storing the smooth color gradient.
+              range:
+                anyOf:
+                - type: object
+                  required:
+                  - max
+                  - min
+                  properties:
+                    max:
+                      type: number
+                    min:
+                      type: number
+                - type: object
+                  required:
+                  - max
+                  - min
+                  properties:
+                    max:
+                      type: integer
+                    min:
+                      type: integer
+                - type: object
+                  required:
+                  - max
+                  - min
+                  properties:
+                    max:
+                      type: string
+                      format: date
+                    min:
+                      type: string
+                      format: date
+                - type: object
+                  required:
+                  - max
+                  - min
+                  properties:
+                    max:
+                      type: string
+                      format: date-time
+                    min:
+                      type: string
+                      format: date-time
+                description: Value range.
+              type:
+                type: string
+                enum:
+                - Continuous
+            - boundaries:
+                type: object
+                required:
+                - filename
+                - item_count
+                properties:
+                  filename: {}
+                  item_count: {}
+                description: Array with Boundary type storing the smooth color gradient, containing the value and inclusiveness of each boundary. Values must increase along the array. Boundary values type should match the type of the number array.
+              gradient:
+                type: object
+                required:
+                - filename
+                - item_count
+                properties:
+                  filename: {}
+                  item_count: {}
+                description: Array with Gradient type storing the colors of the discrete ranges. Length must be one more than boundaries, with the extra color used for values above the last boundary.
+              type:
+                type: string
+                enum:
+                - Discrete
+            description: Describes a mapping of floating-point value to colors.
+          - type: 'null'
+          description: Optional colormap. If absent then the importing application should invent one. Make sure the colormap uses the same number type as values.
+        type:
+          type: string
+          enum:
+          - Number
+        values:
+          type: object
+          required:
+          - filename
+          - item_count
+          properties:
+            filename:
+              type: string
+              description: Name of the Parquet, PNG or JPEG file inside the OMF archive.
+            item_count:
+              type: integer
+              minimum: 0.0
+              description: Number of items in the array (0 for images).
+          description: Array with Number type storing the attribute values.
+      - type:
+          type: string
+          enum:
+          - Vector
+        values:
+          type: object
+          required:
+          - filename
+          - item_count
+          properties:
+            filename:
+              type: string
+              description: Name of the Parquet, PNG or JPEG file inside the OMF archive.
+            item_count:
+              type: integer
+              minimum: 0.0
+              description: Number of items in the array (0 for images).
+          description: Array with Vector type storing the attribute values.
+      - type:
+          type: string
+          enum:
+          - Text
+        values:
+          type: object
+          required:
+          - filename
+          - item_count
+          properties:
+            filename:
+              type: string
+              description: Name of the Parquet, PNG or JPEG file inside the OMF archive.
+            item_count:
+              type: integer
+              minimum: 0.0
+              description: Number of items in the array (0 for images).
+          description: Array with Text type storing the attribute values.
+      - attributes:
+          type: array
+          items:
+            type: string
+            format: uri
+          description: Additional attributes that use the same indices. This could be used to store the density of rock types in a lithology attribute for example. The location field of these attributes must be Categories. They must have the same length as names. In OMF they are nested Attribute objects; in this model each sub-attribute is an Attribute entity and is referenced here by its URN (Smart Data Models adaptation).
+        gradient:
+          anyOf:
+          - type: object
+            required:
+            - filename
+            - item_count
+            properties:
+              filename:
+                type: string
+                description: Name of the Parquet, PNG or JPEG file inside the OMF archive.
+              item_count:
+                type: integer
+                minimum: 0.0
+                description: Number of items in the array (0 for images).
+            description: Reference to an array or image file stored inside the .omf ZIP archive (Apache Parquet for arrays, PNG or JPEG for images). The array data itself is not carried by this model.
+          - type: 'null'
+          description: Optional array with Gradient type storing category colors. If present, must be the same length as names. If absent then the importing application should invent colors.
+        names:
+          type: object
+          required:
+          - filename
+          - item_count
+          properties:
+            filename:
+              type: string
+              description: Name of the Parquet, PNG or JPEG file inside the OMF archive.
+            item_count:
+              type: integer
+              minimum: 0.0
+              description: Number of items in the array (0 for images).
+          description: Array with Name type storing category names.
+        type:
+          type: string
+          enum:
+          - Category
+        values:
+          type: object
+          required:
+          - filename
+          - item_count
+          properties:
+            filename:
+              type: string
+              description: Name of the Parquet, PNG or JPEG file inside the OMF archive.
+            item_count:
+              type: integer
+              minimum: 0.0
+              description: Number of items in the array (0 for images).
+          description: Array with Index type storing the category indices. Values are indices into the names array, colors array, and any sub-attributes, and must be within range for them.
+      - type:
+          type: string
+          enum:
+          - Boolean
+        values:
+          type: object
+          required:
+          - filename
+          - item_count
+          properties:
+            filename:
+              type: string
+              description: Name of the Parquet, PNG or JPEG file inside the OMF archive.
+            item_count:
+              type: integer
+              minimum: 0.0
+              description: Number of items in the array (0 for images).
+          description: Array with Boolean type storing the attribute values. These values may be true, false, or null. Applications that don't support three-valued logic may treat null as false.
+      - type:
+          type: string
+          enum:
+          - Color
+        values:
+          type: object
+          required:
+          - filename
+          - item_count
+          properties:
+            filename:
+              type: string
+              description: Name of the Parquet, PNG or JPEG file inside the OMF archive.
+            item_count:
+              type: integer
+              minimum: 0.0
+              description: Number of items in the array (0 for images).
+          description: Array with Color type storing the attribute values. Null values may be replaced by the element color, or a default color as the application prefers.
+      - image:
+          type: object
+          required:
+          - filename
+          - item_count
+          properties:
+            filename:
+              type: string
+              description: Name of the Parquet, PNG or JPEG file inside the OMF archive.
+            item_count:
+              type: integer
+              minimum: 0.0
+              description: Number of items in the array (0 for images).
+          description: Array with Image type storing the texture image.
+        texcoords:
+          type: object
+          required:
+          - filename
+          - item_count
+          properties:
+            filename:
+              type: string
+              description: Name of the Parquet, PNG or JPEG file inside the OMF archive.
+            item_count:
+              type: integer
+              minimum: 0.0
+              description: Number of items in the array (0 for images).
+          description: Array with Texcoord type storing the UV texture coordinates. Each item is a normalized (U, V) pair. For values outside [0, 1] the texture wraps.
+        type:
+          type: string
+          enum:
+          - MappedTexture
+      - height:
+          type: number
+          description: Height of the image projection in space.
+        image:
+          type: object
+          required:
+          - filename
+          - item_count
+          properties:
+            filename:
+              type: string
+              description: Name of the Parquet, PNG or JPEG file inside the OMF archive.
+            item_count:
+              type: integer
+              minimum: 0.0
+              description: Number of items in the array (0 for images).
+          description: Array with Image type storing the texture image.
+        orient:
+          type: object
+          required:
+          - origin
+          properties:
+            origin:
+              type: array
+              items:
+                type: number
+              maxItems: 3
+              minItems: 3
+              description: Origin point relative to the project origin and coordinate reference.
+            u:
+              default:
+              - 1.0
+              - 0.0
+              - 0.0
+              type: array
+              items:
+                type: number
+              maxItems: 3
+              minItems: 3
+              description: The direction of the U axis of the plane. Must be a unit vector. Default [1, 0, 0]. Must also be perpendicular to the 'v' in grid surfaces.
+            v:
+              default:
+              - 0.0
+              - 1.0
+              - 0.0
+              type: array
+              items:
+                type: number
+              maxItems: 3
+              minItems: 3
+              description: The direction of the V axis of the plane. Must be a unit vector. Default [0, 1, 0]. Must also be perpendicular to the 'u' in grid surfaces.
+          description: Orientation of the image.
+        type:
+          type: string
+          enum:
+          - ProjectedTexture
+        width:
+          type: number
+          description: Width of the image projection in space.
+      description: 'The attribute data: Number, Vector, Text, Category, Boolean, Color, MappedTexture or ProjectedTexture, with the OMF structure. The values themselves stay in Parquet (or PNG/JPEG) files of the .omf archive and are referenced by filename and item_count.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/gmggroup/omf-rust/blob/main/omf.schema.json#/definitions/Attribute/properties/data
+    omfLocation:
+      type: string
+      enum:
+      - Vertices
+      - Primitives
+      - Subblocks
+      - Elements
+      - Projected
+      - Categories
+      description: 'Selects which part of the element the attribute is attached to. See the documentation for each Geometry variant for a list of what locations are valid. Values: Vertices: The attribute contains one value for each point, vertex, or block corner. Primitives: The attribute contains one value for each line segment, triangle, or block. For sub-blocked block models that means parent blocks. Subblocks: The attribute contains one value for each sub-block in a block model. Elements: The attribute contains one value for each sub-element in a Composite. Projected: Used by projected texture attributes. The texture is projected onto the element Categories: Used for category sub-attributes. The attribute contains one value for each category. (OMF field ''location'', renamed omfLocation because location is reserved in NGSI-LD for the GeoProperty.)'
+      x-ngsi:
+        type: Property
+        model: https://github.com/gmggroup/omf-rust/blob/main/omf.schema.json#/definitions/Attribute/properties/location
+  type: object
+  description: Describes data attached to an Element. Each Element can have zero or more attributes, each attached to different parts of the element and each containing different types of data. On a set of points, one attribute might contain gold assay results and another rock-type classifications. (OMF 2.0-beta.1 JSON index (omf.schema.json, GMG omf-rust); field names kept verbatim; OMF 'location' renamed omfLocation.)
+  required:
+  - id
+  - type
+  - data
+  - omfLocation
+  - name
+  x-version: 0.0.1
+  x-model-tags: OMF,OpenMiningFormat,GMG,Mining,Geology,BlockModel,3D
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/open-mining-format/models/Attribute/schema.json
+  x-license-url: https://spdx.org/licenses/MIT.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

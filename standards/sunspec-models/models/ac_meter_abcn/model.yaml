@@ -1,0 +1,547 @@
+ac_meter_abcn:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:ac_meter_abcn:<Mn>-<SN> (manufacturer and serial number of the device).'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ac_meter_abcn
+      description: NGSI-LD Entity type. It must be equal to 'ac_meter_abcn'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    refCommon:
+      type: string
+      format: uri
+      description: 'The `common` entity (SunSpec model 1: manufacturer, model, serial number) of the device that exposes this SunSpec model. Not a SunSpec point (Smart Data Models addition): in SunSpec all models of a device are read from the same Modbus map, whose first model is always model 1.'
+      x-ngsi:
+        type: Relationship
+        model: https://schema.org/URL
+    dateObserved:
+      type: string
+      format: date-time
+      description: 'Date and time when the values of this SunSpec model were read from the device. Not a SunSpec point (Smart Data Models addition): SunSpec models carry no timestamp.'
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    A:
+      type: number
+      description: Amps. Total AC Current. SunSpec type int16 with scale factor A_SF; the value is given already scaled (register value x 10^A_SF). Mandatory in SunSpec.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#A
+        units: A
+    AphA:
+      type: number
+      description: Amps PhaseA. Phase A Current. SunSpec type int16 with scale factor A_SF; the value is given already scaled (register value x 10^A_SF). Mandatory in SunSpec.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#AphA
+        units: A
+    AphB:
+      type: number
+      description: Amps PhaseB. Phase B Current. SunSpec type int16 with scale factor A_SF; the value is given already scaled (register value x 10^A_SF). Mandatory in SunSpec.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#AphB
+        units: A
+    AphC:
+      type: number
+      description: Amps PhaseC. Phase C Current. SunSpec type int16 with scale factor A_SF; the value is given already scaled (register value x 10^A_SF). Mandatory in SunSpec.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#AphC
+        units: A
+    PhV:
+      type: number
+      description: Voltage LN. Line to Neutral AC Voltage (average of active phases). SunSpec type int16 with scale factor V_SF; the value is given already scaled (register value x 10^V_SF). Mandatory in SunSpec.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#PhV
+        units: V
+    PhVphA:
+      type: number
+      description: Phase Voltage AN. SunSpec type int16 with scale factor V_SF; the value is given already scaled (register value x 10^V_SF). Mandatory in SunSpec.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#PhVphA
+        units: V
+    PhVphB:
+      type: number
+      description: Phase Voltage BN. SunSpec type int16 with scale factor V_SF; the value is given already scaled (register value x 10^V_SF). Mandatory in SunSpec.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#PhVphB
+        units: V
+    PhVphC:
+      type: number
+      description: Phase Voltage CN. SunSpec type int16 with scale factor V_SF; the value is given already scaled (register value x 10^V_SF). Mandatory in SunSpec.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#PhVphC
+        units: V
+    PPV:
+      type: number
+      description: Voltage LL. Line to Line AC Voltage (average of active phases). SunSpec type int16 with scale factor V_SF; the value is given already scaled (register value x 10^V_SF). Mandatory in SunSpec.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#PPV
+        units: V
+    PhVphAB:
+      type: number
+      description: Phase Voltage AB. SunSpec type int16 with scale factor V_SF; the value is given already scaled (register value x 10^V_SF). Mandatory in SunSpec.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#PhVphAB
+        units: V
+    PhVphBC:
+      type: number
+      description: Phase Voltage BC. SunSpec type int16 with scale factor V_SF; the value is given already scaled (register value x 10^V_SF). Mandatory in SunSpec.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#PhVphBC
+        units: V
+    PhVphCA:
+      type: number
+      description: Phase Voltage CA. SunSpec type int16 with scale factor V_SF; the value is given already scaled (register value x 10^V_SF). Mandatory in SunSpec.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#PhVphCA
+        units: V
+    Hz:
+      type: number
+      description: Hz. Frequency. SunSpec type int16 with scale factor Hz_SF; the value is given already scaled (register value x 10^Hz_SF). Mandatory in SunSpec.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#Hz
+        units: Hz
+    W:
+      type: number
+      description: Watts. Total Real Power. SunSpec type int16 with scale factor W_SF; the value is given already scaled (register value x 10^W_SF). Mandatory in SunSpec.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#W
+        units: W
+    WphA:
+      type: number
+      description: Watts phase A. SunSpec type int16 with scale factor W_SF; the value is given already scaled (register value x 10^W_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#WphA
+        units: W
+    WphB:
+      type: number
+      description: Watts phase B. SunSpec type int16 with scale factor W_SF; the value is given already scaled (register value x 10^W_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#WphB
+        units: W
+    WphC:
+      type: number
+      description: Watts phase C. SunSpec type int16 with scale factor W_SF; the value is given already scaled (register value x 10^W_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#WphC
+        units: W
+    VA:
+      type: number
+      description: VA. AC Apparent Power. SunSpec type int16 with scale factor VA_SF; the value is given already scaled (register value x 10^VA_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#VA
+        units: VA
+    VAphA:
+      type: number
+      description: VA phase A. SunSpec type int16 with scale factor VA_SF; the value is given already scaled (register value x 10^VA_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#VAphA
+        units: VA
+    VAphB:
+      type: number
+      description: VA phase B. SunSpec type int16 with scale factor VA_SF; the value is given already scaled (register value x 10^VA_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#VAphB
+        units: VA
+    VAphC:
+      type: number
+      description: VA phase C. SunSpec type int16 with scale factor VA_SF; the value is given already scaled (register value x 10^VA_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#VAphC
+        units: VA
+    VAR:
+      type: number
+      description: VAR. Reactive Power. SunSpec type int16 with scale factor VAR_SF; the value is given already scaled (register value x 10^VAR_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#VAR
+        units: var
+    VARphA:
+      type: number
+      description: VAR phase A. SunSpec type int16 with scale factor VAR_SF; the value is given already scaled (register value x 10^VAR_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#VARphA
+        units: var
+    VARphB:
+      type: number
+      description: VAR phase B. SunSpec type int16 with scale factor VAR_SF; the value is given already scaled (register value x 10^VAR_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#VARphB
+        units: var
+    VARphC:
+      type: number
+      description: VAR phase C. SunSpec type int16 with scale factor VAR_SF; the value is given already scaled (register value x 10^VAR_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#VARphC
+        units: var
+    PF:
+      type: number
+      description: PF. Power Factor. SunSpec type int16 with scale factor PF_SF; the value is given already scaled (register value x 10^PF_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#PF
+        units: Pct
+    PFphA:
+      type: number
+      description: PF phase A. SunSpec type int16 with scale factor PF_SF; the value is given already scaled (register value x 10^PF_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#PFphA
+        units: Pct
+    PFphB:
+      type: number
+      description: PF phase B. SunSpec type int16 with scale factor PF_SF; the value is given already scaled (register value x 10^PF_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#PFphB
+        units: Pct
+    PFphC:
+      type: number
+      description: PF phase C. SunSpec type int16 with scale factor PF_SF; the value is given already scaled (register value x 10^PF_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#PFphC
+        units: Pct
+    TotWhExp:
+      type: number
+      description: Total Watt-hours Exported. Total Real Energy Exported. SunSpec type acc32 with scale factor TotWh_SF; the value is given already scaled (register value x 10^TotWh_SF). Mandatory in SunSpec.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotWhExp
+        units: Wh
+    TotWhExpPhA:
+      type: number
+      description: Total Watt-hours Exported phase A. SunSpec type acc32 with scale factor TotWh_SF; the value is given already scaled (register value x 10^TotWh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotWhExpPhA
+        units: Wh
+    TotWhExpPhB:
+      type: number
+      description: Total Watt-hours Exported phase B. SunSpec type acc32 with scale factor TotWh_SF; the value is given already scaled (register value x 10^TotWh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotWhExpPhB
+        units: Wh
+    TotWhExpPhC:
+      type: number
+      description: Total Watt-hours Exported phase C. SunSpec type acc32 with scale factor TotWh_SF; the value is given already scaled (register value x 10^TotWh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotWhExpPhC
+        units: Wh
+    TotWhImp:
+      type: number
+      description: Total Watt-hours Imported. Total Real Energy Imported. SunSpec type acc32 with scale factor TotWh_SF; the value is given already scaled (register value x 10^TotWh_SF). Mandatory in SunSpec.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotWhImp
+        units: Wh
+    TotWhImpPhA:
+      type: number
+      description: Total Watt-hours Imported phase A. SunSpec type acc32 with scale factor TotWh_SF; the value is given already scaled (register value x 10^TotWh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotWhImpPhA
+        units: Wh
+    TotWhImpPhB:
+      type: number
+      description: Total Watt-hours Imported phase B. SunSpec type acc32 with scale factor TotWh_SF; the value is given already scaled (register value x 10^TotWh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotWhImpPhB
+        units: Wh
+    TotWhImpPhC:
+      type: number
+      description: Total Watt-hours Imported phase C. SunSpec type acc32 with scale factor TotWh_SF; the value is given already scaled (register value x 10^TotWh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotWhImpPhC
+        units: Wh
+    TotVAhExp:
+      type: number
+      description: Total VA-hours Exported. Total Apparent Energy Exported. SunSpec type acc32 with scale factor TotVAh_SF; the value is given already scaled (register value x 10^TotVAh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVAhExp
+        units: VAh
+    TotVAhExpPhA:
+      type: number
+      description: Total VA-hours Exported phase A. SunSpec type acc32 with scale factor TotVAh_SF; the value is given already scaled (register value x 10^TotVAh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVAhExpPhA
+        units: VAh
+    TotVAhExpPhB:
+      type: number
+      description: Total VA-hours Exported phase B. SunSpec type acc32 with scale factor TotVAh_SF; the value is given already scaled (register value x 10^TotVAh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVAhExpPhB
+        units: VAh
+    TotVAhExpPhC:
+      type: number
+      description: Total VA-hours Exported phase C. SunSpec type acc32 with scale factor TotVAh_SF; the value is given already scaled (register value x 10^TotVAh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVAhExpPhC
+        units: VAh
+    TotVAhImp:
+      type: number
+      description: Total VA-hours Imported. Total Apparent Energy Imported. SunSpec type acc32 with scale factor TotVAh_SF; the value is given already scaled (register value x 10^TotVAh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVAhImp
+        units: VAh
+    TotVAhImpPhA:
+      type: number
+      description: Total VA-hours Imported phase A. SunSpec type acc32 with scale factor TotVAh_SF; the value is given already scaled (register value x 10^TotVAh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVAhImpPhA
+        units: VAh
+    TotVAhImpPhB:
+      type: number
+      description: Total VA-hours Imported phase B. SunSpec type acc32 with scale factor TotVAh_SF; the value is given already scaled (register value x 10^TotVAh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVAhImpPhB
+        units: VAh
+    TotVAhImpPhC:
+      type: number
+      description: Total VA-hours Imported phase C. SunSpec type acc32 with scale factor TotVAh_SF; the value is given already scaled (register value x 10^TotVAh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVAhImpPhC
+        units: VAh
+    TotVArhImpQ1:
+      type: number
+      description: Total VAR-hours Imported Q1. Total Reactive Energy Imported Quadrant 1. SunSpec type acc32 with scale factor TotVArh_SF; the value is given already scaled (register value x 10^TotVArh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVArhImpQ1
+        units: varh
+    TotVArhImpQ1PhA:
+      type: number
+      description: Total VAr-hours Imported Q1 phase A. SunSpec type acc32 with scale factor TotVArh_SF; the value is given already scaled (register value x 10^TotVArh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVArhImpQ1PhA
+        units: varh
+    TotVArhImpQ1PhB:
+      type: number
+      description: Total VAr-hours Imported Q1 phase B. SunSpec type acc32 with scale factor TotVArh_SF; the value is given already scaled (register value x 10^TotVArh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVArhImpQ1PhB
+        units: varh
+    TotVArhImpQ1PhC:
+      type: number
+      description: Total VAr-hours Imported Q1 phase C. SunSpec type acc32 with scale factor TotVArh_SF; the value is given already scaled (register value x 10^TotVArh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVArhImpQ1PhC
+        units: varh
+    TotVArhImpQ2:
+      type: number
+      description: Total VAr-hours Imported Q2. Total Reactive Power Imported Quadrant 2. SunSpec type acc32 with scale factor TotVArh_SF; the value is given already scaled (register value x 10^TotVArh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVArhImpQ2
+        units: varh
+    TotVArhImpQ2PhA:
+      type: number
+      description: Total VAr-hours Imported Q2 phase A. SunSpec type acc32 with scale factor TotVArh_SF; the value is given already scaled (register value x 10^TotVArh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVArhImpQ2PhA
+        units: varh
+    TotVArhImpQ2PhB:
+      type: number
+      description: Total VAr-hours Imported Q2 phase B. SunSpec type acc32 with scale factor TotVArh_SF; the value is given already scaled (register value x 10^TotVArh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVArhImpQ2PhB
+        units: varh
+    TotVArhImpQ2PhC:
+      type: number
+      description: Total VAr-hours Imported Q2 phase C. SunSpec type acc32 with scale factor TotVArh_SF; the value is given already scaled (register value x 10^TotVArh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVArhImpQ2PhC
+        units: varh
+    TotVArhExpQ3:
+      type: number
+      description: Total VAr-hours Exported Q3. Total Reactive Power Exported Quadrant 3. SunSpec type acc32 with scale factor TotVArh_SF; the value is given already scaled (register value x 10^TotVArh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVArhExpQ3
+        units: varh
+    TotVArhExpQ3PhA:
+      type: number
+      description: Total VAr-hours Exported Q3 phase A. SunSpec type acc32 with scale factor TotVArh_SF; the value is given already scaled (register value x 10^TotVArh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVArhExpQ3PhA
+        units: varh
+    TotVArhExpQ3PhB:
+      type: number
+      description: Total VAr-hours Exported Q3 phase B. SunSpec type acc32 with scale factor TotVArh_SF; the value is given already scaled (register value x 10^TotVArh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVArhExpQ3PhB
+        units: varh
+    TotVArhExpQ3PhC:
+      type: number
+      description: Total VAr-hours Exported Q3 phase C. SunSpec type acc32 with scale factor TotVArh_SF; the value is given already scaled (register value x 10^TotVArh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVArhExpQ3PhC
+        units: varh
+    TotVArhExpQ4:
+      type: number
+      description: Total VAr-hours Exported Q4. Total Reactive Power Exported Quadrant 4. SunSpec type acc32 with scale factor TotVArh_SF; the value is given already scaled (register value x 10^TotVArh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVArhExpQ4
+        units: varh
+    TotVArhExpQ4PhA:
+      type: number
+      description: Total VAr-hours Exported Q4 Imported phase A. SunSpec type acc32 with scale factor TotVArh_SF; the value is given already scaled (register value x 10^TotVArh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVArhExpQ4PhA
+        units: varh
+    TotVArhExpQ4PhB:
+      type: number
+      description: Total VAr-hours Exported Q4 Imported phase B. SunSpec type acc32 with scale factor TotVArh_SF; the value is given already scaled (register value x 10^TotVArh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVArhExpQ4PhB
+        units: varh
+    TotVArhExpQ4PhC:
+      type: number
+      description: Total VAr-hours Exported Q4 Imported phase C. SunSpec type acc32 with scale factor TotVArh_SF; the value is given already scaled (register value x 10^TotVArh_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#TotVArhExpQ4PhC
+        units: varh
+    Evt:
+      type: array
+      uniqueItems: true
+      items:
+        type: string
+        enum:
+        - M_EVENT_Power_Failure
+        - M_EVENT_Under_Voltage
+        - M_EVENT_Low_PF
+        - M_EVENT_Over_Current
+        - M_EVENT_Over_Voltage
+        - M_EVENT_Missing_Sensor
+        - M_EVENT_Reserved1
+        - M_EVENT_Reserved2
+        - M_EVENT_Reserved3
+        - M_EVENT_Reserved4
+        - M_EVENT_Reserved5
+        - M_EVENT_Reserved6
+        - M_EVENT_Reserved7
+        - M_EVENT_Reserved8
+        - M_EVENT_OEM01
+        - M_EVENT_OEM02
+        - M_EVENT_OEM03
+        - M_EVENT_OEM04
+        - M_EVENT_OEM05
+        - M_EVENT_OEM06
+        - M_EVENT_OEM07
+        - M_EVENT_OEM08
+        - M_EVENT_OEM09
+        - M_EVENT_OEM10
+        - M_EVENT_OEM11
+        - M_EVENT_OEM12
+        - M_EVENT_OEM13
+        - M_EVENT_OEM14
+        - M_EVENT_OEM15
+      description: 'Events. Meter Event Flags. Bitfield: the array lists the names of the bits that are set (M_EVENT_Power_Failure=bit 2, M_EVENT_Under_Voltage=bit 3, M_EVENT_Low_PF=bit 4, M_EVENT_Over_Current=bit 5, M_EVENT_Over_Voltage=bit 6, M_EVENT_Missing_Sensor=bit 7, M_EVENT_Reserved1=bit 8, M_EVENT_Reserved2=bit 9, M_EVENT_Reserved3=bit 10, M_EVENT_Reserved4=bit 11, M_EVENT_Reserved5=bit 12, M_EVENT_Reserved6=bit 13, M_EVENT_Reserved7=bit 14, M_EVENT_Reserved8=bit 15, M_EVENT_OEM01=bit 16, M_EVENT_OEM02=bit 17, M_EVENT_OEM03=bit 18, M_EVENT_OEM04=bit 19, M_EVENT_OEM05=bit 20, M_EVENT_OEM06=bit 21, M_EVENT_OEM07=bit 22, M_EVENT_OEM08=bit 23, M_EVENT_OEM09=bit 24, M_EVENT_OEM10=bit 25, M_EVENT_OEM11=bit 26, M_EVENT_OEM12=bit 27, M_EVENT_OEM13=bit 28, M_EVENT_OEM14=bit 29, M_EVENT_OEM15=bit 30); an empty array means no bit set. SunSpec type bitfield32. Mandatory in SunSpec.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_203.json#Evt
+  type: object
+  description: wye-connect three phase (abcn) meter. SunSpec Information Model 203 (ac_meter_abcn), sunspec/models v2026-04-20. Point names kept verbatim; values are given already scaled, so the scale-factor (*_SF), padding and model framing (ID, L) points are left out.
+  required:
+  - id
+  - type
+  - A
+  - AphA
+  - AphB
+  - AphC
+  - PhV
+  - PhVphA
+  - PhVphB
+  - PhVphC
+  - PPV
+  - PhVphAB
+  - PhVphBC
+  - PhVphCA
+  - Hz
+  - W
+  - TotWhExp
+  - TotWhImp
+  - Evt
+  x-version: 0.0.1
+  x-model-tags: SunSpec,DER,Solar,PV,Inverter,Modbus,IEEE1547
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/sunspec-models/models/ac_meter_abcn/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

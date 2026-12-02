@@ -1,0 +1,121 @@
+ServiceLevelSpecification:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:ServiceLevelSpecification:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ServiceLevelSpecification
+      description: NGSI-LD Entity type. It must be equal to 'ServiceLevelSpecification'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:ServiceLevelSpecification:<tmfId>. The identifier to a service level specification.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF657_ServiceQualityManagement/blob/v4.0.0/TMF657-ServiceQualityManagement-v4.0.0.swagger.json#/definitions/ServiceLevelSpecification/properties/id
+    href:
+      type: string
+      description: The hyperlink to access a service level specification.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF657_ServiceQualityManagement/blob/v4.0.0/TMF657-ServiceQualityManagement-v4.0.0.swagger.json#/definitions/ServiceLevelSpecification/properties/href
+    description:
+      type: string
+      description: A brief introduction of a service level specification.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF657_ServiceQualityManagement/blob/v4.0.0/TMF657-ServiceQualityManagement-v4.0.0.swagger.json#/definitions/ServiceLevelSpecification/properties/description
+    name:
+      type: string
+      description: The name of Service Level Specification
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF657_ServiceQualityManagement/blob/v4.0.0/TMF657-ServiceQualityManagement-v4.0.0.swagger.json#/definitions/ServiceLevelSpecification/properties/name
+    relatedServiceLevelObjective:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: A list of objectives related to this service level specification. In TMF this is an array of ServiceLevelObjectiveRef objects; here the NGSI-LD ids of the referenced ServiceLevelObjective entities (urn:ngsi-ld:ServiceLevelObjective:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF657_ServiceQualityManagement/blob/v4.0.0/TMF657-ServiceQualityManagement-v4.0.0.swagger.json#/definitions/ServiceLevelSpecification/properties/relatedServiceLevelObjective
+    validFor:
+      type: object
+      description: A valid duration of a thing.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF657_ServiceQualityManagement/blob/v4.0.0/TMF657-ServiceQualityManagement-v4.0.0.swagger.json#/definitions/ServiceLevelSpecification/properties/validFor
+      properties:
+        endDateTime:
+          examples:
+          - '1985-04-12T23:20:50.52Z'
+          type: string
+          format: date-time
+          description: End of the time period, using IETC-RFC-3339 format
+        startDateTime:
+          examples:
+          - '1985-04-12T23:20:50.52Z'
+          type: string
+          format: date-time
+          description: Start of the time period, using IETC-RFC-3339 format. If you define a start, you must also define an end
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF657_ServiceQualityManagement/blob/v4.0.0/TMF657-ServiceQualityManagement-v4.0.0.swagger.json#/definitions/ServiceLevelSpecification/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      format: uri
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF657_ServiceQualityManagement/blob/v4.0.0/TMF657-ServiceQualityManagement-v4.0.0.swagger.json#/definitions/ServiceLevelSpecification/properties/@schemaLocation
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''ServiceLevelSpecification'' or a sub-class / extension name. When sub-classing, this defines the sub-class entity name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF657_ServiceQualityManagement/blob/v4.0.0/TMF657-ServiceQualityManagement-v4.0.0.swagger.json#/definitions/ServiceLevelSpecification/properties/@type
+  type: object
+  description: A Service Level Specification represents a pre-defined or negotiated set of Service Level Objectives. In addition, certain consequences are associated with not meeting the Service Level Objectives. Service Level Agreements are expressed in terms of Service Level Specifications. (TM Forum TMF657 Service Quality Management 4.0.0, Swagger definition ServiceLevelSpecification; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/ServiceLevelSpecification/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

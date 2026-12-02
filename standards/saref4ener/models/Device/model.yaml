@@ -1,0 +1,127 @@
+Device:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Device
+      description: NGSI-LD Entity type. It must be equal to 'Device'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    receives:
+      type: string
+      format: uri
+      description: A relationship between a device (e.g., an appliance or a smart meter) and a load control event Relationship to LoadControlEventData.
+      x-ngsi:
+        type: Relationship
+    brandName:
+      type: string
+      description: Provides the name of the brand of a device. Useful where the name of the brand and the vendor differs.
+      x-ngsi:
+        type: Property
+    deviceCode:
+      type: string
+      description: Provides a device code for the device as defined by the manufacturer.
+      x-ngsi:
+        type: Property
+    deviceName:
+      type: string
+      description: Provides the name of the device as defined by the manufacturer.
+      x-ngsi:
+        type: Property
+    hardwareRevision:
+      type: string
+      description: Indicates the hardware revision of the device as defined by the manufacturer.
+      x-ngsi:
+        type: Property
+    hasManufacturer:
+      type: string
+      description: A reference to the manufacturer of the device (saref:Manufacturer, core SAREF concept not itself translated in this candidate).
+      x-ngsi:
+        type: Property
+    serialNumber:
+      type: string
+      description: Indicates the serial number of a device as defined by the manufacturer. Usually the same as printed on the case.
+      x-ngsi:
+        type: Property
+    softwareRevision:
+      type: string
+      description: Indicates the software revision of a device as defined by the manufacturer.
+      x-ngsi:
+        type: Property
+    vendorCode:
+      type: string
+      description: Provides a code for the vendor of the device as defined by the manufacturer.
+      x-ngsi:
+        type: Property
+    vendorName:
+      type: string
+      description: Provides the name of the vendor of the device as defined by the manufacturer.
+      x-ngsi:
+        type: Property
+    hasPowerSource:
+      type: string
+      enum:
+      - BatteryPowerSource
+      - DCPowerSource
+      - Mains3Phase
+      - MainsSinglePhase
+      description: Indicates the power source of a device. Possible values are e.g. mainsSinglePhase or battery Controlled vocabulary (PowerSource).
+      x-ngsi:
+        type: Property
+    hasRole:
+      type: string
+      format: uri
+      description: Each Resource Manager provides one or more energy Roles Relationship to Role.
+      x-ngsi:
+        type: Relationship
+    firmwareVersion:
+      type: string
+      description: Version identifier of the firmware used in the device (provided by the manufacturer)
+      x-ngsi:
+        type: Property
+    hasManufacturerNodeIdentification:
+      type: string
+      description: A node identification for the device as defined by the manufacturer. This could be used for the identification of a device, even if it was removed from the network and re-joined later with changed node address.
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4ener/Device. A specialization of a saref:Device that exposes a power profile with power sequences to the CEM. Most of the existing devices can expose at most one power profile, but there are special cases in which more than one power profiles can be exposed by the same device. For example, consider the case of a combined fridge-freezer in which there are 2 logical devices (fridge and freezer) combined in 1 physical device. This combined device can expose 2 power profiles, one for the fridge and one for the freezer. A s4ee:Device (e.g. a household appliance or a smart meter) can also receive events about overload warning severity level and related load control commands (LoadControlEventData) Specializes saref:Device (core SAREF ontology, not itself translated in this candidate) with SAREF4ENER-specific properties.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENER,DeviceRoles
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4ener/models/Device/schema.json
+  x-license-url: https://spdx.org/licenses/BSD-3-Clause.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

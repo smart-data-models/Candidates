@@ -1,0 +1,122 @@
+Waste:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Waste
+      description: NGSI-LD Entity type. It must be equal to 'Waste'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    isProducedBy:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'Waste is produced by a waste producer. (ontology restriction: minimum 1). Links to WasteProducer entities.'
+      x-ngsi:
+        type: Relationship
+        model: https://saref.etsi.org/saref4envi/isProducedBy
+    isDepositedIn:
+      type: string
+      format: uri
+      description: 'Waste is deposited in one container. (ontology restriction: exactly 1). Links to a Container entity.'
+      x-ngsi:
+        type: Relationship
+        model: https://saref.etsi.org/saref4envi/isDepositedIn
+    isDepositedAt:
+      type: string
+      format: uri
+      description: 'Waste is deposited at a waste processing site. (ontology restriction: exactly 1). Links to a WasteProcessingSite entity.'
+      x-ngsi:
+        type: Relationship
+        model: https://saref.etsi.org/saref4envi/isDepositedAt
+    becomes:
+      type: string
+      format: uri
+      description: Waste becomes either a secondary raw resource, or final waste. Links to a SecondaryRawResource or FinalWaste entity.
+      x-ngsi:
+        type: Relationship
+        model: https://saref.etsi.org/saref4envi/becomes
+    isProcessedBy:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'Waste is processed by at least one waste processing device. (ontology restriction: minimum 1). Links to WasteProcessingDevice entities.'
+      x-ngsi:
+        type: Relationship
+        model: https://saref.etsi.org/saref4envi/isProcessedBy
+    isCollectedDuring:
+      type: string
+      format: uri
+      description: 'Waste is collected during a journey. (ontology restriction: maximum 1). Links to a Journey entity.'
+      x-ngsi:
+        type: Relationship
+        model: https://saref.etsi.org/saref4envi/isCollectedDuring
+    processingBeginsOn:
+      type: string
+      format: date
+      description: Waste begins being processed on a given date.
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4envi/processingBeginsOn
+    processingEndsOn:
+      type: string
+      format: date
+      description: Waste ends being processed on a given date.
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4envi/processingEndsOn
+    hasCollectionDate:
+      type: string
+      format: date
+      description: 'Waste has one collection date, the date on which it was initially collected. (ontology restriction: maximum 1).'
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4envi/hasCollectionDate
+    wasteKind:
+      type: string
+      description: 'Open/enumerated vocabulary, flattened from saref:hasFeatureKind whose range is s4envi:WasteKind -- not modelled as its own entity. Known individuals (non-exhaustive): ''BiodegradableWaste'', ''FoodWaste'', ''GardenParkWaste'', ''ConstructionWaste'', ''ConcreteConstructionWaste'', ''WoodConstructionWaste'', ''WoodWaste'', ''GlassWaste'', ''HouseholdWaste'', ''PaperCardboardWaste'', ''PlasticWaste'', ''TextileWaste''.'
+      x-ngsi:
+        type: Property
+  type: object
+  description: 'https://saref.etsi.org/saref4envi/Waste. Substances or objects which are discarded, are intended to be discarded or are required to be discarded in accordance with national laws. Waste is a potential resource or commodity that could be turned into a useful product, recycled or recovered (source: ISO 24161:2022). See also envo:00002264. Subclass of s4envi:Resource (ETSI TS 103 410-2 clause 6.2.1.1.12); location is inherited from the Resource model and not repeated here.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENVI,WasteManagement
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4envi/models/Waste/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4envi
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

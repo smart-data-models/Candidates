@@ -1,0 +1,84 @@
+VehicleRegistration:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - VehicleRegistration
+      description: NGSI-LD Entity type. It must be equal to 'VehicleRegistration'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    permissionStatus:
+      type: string
+      format: uri
+      description: 'the status of the Permission, from a controlled Vocabulary, expressing how it evolves from being drafted to being valid and eventually possibly revoked/withdrawn. Controlled-vocabulary value: IRI of a skos:Concept from the relevant ERA code list (see era-skos), not enumerated here as the source ontology leaves this range open.'
+      x-ngsi:
+        type: Property
+    permits:
+      type: string
+      format: uri
+      description: 'the process, activity, role or other scope which the Permission allows to the Requesting Body to execute or hold Controlled-vocabulary value: IRI of a skos:Concept from the relevant ERA code list (see era-skos), not enumerated here as the source ontology leaves this range open.'
+      x-ngsi:
+        type: Property
+    requestedIn:
+      type: string
+      format: uri
+      description: aiming to be enabled to act as covered by the Permission and its conditions, by issuing Target type (Request) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+    submittedIn:
+      type: string
+      format: uri
+      description: The submission of a permission or evidence to a case Target type (Case) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+    valid:
+      type: string
+      format: uri
+      description: valid during a certain time Target type (Interval) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: |-
+    Vehicle Registration (era:VehicleRegistration's own definition, verbatim, in the source ontology): Vehicle Registration serves to ensure traceability of vehicles and their history: vehicles should be registered under a European vehicle number in a vehicle register. Each
+    member state designated a registration entity responsible for the registering of vehicles and the processing and update of information in relation to vehicles that entity has registered in the European Vehicle Register.
+
+    A vehicle registration groups the information for a (set of) vehicle(s) as in Appendix 4 of Commission Implementing Decision (EU) 2018/1614 of 25 October 2018. Inherits attributes from era:Permission (inlined here rather than via schema $ref, per this repo's convention).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: ERA,EVR,Railway,VehicleRegister
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/era-evr/models/VehicleRegistration/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/era-evr
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

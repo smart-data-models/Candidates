@@ -1,0 +1,85 @@
+ActivityCalendar:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ActivityCalendar
+      description: NGSI-LD Entity type. It must be equal to 'ActivityCalendar'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasCalendarNameActive:
+      type: string
+      description: '[COSEM] User defined name identifying the active calendar (currently active), which is descriptive to the set of scripts activated by the object.'
+      x-ngsi:
+        type: Property
+    hasCalendarNamePassive:
+      type: string
+      description: '[COSEM] User defined name identifying the passive calendar (will be activated), which is descriptive to the set of scripts activated by the object.'
+      x-ngsi:
+        type: Property
+    hasActivatePassiveCalendarTime:
+      type: string
+      format: date-time
+      description: '[COSEM] Defines the time when the passive calendar will be activated.'
+      x-ngsi:
+        type: Property
+    hasActiveSeasonProfile:
+      type: string
+      format: uri
+      description: '[COSEM] Contains a list of active season profiles. These season profiles form an active calendar.'
+      x-ngsi:
+        type: Relationship
+    hasPassiveSeasonProfile:
+      type: string
+      format: uri
+      description: '[COSEM] Contains a list of passive season profiles. These season profiles form a passive calendar.'
+      x-ngsi:
+        type: Relationship
+    hasObis:
+      type: string
+      description: '[COSEM/IEC 62056] OBIS code uniquely identifying this activity calendar COSEM object.'
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4grid/ActivityCalendar. [COSEM] This class allows handling various tariff structures in the meter. This class provides a list of scheduled actions, following the classical way of calendar-based schedules by defining seasons, weeks, etc.
+  required:
+  - id
+  - type
+  - hasCalendarNameActive
+  - hasCalendarNamePassive
+  x-version: 0.0.1
+  x-model-tags: SAREF4GRID,SmartGrid,Automation,Tariff,ActivityCalendar
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4grid/models/ActivityCalendar/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4grid
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

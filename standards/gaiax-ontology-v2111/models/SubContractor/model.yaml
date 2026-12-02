@@ -1,0 +1,78 @@
+SubContractor:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - SubContractor
+      description: NGSI-LD Entity type. It must be equal to 'SubContractor'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    applicableJurisdiction:
+      type: string
+      description: The jurisdiction under which the subcontractor operates (ISO 3166-1 alpha-2 code).
+      x-ngsi:
+        type: Property
+    legalName:
+      type: string
+      description: The legal name of the subcontractor.
+      x-ngsi:
+        type: Property
+    communicationMethods:
+      type: array
+      items:
+        type: string
+      description: The method(s) of communication with the subcontractor (xsd:string or LegalDocument reference in the source ontology).
+      x-ngsi:
+        type: Property
+    informationDocuments:
+      type: array
+      items:
+        type: string
+      description: Documents providing additional information about the subcontractor (xsd:anyURI, LegalDocument reference, or literal string in the source ontology).
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://w3id.org/gaia-x/2.1.11#class/SubContractor. Represents a subcontractor with specific legal and communication attributes.
+  required:
+  - id
+  - type
+  - applicableJurisdiction
+  - legalName
+  - communicationMethods
+  - informationDocuments
+  x-version: 0.0.1
+  x-model-tags: GaiaX,Ontology,Legal
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/gaiax-ontology-v2111/models/SubContractor/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/gaiax-ontology-v2111
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

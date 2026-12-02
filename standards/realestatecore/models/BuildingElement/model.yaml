@@ -1,0 +1,152 @@
+BuildingElement:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - BuildingElement
+      description: NGSI-LD Entity type. It must be equal to 'BuildingElement'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    name:
+      type: string
+      description: Human-readable name (REC 'name' in DTDL, rdfs:label in the SHACL source).
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    description:
+      type: string
+      description: A description of this item. Not a REC term.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    identifiers:
+      type: object
+      additionalProperties:
+        type: string
+      description: Map of external identifiers for this entity, keyed by the namespace/system that issued them (REC 'identifiers', DTDL Map<string,string>).
+      x-ngsi:
+        type: Property
+    customTags:
+      type: object
+      additionalProperties:
+        type: boolean
+      description: Map of free-form boolean tags (REC 'customTags', DTDL Map<string,boolean>).
+      x-ngsi:
+        type: Property
+    customProperties:
+      type: object
+      additionalProperties:
+        type: object
+        additionalProperties:
+          type: string
+      description: 'Namespaced extension properties: a map from namespace to a map of property name to string value (REC ''customProperties'', DTDL Map<string,Map<string,string>>).'
+      x-ngsi:
+        type: Property
+    recClass:
+      type: string
+      format: uri
+      enum:
+      - https://w3id.org/rec#Balcony
+      - https://w3id.org/rec#BuildingElement
+      - https://w3id.org/rec#Facade
+      - https://w3id.org/rec#Roof
+      - https://w3id.org/rec#Slab
+      - https://w3id.org/rec#Wall
+      - https://w3id.org/rec#WallInner
+      description: 'The specific RealEstateCore class of this entity (rdf:type), as the class IRI. REC 4.1 declares 7 non-deprecated classes in the rec:BuildingElement hierarchy (this class and all its subclasses), all allowed here: Balcony; BuildingElement; Facade; Roof; Slab; Wall; WallInner (Wall (inner)).'
+      x-ngsi:
+        type: Relationship
+    location:
+      type: object
+      required:
+      - type
+      - coordinates
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+          - LineString
+          - Polygon
+          - MultiPoint
+          - MultiLineString
+          - MultiPolygon
+        coordinates:
+          type: array
+        bbox:
+          type: array
+          items:
+            type: number
+          minItems: 4
+      description: GeoJSON geometry of the item (RFC 7946). Corresponds to REC's 'geometry' (a GeoJSON Geometry; 'Polygon representing the spatial extent of this Space' / 'the position or extent of the asset'), carried in the NGSI-LD core 'location' attribute instead of a separate Geometry information object.
+      x-ngsi:
+        type: GeoProperty
+    locatedIn:
+      type: string
+      format: uri
+      description: The architected space (Site, Building, Level, Room...) in which this element is placed (SHACL maxCount 1).
+      x-ngsi:
+        type: Relationship
+    hasPart:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: BuildingElements that are parts of this element.
+      x-ngsi:
+        type: Relationship
+    isPartOf:
+      type: string
+      format: uri
+      description: The BuildingElement this element is part of (SHACL maxCount 1).
+      x-ngsi:
+        type: Relationship
+    documentation:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Documents describing this entity (rec:Document, e.g. manuals, drawings, contracts), as URIs.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: A part that constitutes a piece of a building's structural makeup. E.g., Facade, Wall, Slab, Roof, etc. (rec:BuildingElement, RealEstateCore 4.1, definition verbatim). The element type is carried in recClass.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: RealEstateCore,REC,SmartBuildings
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/realestatecore/models/BuildingElement/schema.json
+  x-license-url: https://spdx.org/licenses/BSD-3-Clause.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

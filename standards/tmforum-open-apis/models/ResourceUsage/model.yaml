@@ -1,0 +1,245 @@
+ResourceUsage:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:ResourceUsage:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ResourceUsage
+      description: NGSI-LD Entity type. It must be equal to 'ResourceUsage'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''ResourceUsage'' or a sub-class / extension name. When sub-classing, this defines the sub-class Extensible name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF771_ResourceUsage/blob/v5.0.0/TMF771-Resource_Usage_Management-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@type
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF771_ResourceUsage/blob/v5.0.0/TMF771-Resource_Usage_Management-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF771_ResourceUsage/blob/v5.0.0/TMF771-Resource_Usage_Management-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@schemaLocation
+    href:
+      type: string
+      description: Hyperlink reference
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF771_ResourceUsage/blob/v5.0.0/TMF771-Resource_Usage_Management-v5.0.0.oas.yaml#/components/schemas/Addressable/properties/href
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:ResourceUsage:<tmfId>. unique identifier
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF771_ResourceUsage/blob/v5.0.0/TMF771-Resource_Usage_Management-v5.0.0.oas.yaml#/components/schemas/Addressable/properties/id
+    usageDate:
+      type: string
+      format: date-time
+      examples:
+      - '2020-09-21T09:13:16-07:00'
+      description: Date of usage
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF771_ResourceUsage/blob/v5.0.0/TMF771-Resource_Usage_Management-v5.0.0.oas.yaml#/components/schemas/ResourceUsage/properties/usageDate
+    description:
+      type: string
+      examples:
+      - Voicemail Retrieval
+      description: Description of resource usage
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF771_ResourceUsage/blob/v5.0.0/TMF771-Resource_Usage_Management-v5.0.0.oas.yaml#/components/schemas/ResourceUsage/properties/description
+    usageType:
+      type: string
+      description: Type of usage
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF771_ResourceUsage/blob/v5.0.0/TMF771-Resource_Usage_Management-v5.0.0.oas.yaml#/components/schemas/ResourceUsage/properties/usageType
+    isBundle:
+      type: boolean
+      description: isBundle determines whether usage represents a single usage (false), or a bundle of usages specifications (true).
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF771_ResourceUsage/blob/v5.0.0/TMF771-Resource_Usage_Management-v5.0.0.oas.yaml#/components/schemas/ResourceUsage/properties/isBundle
+    usageCharacteristic:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - id:
+            type: string
+            description: Unique identifier of the characteristic
+          name:
+            type: string
+            description: Name of the characteristic
+          valueType:
+            type: string
+            description: Data type of the value of the characteristic
+          characteristicRelationship:
+            type: array
+            description: Collection of characteristic relationships
+            items:
+              allOf:
+              - '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              - id:
+                  type: string
+                  description: Unique identifier of the characteristic
+                relationshipType:
+                  type: string
+                  description: The type of relationship
+      description: 'Describes a given characteristic of an object or entity through a name/value pair. This is an abstract base class, the actual value is in one of the strongly-typed subclasses : StringCharacteristic, ObjectCharacteristic, FloatCharacteristic, BooleanCharacteristic, NumberCharacteristic, IntegerCharacteristic, StringArrayCharacteristic, ObjectArrayCharacteristic, BooleanArrayCharacteristic, NumberArrayCharacteristic, IntegerArrayCharacteristic...'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF771_ResourceUsage/blob/v5.0.0/TMF771-Resource_Usage_Management-v5.0.0.oas.yaml#/components/schemas/ResourceUsage/properties/usageCharacteristic
+    relatedParty:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - role:
+            description: Role played by the related party or party role in the context of the specific entity it is linked to. Such as 'initiator', 'customer', 'salesAgent', 'user'
+            type: string
+          partyOrPartyRole:
+            type: object
+            description: ''
+            anyOf:
+            - type: object
+              description: A Party reference
+              allOf:
+              - $ref: '#/$defs/EntityRef'
+            - allOf:
+              - $ref: '#/$defs/EntityRef'
+              - partyId:
+                  type: string
+                  description: The identifier of the engaged party that is linked to the PartyRole object.
+                partyName:
+                  type: string
+                  description: The name of the engaged party that is linked to the PartyRole object.
+      description: RelatedParty reference. A related party defines party or party role or its reference, linked to a specific entity
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF771_ResourceUsage/blob/v5.0.0/TMF771-Resource_Usage_Management-v5.0.0.oas.yaml#/components/schemas/ResourceUsage/properties/relatedParty
+    resource:
+      type: string
+      format: uri
+      description: Resource reference, for when Resource is used by other entities. In TMF this is a ResourceRef object; here the NGSI-LD id of the referenced Resource entity (urn:ngsi-ld:Resource:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF771_ResourceUsage/blob/v5.0.0/TMF771-Resource_Usage_Management-v5.0.0.oas.yaml#/components/schemas/ResourceUsage/properties/resource
+    usageSpecification:
+      type: string
+      format: uri
+      description: ResourceUsageSpecification reference. ResourceUsageSpecification is a detailed description of a usage event that are of interest to the business and can have charges applied to it. It is comprised of characteristics, which define all attributes known for a particular type of usage. In TMF this is a ResourceUsageSpecificationRef object; here the NGSI-LD id of the referenced ResourceUsageSpecification entity (urn:ngsi-ld:ResourceUsageSpecification:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF771_ResourceUsage/blob/v5.0.0/TMF771-Resource_Usage_Management-v5.0.0.oas.yaml#/components/schemas/ResourceUsage/properties/usageSpecification
+    bundledResourceUsage:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Relationship to Resource Usage in bundle. In TMF this is an array of ResourceUsageRef objects; here the NGSI-LD ids of the referenced ResourceUsage entities (urn:ngsi-ld:ResourceUsage:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF771_ResourceUsage/blob/v5.0.0/TMF771-Resource_Usage_Management-v5.0.0.oas.yaml#/components/schemas/ResourceUsage/properties/bundledResourceUsage
+    externalIdentifier:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - owner:
+            type: string
+            description: Name of the external system that owns the entity.
+            examples:
+            - MagentoCommerce
+          externalIdentifierType:
+            type: string
+            description: Type of the identification, typically would be the type of the entity within the external system
+            examples:
+            - ProductOrder
+          id:
+            type: string
+            description: identification of the entity within the external system.
+      description: A list of external identifiers assoicated with this resource usage
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF771_ResourceUsage/blob/v5.0.0/TMF771-Resource_Usage_Management-v5.0.0.oas.yaml#/components/schemas/ResourceUsage/properties/externalIdentifier
+  type: object
+  description: An occurrence of usage on a Resource,derived from various Service usages. It is comprised of characteristics, which represent attributes of service usage. (TM Forum TMF771 Resource Usage Management 5.0.0, OpenAPI component ResourceUsage; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - tmfType
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/ResourceUsage/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

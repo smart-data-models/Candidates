@@ -1,0 +1,316 @@
+File:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity, urn:ngsi-ld:File:<...>.
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - File
+      description: NGSI-LD Entity type. It must be equal to 'File'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    assetId:
+      description: Unique identifier for an Asset.
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/File/#assetId
+      type: string
+    deviceUuid:
+      description: Associated piece of equipment's UUID that supplied the Asset's data. It references to Device::uuid defined in Device Information Model.
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/File/#deviceUuid
+      type: string
+    removed:
+      description: Indicator that the Asset has been removed from the piece of equipment.
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/File/#removed
+      type: boolean
+    timestamp:
+      description: Time the Asset data was last modified.
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/File/#timestamp
+      type: string
+      format: date-time
+    hash:
+      description: Condensed message digest from a secure one-way hash function. FIPS PUB 180-4
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/File/#hash
+      type: string
+    Description:
+      description: Textual description for Asset.
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/File/#Description
+      type: string
+    model:
+      description: ''
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/File/#model.
+      type: string
+    serialNumber:
+      description: ''
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/File/#serialNumber.
+      type: string
+    station:
+      description: ''
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/File/#station.
+      type: string
+    name:
+      description: Name of the file.
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/File/#name
+      type: string
+    mediaType:
+      description: Mime type of the file.
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/File/#mediaType
+      type: string
+    applicationCategory:
+      description: Category of application that will use this file.
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/File/#applicationCategory
+      type: string
+      oneOf:
+      - type: string
+        enum:
+        - ASSEMBLY
+        - DEVICE
+        - HANDLING
+        - MAINTENANCE
+        - PART
+        - PROCESS
+        - INSPECTION
+        - SETUP
+      - type: string
+        pattern: ^[a-ln-zA-LN-Z]:[A-Z_][A-Z0-9_]*$
+    applicationType:
+      description: Type of application that will use this file.
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/File/#applicationType
+      type: string
+      oneOf:
+      - type: string
+        enum:
+        - DESIGN
+        - DATA
+        - DOCUMENTATION
+        - INSTRUCTIONS
+        - LOG
+        - PRODUCTION_PROGRAM
+      - type: string
+        pattern: ^[a-ln-zA-LN-Z]:[A-Z_][A-Z0-9_]*$
+    size:
+      description: Size of the file in bytes
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/File/#size
+        units: byte
+      type: integer
+    versionId:
+      description: Version identifier of the file.
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/File/#versionId
+      type: string
+    state:
+      description: State of the file.
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/File/#state
+      type: string
+      oneOf:
+      - type: string
+        enum:
+        - EXPERIMENTAL
+        - PRODUCTION
+        - REVISION
+      - type: string
+        pattern: ^[a-ln-zA-LN-Z]:[A-Z_][A-Z0-9_]*$
+    Signature:
+      description: Secure hash of the file.
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/File/#Signature
+      type: string
+    PublicKey:
+      description: Public key used to verify the signature.
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/File/#PublicKey
+      type: string
+    CreationTime:
+      description: Time the file was created.
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/File/#CreationTime
+      type: string
+      format: date-time
+    ModificationTime:
+      description: Time the file was modified.
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/File/#ModificationTime
+      type: string
+      format: date-time
+    FileLocation:
+      type: object
+      description: URL reference to the file location.
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/FileLocation/
+      properties:
+        href:
+          type: string
+          description: URL reference to the file. href is of type xlink:href from the W3C XLink specification.
+        xlink:type:
+          type: string
+          description: Type of href for the xlink href type. MUST be locator referring to a URL .
+      required:
+      - href
+      additionalProperties: false
+    manufacturers:
+      description: ''
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/File/#manufacturers.
+      type: array
+      items:
+        type: string
+    Destinations:
+      description: 'Destination entities: target Devices for this File.'
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/File/#hasDestination
+      type: object
+      properties:
+        Destination:
+          type: array
+          items:
+            type: object
+            description: Reference to the target Device for this File.
+            properties:
+              deviceUuid:
+                type: string
+                description: Uuid of the target device or application.
+            required:
+            - deviceUuid
+            additionalProperties: false
+      additionalProperties: false
+    FileProperties:
+      description: 'FileProperty entities: key-value metadata about the File.'
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/AbstractFile/#hasFileProperty
+      type: object
+      properties:
+        FileProperty:
+          type: array
+          items:
+            type: object
+            description: Key-value pair providing additional metadata about a File.
+            properties:
+              name:
+                type: string
+                description: Name of the FileProperty.
+              value:
+                type: string
+                description: The value of the FileProperty.
+            required:
+            - name
+            - value
+            additionalProperties: false
+      additionalProperties: false
+    FileComments:
+      description: 'FileComment entities: remarks for human interpretation associated with the File.'
+      x-ngsi:
+        type: Property
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Files/AbstractFile/#hasFileComment
+      type: object
+      properties:
+        FileComment:
+          type: array
+          items:
+            type: object
+            description: Remark or interpretation for human interpretation associated with a File or FileArchetype.
+            properties:
+              timestamp:
+                type: string
+                description: Time the comment was made.
+              value:
+                type: string
+                description: Text of the comment about the file.
+            required:
+            - timestamp
+            - value
+            additionalProperties: false
+      additionalProperties: false
+    isAssetOf:
+      type: string
+      format: uri
+      description: Device that supplied the data of this Asset (the Device whose uuid is deviceUuid). Reference to a Device entity.
+      x-ngsi:
+        type: Relationship
+        model: https://model.mtconnect.org/Version2.8/AssetInformationModel/Asset/#isAssetOf
+  type: object
+  description: AbstractFile type that provides information about the File instance and its URL. (MTConnect 2.8, SysML model class File; JSON Schema MTConnectAssets_2.8.schema.json; property names kept verbatim, deprecated properties and codes left out.)
+  required:
+  - id
+  - type
+  - assetId
+  - timestamp
+  - name
+  - mediaType
+  - applicationCategory
+  - applicationType
+  - size
+  - versionId
+  - state
+  - CreationTime
+  - FileLocation
+  x-version: 0.0.1
+  x-model-tags: MTConnect,Manufacturing,MachineTool,Industry40,Asset,File
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/mtconnect/models/File/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

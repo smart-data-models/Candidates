@@ -1,0 +1,86 @@
+FlexibilityInstruction:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - FlexibilityInstruction
+      description: NGSI-LD Entity type. It must be equal to 'FlexibilityInstruction'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasCost:
+      type: string
+      format: uri
+      description: Additional costs per second (e.g. wear, services) associated with this operation mode in the currency defined by the ResourceManagerDetails , excluding the commodity cost. The range is expressing uncertainty and is not linked to the operation_mode_factor. Relationship to DataPoint.
+      x-ngsi:
+        type: Relationship
+    relatesToOffer:
+      type: string
+      format: uri
+      description: The relationship between the s4ener:FlexibilityInstruction and the flexibility offer. Relationship to FlexOffer.
+      x-ngsi:
+        type: Relationship
+    abnormalCondition:
+      type: boolean
+      description: Indicates if this is an instruction during an abnormal condition
+      x-ngsi:
+        type: Property
+    hasExecutionTime:
+      type: string
+      format: date-time
+      description: Start time of the instruction
+      x-ngsi:
+        type: Property
+    hasInstructionStatus:
+      type: string
+      enum:
+      - Aborted
+      - Accepted
+      - New
+      - Rejected
+      - Revoked
+      - Started
+      - Succeeded
+      description: Present status of this instruction. Controlled vocabulary (InstructionStatus).
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4ener/FlexibilityInstruction. The various types of instructions Flexibility Sources can send and/or receive.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENER,FlexibilityInstructions
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4ener/models/FlexibilityInstruction/schema.json
+  x-license-url: https://spdx.org/licenses/BSD-3-Clause.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

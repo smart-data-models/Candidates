@@ -1,0 +1,490 @@
+SalesLead:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:SalesLead:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - SalesLead
+      description: NGSI-LD Entity type. It must be equal to 'SalesLead'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''SalesLead'' or a sub-class / extension name. When sub-classing, this defines the sub-class Extensible name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@type
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@schemaLocation
+    href:
+      type: string
+      description: Hyperlink reference
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/Addressable/properties/href
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:SalesLead:<tmfId>. unique identifier
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/Addressable/properties/id
+    description:
+      type: string
+      description: Concise and comprehensive description of the Sales Lead
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/description
+    status:
+      enum:
+      - accepted
+      - acknowledged
+      - cancelled
+      - inProgress
+      - pending
+      - rejected
+      type: string
+      description: Valid values for the lifecycle state of a salesLead resource
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/status
+    statusChangeDate:
+      type: string
+      format: date-time
+      description: Date and time of the last update of the status
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/statusChangeDate
+    referredDate:
+      type: string
+      format: date-time
+      description: Date when the prospect information was received (for example, from a trade show).
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/referredDate
+    statusChangeReason:
+      type: string
+      description: Reason why the status has changed
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/statusChangeReason
+    salesLeadType:
+      type: string
+      description: 'Indicates the nature of the salesLead, such us: newBusiness, upsell, renewal, cross-sell, etc.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/salesLeadType
+    rating:
+      type: string
+      description: 'Identifies the potential of a salesLead for becoming a sale. Usual ratings for qualified leads are: hot, warm, cold.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/rating
+    priority:
+      enum:
+      - low
+      - medium
+      - high
+      type: string
+      description: Urgency of working for this sales lead or sales opportunity
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/priority
+    revenueEstimate:
+      type: array
+      items:
+        type: object
+        description: A Revenue Estimate is a projection of the potential revenue that can be generated from a sales opportunity, a sales opportunity item or a sales lead.
+        properties:
+          amount:
+            type: object
+            description: A base / value business entity used to represent money
+            properties:
+              unit:
+                type: string
+                description: Currency (ISO4217 norm uses 3 letters to define the currency)
+              value:
+                type: number
+                format: float
+                description: A signed floating point number, the meaning of the sign is according to the context of the API that uses this Data type
+          description:
+            type: string
+            description: Concise and comprehensive description of the Revenue Estimate, including the context and the assumptions behind the estimation.
+          revenueType:
+            type: string
+            description: Indicates the nature of the revenue, such as recurring, one-time, ongoing, etc.
+        required:
+        - amount
+      description: Estimation of the revenue if the salesLead turns into a sale.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/revenueEstimate
+    validFor:
+      type: object
+      description: A period of time, either as a deadline (endDateTime only) a startDateTime only, or both
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/validFor
+      properties:
+        startDateTime:
+          description: Start of the time period, using IETC-RFC-3339 format
+          type: string
+          format: date-time
+          examples:
+          - '1985-04-12T23:20:50.52Z'
+        endDateTime:
+          description: End of the time period, using IETC-RFC-3339 format
+          type: string
+          format: date-time
+          examples:
+          - '1985-04-12T23:20:50.52Z'
+    marketingCampaign:
+      type: object
+      description: MarketingCampaign reference. Marketing campaign represents the carrier-initiated marketing activity which aims at the better recognition about its brand and offerings by the market
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/marketingCampaign
+      allOf:
+      - allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - href:
+            type: string
+            description: Hyperlink reference
+          id:
+            type: string
+            description: unique identifier
+        - id:
+            type: string
+            description: The identifier of the referred entity.
+          href:
+            type: string
+            description: The URI of the referred entity.
+          name:
+            type: string
+            description: Name of the referred entity.
+          '@referredType':
+            type: string
+            description: The actual type of the target instance when needed for disambiguation.
+    marketSegment:
+      type: object
+      description: provides references to the corresponding market segment as target of product offerings. A market segment is grouping of Parties, GeographicAreas, SalesChannels, and so forth.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/marketSegment
+      allOf:
+      - allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - href:
+            type: string
+            description: Hyperlink reference
+          id:
+            type: string
+            description: unique identifier
+        - id:
+            type: string
+            description: The identifier of the referred entity.
+          href:
+            type: string
+            description: The URI of the referred entity.
+          name:
+            type: string
+            description: Name of the referred entity.
+          '@referredType':
+            type: string
+            description: The actual type of the target instance when needed for disambiguation.
+    channel:
+      type: object
+      description: The channel to which the resource reference to. e.g. channel for selling product offerings, channel for opening a trouble ticket etc..
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/channel
+      allOf:
+      - allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - href:
+            type: string
+            description: Hyperlink reference
+          id:
+            type: string
+            description: unique identifier
+        - id:
+            type: string
+            description: The identifier of the referred entity.
+          href:
+            type: string
+            description: The URI of the referred entity.
+          name:
+            type: string
+            description: Name of the referred entity.
+          '@referredType':
+            type: string
+            description: The actual type of the target instance when needed for disambiguation.
+    productOffering:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: List of product offerings that the prospect has shown interest in or that have been proposed as part of this Sales Lead. In TMF this is an array of ProductOfferingRef objects; here the NGSI-LD ids of the referenced ProductOffering entities (urn:ngsi-ld:ProductOffering:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/productOffering
+    relatedParty:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - role:
+            description: Role played by the related party or party role in the context of the specific entity it is linked to. Such as 'initiator', 'customer', 'salesAgent', 'user'
+            type: string
+          partyOrPartyRole:
+            type: object
+            description: ''
+            anyOf:
+            - allOf:
+              - $ref: '#/$defs/EntityRef'
+              - '@type':
+                  type: string
+                  enum:
+                  - PartyRef
+            - allOf:
+              - $ref: '#/$defs/EntityRef'
+              - '@type':
+                  type: string
+                  enum:
+                  - PartyRoleRef
+                partyId:
+                  type: string
+                  description: The identifier of the engaged party that is linked to the PartyRole object.
+                partyName:
+                  type: string
+                  description: The name of the engaged party that is linked to the PartyRole object.
+      description: List of related parties or party roles references associated with this Sales Lead, such as the prospect company, decision-makers, sales or marketing representatives, or other stakeholders involved in the sales process.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/relatedParty
+    agreement:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Array of references to agreements or terms discussed with the prospect as part of this Sales Lead. In TMF this is an array of AgreementRef objects; here the NGSI-LD ids of the referenced Agreement entities (urn:ngsi-ld:Agreement:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/agreement
+    prospectContactMedium:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - id:
+            type: string
+            description: Identifier for this contact medium.
+          preferred:
+            type: boolean
+            description: If true, indicates that is the preferred contact medium
+          contactType:
+            type: string
+            description: Type of the contact medium to qualify it like pro email / personal email. This is not used to define the contact medium used.
+          validFor:
+            type: object
+            description: A period of time, either as a deadline (endDateTime only) a startDateTime only, or both
+            properties:
+              startDateTime:
+                description: Start of the time period, using IETC-RFC-3339 format
+                type: string
+                format: date-time
+                examples:
+                - '1985-04-12T23:20:50.52Z'
+              endDateTime:
+                description: End of the time period, using IETC-RFC-3339 format
+                type: string
+                format: date-time
+                examples:
+                - '1985-04-12T23:20:50.52Z'
+      description: List of contact mediums for the prospect, including telephone, email, postal address, or other communication channels through which the prospect can be contacted.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/prospectContactMedium
+    productSpecification:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: List of product specifications related to the Sales Lead, defining the technical and/or functional characteristics of products that could be offered. In TMF this is an array of ProductSpecificationRef objects; here the NGSI-LD ids of the referenced ProductSpecification entities (urn:ngsi-ld:ProductSpecification:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/productSpecification
+    category:
+      type: string
+      format: uri
+      description: Reference to a category in the catalog. In TMF this is a CategoryRef object; here the NGSI-LD id of the referenced Category entity (urn:ngsi-ld:Category:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/category
+    salesOpportunity:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Reference to the sales opportunity that was created from this Sales Lead once it was qualified and progressed through the sales process. In TMF this is an array of SalesOpportunityRef objects; here the NGSI-LD ids of the referenced SalesOpportunity entities (urn:ngsi-ld:SalesOpportunity:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/salesOpportunity
+    product:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Reference to the product(s) from the inventory associated with this Sales Lead. In TMF this is an array of ProductRef objects; here the NGSI-LD ids of the referenced Product entities (urn:ngsi-ld:Product:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/product
+    note:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - id:
+            type: string
+            description: Identifier of the note within its containing entity
+            examples:
+            - afa9-3d90aaa8da0f
+          author:
+            type: string
+            description: Author of the note
+            examples:
+            - Mr. N. Bene
+          date:
+            type: string
+            format: date-time
+            description: Date of the note
+            examples:
+            - '2020-11-20T08:00:00Z'
+          text:
+            type: string
+            description: Text of the note
+            examples:
+            - This is important
+      description: A user-generated text entry providing contextual information or commentary.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/note
+    name:
+      type: string
+      description: Name of the salesLead
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/name
+    creationDate:
+      type: string
+      format: date-time
+      description: Date and time of the salesLead creation
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/creationDate
+    lastUpdate:
+      type: string
+      format: date-time
+      description: Date and time of the last update to the salesLead
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF699_Sales/blob/v5.0.0/TMF699-Sales-v5.0.0.oas.yaml#/components/schemas/SalesLead/properties/lastUpdate
+  type: object
+  description: A Sales Lead is a record that captures the initial interest expressed by a prospect (an individual or organization) in products or services. As a preliminary artifact in the sales funnel, it contains unverified information that must be nurtured and qualified. A lead is ultimately converted into a Sales Opportunity or is disqualified. (TM Forum TMF699 Sales Management 5.0.0, OpenAPI component SalesLead; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - tmfType
+  - name
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/SalesLead/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''
