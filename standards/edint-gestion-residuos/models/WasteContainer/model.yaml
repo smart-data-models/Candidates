@@ -1,0 +1,188 @@
+WasteContainer:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - WasteContainer
+      description: NGSI-LD Entity type. It must be equal to 'WasteContainer'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: Description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    location:
+      type: object
+      description: Geojson reference to the item. Point providing the geographical position of the entity.
+      x-ngsi:
+        type: GeoProperty
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+        coordinates:
+          type: array
+          minItems: 2
+          items:
+            type: number
+          description: Coordinates of the Point, in WGS84 [longitude, latitude] order.
+          x-ngsi:
+            type: Property
+      required:
+      - type
+      - coordinates
+    address:
+      type: object
+      description: The mailing address (reusing esdir:DireccionPostal). Inherited from WasteFacility.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/address
+      properties:
+        streetAddress:
+          type: string
+          description: ''
+          x-ngsi:
+            type: Property
+            model: https://schema.org/streetAddress.
+        addressLocality:
+          type: string
+          description: ''
+          x-ngsi:
+            type: Property
+            model: https://schema.org/addressLocality.
+        postalCode:
+          type: string
+          description: ''
+          x-ngsi:
+            type: Property
+            model: https://schema.org/postalCode.
+        addressRegion:
+          type: string
+          description: ''
+          x-ngsi:
+            type: Property
+            model: https://schema.org/addressRegion.
+        addressCountry:
+          type: string
+          description: ''
+          x-ngsi:
+            type: Property
+            model: https://schema.org/addressCountry.
+    belongsTo:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Territorial unit(s) (Barrio, Distrito or Municipio) this facility belongs to (edintwaste:belongsTo). Modeled as an array since the source's own real example data shows a WasteContainer belonging to both a Barrio and a Distrito simultaneously. Inherited from WasteFacility.
+      x-ngsi:
+        type: Relationship
+    acceptsWasteType:
+      type: array
+      items:
+        type: string
+        enum:
+        - ResiduosVoluminosos
+        - ComponentesPeligrososRetiradosDeEquiposDesechados
+        - ResiduosNoEspecificadosEnOtraCategoria
+        - PlasticosMetalesYBriks
+        - Vidrio
+        - Restos
+      description: Waste type(s) accepted by this container, from the WasteType controlled vocabulary (edintwaste:acceptsWasteType).
+      x-ngsi:
+        type: Property
+    model:
+      type: string
+      description: The container's model, e.g. 'E 3100 CS'.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/model
+    containerBatch:
+      type: integer
+      description: Batch number of the container (edintwaste:containerBatch).
+      x-ngsi:
+        type: Property
+    containerLocationCode:
+      type: string
+      description: Internal code identifying the container's location (edintwaste:containerLocationCode).
+      x-ngsi:
+        type: Property
+    containerType:
+      type: string
+      description: Type of container (edintwaste:containerType). The source ontology does not constrain this to a controlled vocabulary.
+      x-ngsi:
+        type: Property
+    loadingType:
+      type: string
+      description: How the container is loaded, e.g. 'Carga superior' (top-loading) (edintwaste:loadingType). The source ontology does not constrain this to a controlled vocabulary.
+      x-ngsi:
+        type: Property
+    order:
+      type: integer
+      description: Ordinal/reference number of the container (edintwaste:order).
+      x-ngsi:
+        type: Property
+  type: object
+  description: A street waste container, e.g. for glass, plastics/metals/cartons, or general waste (edintwaste:WasteContainer, subclass of edintwaste:WasteFacility, edint-infraestructura's Facility).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: EDINT,UrbanInfrastructure,Environment
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/edint-gestion-residuos/models/WasteContainer/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

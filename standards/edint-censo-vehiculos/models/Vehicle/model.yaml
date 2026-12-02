@@ -1,0 +1,132 @@
+Vehicle:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Vehicle
+      description: NGSI-LD Entity type. It must be equal to 'Vehicle'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: Description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    licensePlateNumber:
+      type: string
+      description: Alphanumeric identifier assigned to the vehicle for registration and identification purposes (edintveh:licensePlateNumber).
+      x-ngsi:
+        type: Property
+    registeredOwner:
+      type: string
+      format: uri
+      description: The person or organisation who owns the vehicle (edintveh:registeredOwner). The source ontology's 'Owner' is a union of Person or Organization; kept as an opaque Relationship since this candidate does not model a generic Person entity (out of scope, and privacy-sensitive) -- may point at this candidate family's existing Organization entity (edint-infraestructura) when the owner is one.
+      x-ngsi:
+        type: Relationship
+    vehicleType:
+      type: string
+      enum:
+      - Ambulance
+      - Bus
+      - Truck
+      - Van
+      - Quadricycle
+      - OffRoad
+      - Car
+      - ArticulatedVehicle
+      - PRMAdaptedVehicle
+      - AdaptableMixedVehicle
+      - HousingVehicle
+      description: Type of vehicle, from the VehicleType controlled vocabulary (edintveh:vehicleType).
+      x-ngsi:
+        type: Property
+    propulsionType:
+      type: string
+      enum:
+      - ButaneGas
+      - Diesel
+      - UnleadedGasoline
+      - Electric
+      - LPG
+      - CompressedNaturalGas
+      - LiquefiedNaturalGas
+      - PluginHybrid
+      - NonPluginHybrid
+      - Other
+      description: Propulsion type of the vehicle, from the VehiclePropulsionType controlled vocabulary (edintveh:propulsionType).
+      x-ngsi:
+        type: Property
+    environmentalBadge:
+      type: string
+      enum:
+      - Eco
+      - B
+      - C
+      - ZeroEmissions
+      - NoBadge
+      description: Environmental badge assigned to the vehicle (Spain's DGT distintivo ambiental), from the VehicleEnvironmentalBadge controlled vocabulary (edintveh:environmentalBadge).
+      x-ngsi:
+        type: Property
+  type: object
+  description: A vehicle registered in a local entity's vehicle census/registry, used for purposes such as vehicle tax collection or mobility management (edintveh:Vehicle, reusing SAREF4AUTO's saref4auto:Vehicle).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: EDINT,Transportation
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/edint-censo-vehiculos/models/Vehicle/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

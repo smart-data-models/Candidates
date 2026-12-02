@@ -1,0 +1,741 @@
+QueryProductConfiguration:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:QueryProductConfiguration:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - QueryProductConfiguration
+      description: NGSI-LD Entity type. It must be equal to 'QueryProductConfiguration'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''QueryProductConfiguration'' or a sub-class / extension name. When sub-classing, this defines the sub-class Extensible name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF760_ProductConfigurationManagement/blob/v5.0.0/TMF760-ProductConfiguration-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@type
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF760_ProductConfigurationManagement/blob/v5.0.0/TMF760-ProductConfiguration-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF760_ProductConfigurationManagement/blob/v5.0.0/TMF760-ProductConfiguration-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@schemaLocation
+    href:
+      type: string
+      description: Hyperlink reference
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF760_ProductConfigurationManagement/blob/v5.0.0/TMF760-ProductConfiguration-v5.0.0.oas.yaml#/components/schemas/Addressable/properties/href
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:QueryProductConfiguration:<tmfId>. unique identifier
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF760_ProductConfigurationManagement/blob/v5.0.0/TMF760-ProductConfiguration-v5.0.0.oas.yaml#/components/schemas/Addressable/properties/id
+    channel:
+      type: object
+      description: The channel to which the resource reference to. e.g. channel for selling product offerings, channel for opening a trouble ticket etc..
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF760_ProductConfigurationManagement/blob/v5.0.0/TMF760-ProductConfiguration-v5.0.0.oas.yaml#/components/schemas/QueryProductConfiguration/properties/channel
+      allOf:
+      - allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - href:
+            type: string
+            description: Hyperlink reference
+          id:
+            type: string
+            description: unique identifier
+        - id:
+            type: string
+            description: The identifier of the referred entity.
+          href:
+            type: string
+            description: The URI of the referred entity.
+          name:
+            type: string
+            description: Name of the referred entity.
+          '@referredType':
+            type: string
+            description: The actual type of the target instance when needed for disambiguation.
+    relatedParty:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - role:
+            description: Role played by the related party or party role in the context of the specific entity it is linked to. Such as 'initiator', 'customer', 'salesAgent', 'user'
+            type: string
+          partyOrPartyRole:
+            type: object
+            description: ''
+            anyOf:
+            - type: object
+              description: A Party reference
+              allOf:
+              - $ref: '#/$defs/EntityRef'
+            - allOf:
+              - $ref: '#/$defs/EntityRef'
+              - partyId:
+                  type: string
+                  description: The identifier of the engaged party that is linked to the PartyRole object.
+                partyName:
+                  type: string
+                  description: The name of the engaged party that is linked to the PartyRole object.
+      description: Party playing a role for this configuration, e.g. a customer, prospect, employee.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF760_ProductConfigurationManagement/blob/v5.0.0/TMF760-ProductConfiguration-v5.0.0.oas.yaml#/components/schemas/QueryProductConfiguration/properties/relatedParty
+    contextEntity:
+      allOf:
+      - '@type':
+          type: string
+          description: When sub-classing, this defines the sub-class Extensible name
+        '@baseType':
+          type: string
+          description: When sub-classing, this defines the super-class
+        '@schemaLocation':
+          type: string
+          description: A URI to a JSON-Schema file that defines additional attributes and relationships
+      - href:
+          type: string
+          description: Hyperlink reference
+        id:
+          type: string
+          description: unique identifier
+      - id:
+          type: string
+          description: The identifier of the referred entity.
+        href:
+          type: string
+          description: The URI of the referred entity.
+        name:
+          type: string
+          description: Name of the referred entity.
+        '@referredType':
+          type: string
+          description: The actual type of the target instance when needed for disambiguation.
+      description: Entity reference schema to be use for all entityRef class.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF760_ProductConfigurationManagement/blob/v5.0.0/TMF760-ProductConfiguration-v5.0.0.oas.yaml#/components/schemas/QueryProductConfiguration/properties/contextEntity
+    contextCharacteristic:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - id:
+            type: string
+            description: Unique identifier of the characteristic
+          name:
+            type: string
+            description: Name of the characteristic
+          valueType:
+            type: string
+            description: Data type of the value of the characteristic
+          characteristicRelationship:
+            type: array
+            items:
+              allOf:
+              - '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              - id:
+                  type: string
+                  description: Unique identifier of the characteristic
+                relationshipType:
+                  type: string
+                  description: The type of relationship
+      description: contextCharacteristic is an array of characteristics providing additional contextual information required to compute product configurations(s) and are not included in channel and relatedParty.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF760_ProductConfigurationManagement/blob/v5.0.0/TMF760-ProductConfiguration-v5.0.0.oas.yaml#/components/schemas/QueryProductConfiguration/properties/contextCharacteristic
+    instantSync:
+      type: boolean
+      description: An indicator which when the value is true means that requester expects to get configuration result immediately in the response. If the indicator is true then the response code of 200 indicates the operation is successful otherwise a task is created with a response 201.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF760_ProductConfigurationManagement/blob/v5.0.0/TMF760-ProductConfiguration-v5.0.0.oas.yaml#/components/schemas/QueryProductConfiguration/properties/instantSync
+    state:
+      enum:
+      - acknowledged
+      - rejected
+      - inProgress
+      - cancelled
+      - done
+      - terminatedWithError
+      type: string
+      description: Possible values for the state of a task
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF760_ProductConfigurationManagement/blob/v5.0.0/TMF760-ProductConfiguration-v5.0.0.oas.yaml#/components/schemas/QueryProductConfiguration/properties/state
+    requestProductConfigurationItem:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - id:
+            type: string
+            description: Identifier of the ProductConfigurationItem (generally it is a sequence number 01, 02, 03,...)
+          state:
+            type: string
+            description: 'State of the QueryProductConfiguration item (e.g.: accepted, rejected).'
+          stateReason:
+            type: array
+            description: 'List of human readable reasons fot the current state of the check product configuration computation (e.g.: Configured product is missing a characteristic value ''Bandwidh'').'
+            items:
+              allOf:
+              - '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              - code:
+                  type: string
+                  description: State reason code.
+                label:
+                  type: string
+                  description: State reason label.
+          contextItem:
+            allOf:
+            - type: object
+              description: Base Extensible schema for use in TMForum Open-APIs - When used for in a schema it means that the Entity described by the schema MUST be extended with the @type
+              properties:
+                '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              required:
+              - '@type'
+            - type: object
+              description: Describes a specific item contained in a parent element
+              properties:
+                name:
+                  type: string
+                  description: Name of the related entity.
+                '@referredType':
+                  type: string
+                  description: The actual type of the target instance when needed for disambiguation.
+                entityHref:
+                  type: string
+                  description: Hypertext Reference of the parent element.
+                entityId:
+                  type: string
+                  description: Unique identifier of the parent element.
+                itemId:
+                  type: string
+                  description: Unique identifier of the considered item.
+          productConfigurationItemRelationship:
+            type: array
+            description: ProductConfigurationItemRelationship is an array of product configuration item(s) related to the ProductConfigurationItem from the same CheckProductConfiguration. Relationship may represent a bundle, an add-on etc.
+            items:
+              allOf:
+              - '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              - id:
+                  type: string
+                  description: Id of the related ProductConfiguration item (must be in the same CheckProductConfiguration or QueryProductConfiguration)
+                relationshipType:
+                  type: string
+                  description: Relationship type as relies on, bundles, etc...
+          queryProductConfigurationItem:
+            type: array
+            description: ProductConfigurationItem is an arraylist of product configuration items contained in the ProductConfigurationItem.
+            items:
+              $ref: '#/$defs/QueryProductConfigurationItem'
+          productConfiguration:
+            allOf:
+            - type: object
+              description: Base Extensible schema for use in TMForum Open-APIs - When used for in a schema it means that the Entity described by the schema MUST be extended with the @type
+              properties:
+                '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              required:
+              - '@type'
+            - type: object
+              description: A product configuration is used to drive the configuration of a selected product offering or product in a given context (cart, quote, product order etc.).
+              properties:
+                id:
+                  type: string
+                  description: Either an index or a unique identifier for a ProductConfiguration.
+                version:
+                  type: string
+                  description: Used only in the case of id being a unique identifier.
+                quantity:
+                  type: number
+                  description: Quantity of identical Product Configuration chosen by API client.
+                isSelectable:
+                  type: boolean
+                  description: A flag indicating whether the Product Configuration (associated with product/productOffering) can be selected - configured by the client
+                isSelected:
+                  type: boolean
+                  description: A flag indicating whether the Product Configuration is selected by API client
+                isVisible:
+                  type: boolean
+                  description: A flag indicating whether the Product Configuration is visible by API client and presented to the end-user.
+                productOffering:
+                  allOf:
+                  - $ref: '#/$defs/EntityRef'
+                  - type: object
+                    description: ProductOffering reference. A product offering represents entities that are orderable from the provider of the catalog, this resource includes pricing information.
+                    properties:
+                      version:
+                        type: string
+                        description: Version of the product offering
+                productSpecification:
+                  allOf:
+                  - $ref: '#/$defs/EntityRef'
+                  - type: object
+                    description: ProductSpecification reference. A product Specification represents entities that are orderable from the provider of the catalog.
+                    properties:
+                      version:
+                        type: string
+                        description: Version of the product specification
+                      targetProductSchema:
+                        $ref: '#/$defs/TargetProductSchema'
+                product:
+                  type: object
+                  description: The polymorphic attributes @type, @schemaLocation & @referredType are related to the Product entity and not the ProductRefOrValue class itself
+                  anyOf:
+                  - $ref: '#/$defs/Product'
+                  - $ref: '#/$defs/ProductRef'
+                bundledProductOfferingOption:
+                  allOf:
+                  - $ref: '#/$defs/Extensible'
+                  - type: object
+                    description: A set of numbers that specifies the lower and upper limits for a ProductOffering that can be procured as part of the related BundledProductOffering. Values can range from 0 to unbounded
+                    properties:
+                      numberRelOfferDefault:
+                        type: integer
+                        description: Default number of produc offereings that should be procured as part of the related BundledProductOffering
+                      numberRelOfferLowerLimit:
+                        type: integer
+                        description: lower limit for a product offering that can be procured as part of the related BundledProductOffering
+                      numberRelOfferUpperLimit:
+                        type: integer
+                        description: upper limit for a product offering that can be procured as part of the related BundledProductOffering
+                bundledGroupProductOffering:
+                  allOf:
+                  - $ref: '#/$defs/Extensible'
+                  - type: object
+                    description: A group of product offerings that can be chosen for instantiation of children of the parent product offering, for example a list of channels for selection under a TV offering. Sometimes known as Selection Group. The group can also hierarchically contain other groups
+                    properties:
+                      id:
+                        type: string
+                        description: Locally unique identifier of the group, useful in case the parent product offering or group includes multiple groups.
+                        examples:
+                        - '1'
+                      name:
+                        type: string
+                        description: The name of the group of child offerings. Required to distinguish several choice groups.
+                        examples:
+                        - TV Channels
+                      bundledProductOffering:
+                        type: array
+                        items: {}
+                        description: Child offerings, from which instances can be created as direct or hierarchically indirect children of the parent offering.
+                      bundledGroupProductOffering:
+                        type: array
+                        items: {}
+                        description: Child groups of product offerings, to enable hierarchical sub-grouping.
+                      bundledGroupProductOfferingOption:
+                        $ref: '#/$defs/BundledGroupProductOfferingOption'
+                policy:
+                  type: array
+                  description: Relevant policies used to compute the product configuration.
+                  items:
+                    allOf:
+                    - {}
+                    - {}
+                configurationAction:
+                  type: array
+                  description: A list of allowed actions or a list of selected actions.
+                  items:
+                    allOf:
+                    - {}
+                    - {}
+                configurationTerm:
+                  type: array
+                  description: A list of allowed terms or a list of selected terms.
+                  items:
+                    allOf:
+                    - {}
+                    - {}
+                configurationPrice:
+                  type: array
+                  description: List of prices of the product configuration. Prices are computed based on product configuration, selected characteristic values, selected bundled offerings, terms etc.
+                  items:
+                    allOf:
+                    - {}
+                    - {}
+                configurationCharacteristic:
+                  type: array
+                  description: List of characteristics of the product configuration. Each may correspond 1-1 to product/productSpecification characteristics.
+                  items:
+                    allOf:
+                    - {}
+                    - {}
+                productConfiguration:
+                  type: array
+                  description: List of the child product configurations. The list may include product configurations computed based on bundled product specifications.
+                  items:
+                    $ref: '#/$defs/ProductConfiguration'
+      description: A list of product configuration items provided as input. These items are used to compute computed product configuration items (the output).
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF760_ProductConfigurationManagement/blob/v5.0.0/TMF760-ProductConfiguration-v5.0.0.oas.yaml#/components/schemas/QueryProductConfiguration/properties/requestProductConfigurationItem
+    computedProductConfigurationItem:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - id:
+            type: string
+            description: Identifier of the ProductConfigurationItem (generally it is a sequence number 01, 02, 03,...)
+          state:
+            type: string
+            description: 'State of the QueryProductConfiguration item (e.g.: accepted, rejected).'
+          stateReason:
+            type: array
+            description: 'List of human readable reasons fot the current state of the check product configuration computation (e.g.: Configured product is missing a characteristic value ''Bandwidh'').'
+            items:
+              allOf:
+              - '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              - code:
+                  type: string
+                  description: State reason code.
+                label:
+                  type: string
+                  description: State reason label.
+          contextItem:
+            allOf:
+            - type: object
+              description: Base Extensible schema for use in TMForum Open-APIs - When used for in a schema it means that the Entity described by the schema MUST be extended with the @type
+              properties:
+                '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              required:
+              - '@type'
+            - type: object
+              description: Describes a specific item contained in a parent element
+              properties:
+                name:
+                  type: string
+                  description: Name of the related entity.
+                '@referredType':
+                  type: string
+                  description: The actual type of the target instance when needed for disambiguation.
+                entityHref:
+                  type: string
+                  description: Hypertext Reference of the parent element.
+                entityId:
+                  type: string
+                  description: Unique identifier of the parent element.
+                itemId:
+                  type: string
+                  description: Unique identifier of the considered item.
+          productConfigurationItemRelationship:
+            type: array
+            description: ProductConfigurationItemRelationship is an array of product configuration item(s) related to the ProductConfigurationItem from the same CheckProductConfiguration. Relationship may represent a bundle, an add-on etc.
+            items:
+              allOf:
+              - '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              - id:
+                  type: string
+                  description: Id of the related ProductConfiguration item (must be in the same CheckProductConfiguration or QueryProductConfiguration)
+                relationshipType:
+                  type: string
+                  description: Relationship type as relies on, bundles, etc...
+          queryProductConfigurationItem:
+            type: array
+            description: ProductConfigurationItem is an arraylist of product configuration items contained in the ProductConfigurationItem.
+            items:
+              $ref: '#/$defs/QueryProductConfigurationItem'
+          productConfiguration:
+            allOf:
+            - type: object
+              description: Base Extensible schema for use in TMForum Open-APIs - When used for in a schema it means that the Entity described by the schema MUST be extended with the @type
+              properties:
+                '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              required:
+              - '@type'
+            - type: object
+              description: A product configuration is used to drive the configuration of a selected product offering or product in a given context (cart, quote, product order etc.).
+              properties:
+                id:
+                  type: string
+                  description: Either an index or a unique identifier for a ProductConfiguration.
+                version:
+                  type: string
+                  description: Used only in the case of id being a unique identifier.
+                quantity:
+                  type: number
+                  description: Quantity of identical Product Configuration chosen by API client.
+                isSelectable:
+                  type: boolean
+                  description: A flag indicating whether the Product Configuration (associated with product/productOffering) can be selected - configured by the client
+                isSelected:
+                  type: boolean
+                  description: A flag indicating whether the Product Configuration is selected by API client
+                isVisible:
+                  type: boolean
+                  description: A flag indicating whether the Product Configuration is visible by API client and presented to the end-user.
+                productOffering:
+                  allOf:
+                  - $ref: '#/$defs/EntityRef'
+                  - type: object
+                    description: ProductOffering reference. A product offering represents entities that are orderable from the provider of the catalog, this resource includes pricing information.
+                    properties:
+                      version:
+                        type: string
+                        description: Version of the product offering
+                productSpecification:
+                  allOf:
+                  - $ref: '#/$defs/EntityRef'
+                  - type: object
+                    description: ProductSpecification reference. A product Specification represents entities that are orderable from the provider of the catalog.
+                    properties:
+                      version:
+                        type: string
+                        description: Version of the product specification
+                      targetProductSchema:
+                        $ref: '#/$defs/TargetProductSchema'
+                product:
+                  type: object
+                  description: The polymorphic attributes @type, @schemaLocation & @referredType are related to the Product entity and not the ProductRefOrValue class itself
+                  anyOf:
+                  - $ref: '#/$defs/Product'
+                  - $ref: '#/$defs/ProductRef'
+                bundledProductOfferingOption:
+                  allOf:
+                  - $ref: '#/$defs/Extensible'
+                  - type: object
+                    description: A set of numbers that specifies the lower and upper limits for a ProductOffering that can be procured as part of the related BundledProductOffering. Values can range from 0 to unbounded
+                    properties:
+                      numberRelOfferDefault:
+                        type: integer
+                        description: Default number of produc offereings that should be procured as part of the related BundledProductOffering
+                      numberRelOfferLowerLimit:
+                        type: integer
+                        description: lower limit for a product offering that can be procured as part of the related BundledProductOffering
+                      numberRelOfferUpperLimit:
+                        type: integer
+                        description: upper limit for a product offering that can be procured as part of the related BundledProductOffering
+                bundledGroupProductOffering:
+                  allOf:
+                  - $ref: '#/$defs/Extensible'
+                  - type: object
+                    description: A group of product offerings that can be chosen for instantiation of children of the parent product offering, for example a list of channels for selection under a TV offering. Sometimes known as Selection Group. The group can also hierarchically contain other groups
+                    properties:
+                      id:
+                        type: string
+                        description: Locally unique identifier of the group, useful in case the parent product offering or group includes multiple groups.
+                        examples:
+                        - '1'
+                      name:
+                        type: string
+                        description: The name of the group of child offerings. Required to distinguish several choice groups.
+                        examples:
+                        - TV Channels
+                      bundledProductOffering:
+                        type: array
+                        items: {}
+                        description: Child offerings, from which instances can be created as direct or hierarchically indirect children of the parent offering.
+                      bundledGroupProductOffering:
+                        type: array
+                        items: {}
+                        description: Child groups of product offerings, to enable hierarchical sub-grouping.
+                      bundledGroupProductOfferingOption:
+                        $ref: '#/$defs/BundledGroupProductOfferingOption'
+                policy:
+                  type: array
+                  description: Relevant policies used to compute the product configuration.
+                  items:
+                    allOf:
+                    - {}
+                    - {}
+                configurationAction:
+                  type: array
+                  description: A list of allowed actions or a list of selected actions.
+                  items:
+                    allOf:
+                    - {}
+                    - {}
+                configurationTerm:
+                  type: array
+                  description: A list of allowed terms or a list of selected terms.
+                  items:
+                    allOf:
+                    - {}
+                    - {}
+                configurationPrice:
+                  type: array
+                  description: List of prices of the product configuration. Prices are computed based on product configuration, selected characteristic values, selected bundled offerings, terms etc.
+                  items:
+                    allOf:
+                    - {}
+                    - {}
+                configurationCharacteristic:
+                  type: array
+                  description: List of characteristics of the product configuration. Each may correspond 1-1 to product/productSpecification characteristics.
+                  items:
+                    allOf:
+                    - {}
+                    - {}
+                productConfiguration:
+                  type: array
+                  description: List of the child product configurations. The list may include product configurations computed based on bundled product specifications.
+                  items:
+                    $ref: '#/$defs/ProductConfiguration'
+      description: A list of computed product configuration items (the output).
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF760_ProductConfigurationManagement/blob/v5.0.0/TMF760-ProductConfiguration-v5.0.0.oas.yaml#/components/schemas/QueryProductConfiguration/properties/computedProductConfigurationItem
+  type: object
+  description: Query Product Configuration main resource is used to obtain product configurations in a given context (cart, quote, product order). (TM Forum TMF760 ProductConfiguration 5.0.0, OpenAPI component QueryProductConfiguration; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - tmfType
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/QueryProductConfiguration/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

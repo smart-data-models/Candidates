@@ -1,0 +1,62 @@
+WaterAsset:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - WaterAsset
+      description: NGSI-LD Entity type. It must be equal to 'WaterAsset'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    location:
+      type: object
+      description: Geoproperty. Geojson reference to the item. Maps to geo:hasGeometry in the SAREF4WATR/GeoSPARQL ontology.
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+        coordinates:
+          type: array
+          items:
+            type: number
+  type: object
+  description: 'https://saref.etsi.org/saref4watr/WaterAsset. A water asset is a physical entity used in the process of transporting, treating, storing and distributing water. Subclass of geo:Feature, saref:FeatureOfInterest and s4syst:System per the SAREF4WATR ontology (imported classes, not separately modeled here). This is the root of the water-asset hierarchy: SinkAsset, SourceAsset, StorageAsset, TransportAsset and WaterDevice (and all of their leaf subclasses) inherit from this class. It has no own OWL properties beyond the base id/type/dateCreated/dateModified/source/dataProvider pattern plus location (inherited via geo:hasGeometry); this base+location pattern is documented here and not repeated on the subclass models.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4WATR,Water,Asset
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4watr/models/WaterAsset/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4watr
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

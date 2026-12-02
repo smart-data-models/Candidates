@@ -1,0 +1,63 @@
+MaterialBatch:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - MaterialBatch
+      description: NGSI-LD Entity type. It must be equal to 'MaterialBatch'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    belongsToCategory:
+      type: string
+      format: uri
+      description: 'The category of material this material batch belongs to. Target model: ''MaterialCategory''.'
+      x-ngsi:
+        type: Relationship
+    hasCertificate:
+      type: string
+      description: A material quality certificate associated with this material batch, e.g. a BS EN 10204:2004 clause 3.1 steel certificate.
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4inma/hasCertificate
+  type: object
+  description: 'https://saref.etsi.org/saref4inma/MaterialBatch . A uniform collection of tangible raw material relevant for the production process: either a set of objects with similar properties (e.g. a certain type of screw) or a stock of homogeneous material (e.g. oil, water). Unlike ItemBatch, individual pieces of material cannot be traced within a MaterialBatch (e.g. it is not possible to trace the individual screw used). Subclass of s4inma:Batch per the SAREF4INMA ontology; inherited properties (hasIdentifier, hasSize, needsEquipment, consistsOf) are documented on the Batch model and not repeated here.'
+  required:
+  - id
+  - type
+  - belongsToCategory
+  x-version: 0.0.1
+  x-model-tags: SAREF4INMA,Manufacturing,Batch
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4inma/models/MaterialBatch/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4inma
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

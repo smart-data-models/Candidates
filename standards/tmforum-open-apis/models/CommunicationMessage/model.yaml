@@ -1,0 +1,411 @@
+CommunicationMessage:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:CommunicationMessage:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - CommunicationMessage
+      description: NGSI-LD Entity type. It must be equal to 'CommunicationMessage'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:CommunicationMessage:<tmfId>. Unique identifier of Communication Message
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF681_Communication/blob/v4.0.0/TMF681-Communication-v4.0.0.swagger.json#/definitions/CommunicationMessage/properties/id
+    href:
+      type: string
+      description: Hypertext Reference of the Communication Message
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF681_Communication/blob/v4.0.0/TMF681-Communication-v4.0.0.swagger.json#/definitions/CommunicationMessage/properties/href
+    content:
+      type: string
+      description: The content of the communication message
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF681_Communication/blob/v4.0.0/TMF681-Communication-v4.0.0.swagger.json#/definitions/CommunicationMessage/properties/content
+    description:
+      type: string
+      description: Description for the whole object
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF681_Communication/blob/v4.0.0/TMF681-Communication-v4.0.0.swagger.json#/definitions/CommunicationMessage/properties/description
+    logFlag:
+      type: boolean
+      description: ''
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF681_Communication/blob/v4.0.0/TMF681-Communication-v4.0.0.swagger.json#/definitions/CommunicationMessage/properties/logFlag.
+    messageType:
+      type: string
+      description: 'The type of message, such as: SMS, Email, Mobile app push notification'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF681_Communication/blob/v4.0.0/TMF681-Communication-v4.0.0.swagger.json#/definitions/CommunicationMessage/properties/messageType
+    priority:
+      type: string
+      description: The priority of the communication message. Small number means higher priority.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF681_Communication/blob/v4.0.0/TMF681-Communication-v4.0.0.swagger.json#/definitions/CommunicationMessage/properties/priority
+    scheduledSendTime:
+      type: string
+      format: date-time
+      description: The scheduled time for sending the communication message
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF681_Communication/blob/v4.0.0/TMF681-Communication-v4.0.0.swagger.json#/definitions/CommunicationMessage/properties/scheduledSendTime
+    sendTime:
+      type: string
+      format: date-time
+      description: The time of sending communication message
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF681_Communication/blob/v4.0.0/TMF681-Communication-v4.0.0.swagger.json#/definitions/CommunicationMessage/properties/sendTime
+    sendTimeComplete:
+      type: string
+      format: date-time
+      description: The time of completion of sending communication message
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF681_Communication/blob/v4.0.0/TMF681-Communication-v4.0.0.swagger.json#/definitions/CommunicationMessage/properties/sendTimeComplete
+    subject:
+      type: string
+      description: The title of the message, necessary for the email and mobile app push
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF681_Communication/blob/v4.0.0/TMF681-Communication-v4.0.0.swagger.json#/definitions/CommunicationMessage/properties/subject
+    tryTimes:
+      type: integer
+      description: How many times do you want to retry the delivery of this message?
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF681_Communication/blob/v4.0.0/TMF681-Communication-v4.0.0.swagger.json#/definitions/CommunicationMessage/properties/tryTimes
+    attachment:
+      type: array
+      items:
+        type: object
+        description: Complements the description of an element (for instance a product) through video, pictures...
+        properties:
+          id:
+            type: string
+            description: Unique identifier for this particular attachment
+          href:
+            type: string
+            description: URI for this Attachment
+          attachmentType:
+            type: string
+            description: Attachment type such as video, picture
+          content:
+            type: string
+            description: The actual contents of the attachment object, if embedded, encoded as base64
+          description:
+            type: string
+            description: A narrative text describing the content of the attachment
+          mimeType:
+            type: string
+            description: Attachment mime type such as extension file for video, picture and document
+          name:
+            type: string
+            description: The name of the attachment
+          url:
+            type: string
+            description: Uniform Resource Locator, is a web page address (a subset of URI)
+          size:
+            type: object
+            description: The size of the attachment.
+            properties:
+              amount:
+                default: 1
+                type: number
+                format: float
+                description: Numeric value in a given unit
+              units:
+                type: string
+                description: Unit
+          validFor:
+            type: object
+            description: The period of time for which the attachment is valid
+            properties:
+              endDateTime:
+                type: string
+                format: date-time
+                description: End of the time period, using IETC-RFC-3339 format
+              startDateTime:
+                type: string
+                format: date-time
+                description: Start of the time period, using IETC-RFC-3339 format. If you define a start, you must also define an end
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class entity name
+      description: Any attachment associated with this message
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF681_Communication/blob/v4.0.0/TMF681-Communication-v4.0.0.swagger.json#/definitions/CommunicationMessage/properties/attachment
+    characteristic:
+      type: array
+      items:
+        type: object
+        description: Describes a given characteristic of an object or entity through a name/value pair.
+        required:
+        - name
+        - value
+        properties:
+          id:
+            type: string
+            description: Unique identifier of the characteristic
+          name:
+            type: string
+            description: Name of the characteristic
+          valueType:
+            type: string
+            description: Data type of the value of the characteristic
+          characteristicRelationship:
+            type: array
+            items:
+              type: object
+              description: Another Characteristic that is related to the current Characteristic;
+              properties:
+                id:
+                  type: string
+                  description: Unique identifier of the characteristic
+                relationshipType:
+                  type: string
+                  description: The type of relationship
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  format: uri
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+                '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class entity name
+          value:
+            description: The value of the characteristic
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class entity name
+      description: Any additional characteristic(s) of this message
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF681_Communication/blob/v4.0.0/TMF681-Communication-v4.0.0.swagger.json#/definitions/CommunicationMessage/properties/characteristic
+    receiver:
+      type: array
+      items:
+        type: object
+        description: Receivers of the communication message.
+        properties:
+          id:
+            type: string
+            description: ID of the receiver
+          appUserId:
+            type: string
+            description: ID of the mobile app user
+          email:
+            type: string
+            description: Receiver address of email, if the communication type is email
+          ip:
+            type: string
+            description: IP address of the receiver
+          name:
+            type: string
+            description: Name of the receiver
+          phoneNumber:
+            type: string
+            description: Phone number of the receiver, if the communication type is SMS.
+          party:
+            type: object
+            description: Related Entity reference. A related party defines party or party role linked to a specific entity.
+            required:
+            - '@referredType'
+            - id
+            properties:
+              id:
+                type: string
+                description: Unique identifier of a related entity.
+              href:
+                type: string
+                description: Reference of the related entity.
+              name:
+                type: string
+                description: Name of the related entity.
+              role:
+                type: string
+                description: Role played by the related party
+              '@baseType':
+                type: string
+                description: When sub-classing, this defines the super-class
+              '@schemaLocation':
+                type: string
+                format: uri
+                description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              '@type':
+                type: string
+                description: When sub-classing, this defines the sub-class entity name
+              '@referredType':
+                type: string
+                description: The actual type of the target instance when needed for disambiguation.
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class entity name
+      description: The receiver(s) of this message
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF681_Communication/blob/v4.0.0/TMF681-Communication-v4.0.0.swagger.json#/definitions/CommunicationMessage/properties/receiver
+    sender:
+      type: object
+      description: The sender of this message
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF681_Communication/blob/v4.0.0/TMF681-Communication-v4.0.0.swagger.json#/definitions/CommunicationMessage/properties/sender
+      properties:
+        id:
+          type: string
+          description: ID of the sender
+        email:
+          type: string
+          description: Sender address of email, if the communication type is email
+        name:
+          type: string
+          description: Name of the sender
+        phoneNumber:
+          type: string
+          description: Phone number of the sender, if the communication type is SMS.
+        party:
+          type: object
+          description: Related Entity reference. A related party defines party or party role linked to a specific entity.
+          required:
+          - '@referredType'
+          - id
+          properties:
+            id:
+              type: string
+              description: Unique identifier of a related entity.
+            href:
+              type: string
+              description: Reference of the related entity.
+            name:
+              type: string
+              description: Name of the related entity.
+            role:
+              type: string
+              description: Role played by the related party
+            '@baseType':
+              type: string
+              description: When sub-classing, this defines the super-class
+            '@schemaLocation':
+              type: string
+              format: uri
+              description: A URI to a JSON-Schema file that defines additional attributes and relationships
+            '@type':
+              type: string
+              description: When sub-classing, this defines the sub-class entity name
+            '@referredType':
+              type: string
+              description: The actual type of the target instance when needed for disambiguation.
+        '@baseType':
+          type: string
+          description: When sub-classing, this defines the super-class
+        '@schemaLocation':
+          type: string
+          format: uri
+          description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        '@type':
+          type: string
+          description: When sub-classing, this defines the sub-class entity name
+    state:
+      type: string
+      enum:
+      - initial
+      - inProgress
+      - completed
+      - cancelled
+      - failed
+      description: Status of communication message
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF681_Communication/blob/v4.0.0/TMF681-Communication-v4.0.0.swagger.json#/definitions/CommunicationMessage/properties/state
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF681_Communication/blob/v4.0.0/TMF681-Communication-v4.0.0.swagger.json#/definitions/CommunicationMessage/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      format: uri
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF681_Communication/blob/v4.0.0/TMF681-Communication-v4.0.0.swagger.json#/definitions/CommunicationMessage/properties/@schemaLocation
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''CommunicationMessage'' or a sub-class / extension name. When sub-classing, this defines the sub-class entity name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF681_Communication/blob/v4.0.0/TMF681-Communication-v4.0.0.swagger.json#/definitions/CommunicationMessage/properties/@type
+  type: object
+  description: 'Communication message means a notification approach in the format of a message which can be dispatched (sent) to the certain user by the system with the content which can be felt and understood by the recipient. The user can be either a final customer or a customer service agent. The message can reach the customer in different interaction channels, including: email, short message, mobile app notification (push). (TM Forum TMF681 Communication Management API 4.0.0, Swagger definition CommunicationMessage; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/CommunicationMessage/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

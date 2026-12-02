@@ -1,0 +1,87 @@
+ReductorFlujo:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ReductorFlujo
+      description: NGSI-LD Entity type. It must be equal to 'ReductorFlujo'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: Description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    esReductorFlujoInicio:
+      type: boolean
+      description: Whether a flow reduction system is available at the start of the installation, i.e. a head-end regulator (edintalu:esReductorFlujoInicio).
+      x-ngsi:
+        type: Property
+    esReductorFlujoLuminaria:
+      type: boolean
+      description: Whether a flow reduction system is available in the luminaire (edintalu:esReductorFlujoLuminaria).
+      x-ngsi:
+        type: Property
+  type: object
+  description: 'Energy saving system that reduces luminous flux, located either in the luminaire (lamp regulator) or at the start of the installation (head-end regulator) (edintalu:ReductorFlujo). NOTE: like Fabricante, no other class declares a relationship pointing at ReductorFlujo in this ontology version -- see standard-metadata.yaml.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: EDINT,UrbanInfrastructure,Energy
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/edint-alumbrado-publico/models/ReductorFlujo/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

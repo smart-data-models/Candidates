@@ -1,0 +1,146 @@
+Lampara:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Lampara
+      description: NGSI-LD Entity type. It must be equal to 'Lampara'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: Description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    tipoLampara:
+      type: string
+      enum:
+      - led
+      - descarga
+      - vapor-sodio-alta-presion
+      - vapor-sodio-baja-presion
+      - vapor-mercurio
+      - halogenuro-metalico
+      - led-descarga
+      - incandescente
+      - halogen
+      - fluorescente
+      - induccion
+      - sin-lampara
+      description: Type of lamp (edintalu:tipoLampara).
+      x-ngsi:
+        type: Property
+    potenciaNominal:
+      type: number
+      description: Nominal power of the lamp, in watts (edintalu:potenciaNominal). The source expresses this as a qudt:QuantityValue; simplified here to a plain number.
+      x-ngsi:
+        type: Property
+    flujoLuminoso:
+      type: number
+      description: Luminous flux of the lamp, in lumens (edintalu:flujoLuminoso). Simplified from a qudt:QuantityValue, as above.
+      x-ngsi:
+        type: Property
+    intensidadLuminica:
+      type: number
+      description: Luminous intensity of the lamp, in candelas (edintalu:intensidadLuminica). Simplified from a qudt:QuantityValue, as above.
+      x-ngsi:
+        type: Property
+    temperaturaColor:
+      type: number
+      description: Correlated color temperature (CCT) of the lamp, in kelvin (edintalu:temperaturaColor). Simplified from a qudt:QuantityValue, as above.
+      x-ngsi:
+        type: Property
+    vidaUtilL70:
+      type: number
+      description: Rated life of the lamp at 70% maintained flux, in hours (edintalu:vidaUtilL70). Simplified from a qudt:QuantityValue, as above.
+      x-ngsi:
+        type: Property
+    vidaUtilL80:
+      type: number
+      description: Rated life of the lamp at 80% maintained flux, in hours (edintalu:vidaUtilL80). Simplified from a qudt:QuantityValue, as above.
+      x-ngsi:
+        type: Property
+    eficaciaLuminosa:
+      type: number
+      description: Luminous efficacy of the lamp, in lumens per watt (edintalu:eficaciaLuminosa).
+      x-ngsi:
+        type: Property
+    indiceReproduccionCromatica:
+      type: number
+      description: Color rendering index (CRI) of the lamp, 0-100 (edintalu:indiceReproduccionCromatica).
+      x-ngsi:
+        type: Property
+    fechaInstalacion:
+      type: string
+      format: date-time
+      description: Installation date of the lamp (edintalu:fechaInstalacion).
+      x-ngsi:
+        type: Property
+    modeloBombilla:
+      type: string
+      description: Code or model of the bulb (edintalu:modeloBombilla).
+      x-ngsi:
+        type: Property
+  type: object
+  description: 'Light source: bulb, LED module or converter of electrical energy into light. Each luminaire houses exactly one lamp (edintalu:Lampara). Includes photometric properties and rated life.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: EDINT,UrbanInfrastructure,Energy
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/edint-alumbrado-publico/models/Lampara/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

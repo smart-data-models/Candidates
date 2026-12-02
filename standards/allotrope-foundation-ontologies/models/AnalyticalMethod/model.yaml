@@ -1,0 +1,81 @@
+AnalyticalMethod:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity.
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - AnalyticalMethod
+      description: NGSI-LD Entity type. It must be equal to 'AnalyticalMethod'
+      x-ngsi:
+        type: Property
+    name:
+      type: string
+      description: The name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    description:
+      type: string
+      description: A description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    analyticalMethodIdentifier:
+      type: string
+      description: 'AFO class ''analytical method identifier'': An analytical method identifier is an identifier that identifies the analytical method used in a measurement. [Allotrope] Flattened: the AFO facet individual is replaced by its literal value, as in the Allotrope Simple Model (ASM) JSON.'
+      x-ngsi:
+        type: Property
+        model: http://purl.allotrope.org/ontologies/result#AFR_0001978
+    methodName:
+      type: string
+      description: 'AFO class ''method name'': A method name is a name that denotes a plan specification (method). [Allotrope] Flattened: the AFO facet individual is replaced by its literal value, as in the Allotrope Simple Model (ASM) JSON.'
+      x-ngsi:
+        type: Property
+        model: http://purl.allotrope.org/ontologies/result#AFR_0001606
+    methodVersion:
+      type: string
+      description: 'AFO class ''method version'': A method version is a version number that identifies a method. [Allotrope] Flattened: the AFO facet individual is replaced by its literal value, as in the Allotrope Simple Model (ASM) JSON.'
+      x-ngsi:
+        type: Property
+        model: http://purl.allotrope.org/ontologies/result#AFR_0002837
+  type: object
+  description: An analysis method is a plan specification that specifies an analysis. [Allotrope] (AFO REC/2026/09 class 'analytical method', http://purl.allotrope.org/ontologies/result#AFR_0000895. The entity type is the PascalCase form of the AFO skos:prefLabel; attribute names are the camelCase form of the prefLabels of the AFO relations and facet classes they stand for.)
+  required:
+  - id
+  - type
+  - analyticalMethodIdentifier
+  x-version: 0.0.1
+  x-model-tags: AFO,Allotrope,Laboratory,Method,AnalyticalMethod
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/allotrope-foundation-ontologies/models/AnalyticalMethod/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

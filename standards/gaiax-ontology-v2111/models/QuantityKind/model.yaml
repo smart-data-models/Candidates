@@ -1,0 +1,62 @@
+QuantityKind:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - QuantityKind
+      description: NGSI-LD Entity type. It must be equal to 'QuantityKind'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    applicableUnit:
+      type: string
+      description: Unit of the physical quantity of the class, per QUDT.
+      x-ngsi:
+        type: Property
+    quantityValue:
+      type: number
+      description: Measurement of an observable property of a particular object, event, or physical system.
+      x-ngsi:
+        type: Property
+  type: object
+  description: 'http://qudt.org/schema/qudt/QuantityKind. A Quantity Kind is any observable property that can be measured and quantified numerically (e.g. length, mass, time, force, energy, power, electric charge). Abstract root class per the source ontology, imported from the QUDT vocabulary, with 7 documented subclasses (Frequency, MemorySize, Power, DataRate, Time, LostPackets, SLATargetPercentile); included here per the full-ontology translation scope. Note: like Frequency and Power, this class''s own IRI is in the external QUDT namespace (qudt.org), not w3id.org/gaia-x.'
+  required:
+  - id
+  - type
+  - applicableUnit
+  - quantityValue
+  x-version: 0.0.1
+  x-model-tags: GaiaX,Ontology,Measurement
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/gaiax-ontology-v2111/models/QuantityKind/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/gaiax-ontology-v2111
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

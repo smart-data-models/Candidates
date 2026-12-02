@@ -1,0 +1,61 @@
+Soil:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Soil
+      description: NGSI-LD Entity type. It must be equal to 'Soil'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    name:
+      type: string
+      description: A human-readable name for this soil feature of interest.
+      x-ngsi:
+        type: Property
+    isLocatedIn:
+      type: string
+      format: uri
+      description: s4agri:isLocatedIn some geo:Feature. The s4agri:isLocatedIn property definition ('the physical location of a saref4agri entity, e.g. an animal') is generic and reused here to relate a Soil feature of interest to the Parcel/Farm it is physically part of; not formally restricted to Soil in the published v2.1.1 ttl.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'https://saref.etsi.org/saref4agri/Soil. Upper layer of the earth in which plants grow. Subclass of saref:FeatureOfInterest (SAREF core class, not modeled here); the ontology declares no further own owl:Restriction for Soil beyond this subclassing. Soil-related measurements (e.g. soil moisture, soil temperature, captured by SoilTensiometer/Thermometer observations) are produced against this entity as their saref:FeatureOfInterest, not stored directly on the Soil entity itself. NOTE: the official dataModel.Agrifood subject publishes a conceptually similar but differently-named ''AgriSoil'' entity.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4AGRI,Agriculture,Soil,FeatureOfInterest
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4agri/models/Soil/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4agri
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,83 @@
+CargoHandlingService:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - CargoHandlingService
+      description: NGSI-LD Entity type. It must be equal to 'CargoHandlingService'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Human-readable label (rdfs:label in the source).
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    serviceName:
+      type: string
+      description: businessService:serviceName (inherited from LogisticsService). Each type of logistics service can be described using a name.
+      x-ngsi:
+        type: Property
+    hasLocation:
+      type: string
+      format: uri
+      description: 'businessService:hasLocation (inherited from LogisticsService). Location of the logistics service. Range: schema:Place (out of scope of this candidate).'
+      x-ngsi:
+        type: Relationship
+    usedTransportMeans:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'businessService:usedTransportMeans (inherited from LogisticsService). Transport means involved with the logistics service. Range: DigitalTwin:TransportMeans (out of scope of this candidate).'
+      x-ngsi:
+        type: Relationship
+    usedPackagedProducts:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: businessService:usedPackagedProducts (inherited from LogisticsService). Packaged products that are part of the logistics service. Range unspecified in the source ontology; modeled generically as a URI relationship.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: A service for the handling of cargo, e.g. moving cargo from a truck to a train, or from a truck to a deposit in a freight terminal (simple-bs:CargoHandlingService, SIMPLE extension to the FEDeRATED Business Service ontology, subclass of LogisticsService).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: FEDeRATED,SIMPLE,Logistics,BusinessService
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/simple-federated-businessservice/models/CargoHandlingService/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/simple-federated-businessservice
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

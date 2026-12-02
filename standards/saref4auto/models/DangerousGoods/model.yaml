@@ -1,0 +1,144 @@
+DangerousGoods:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - DangerousGoods
+      description: NGSI-LD Entity type. It must be equal to 'DangerousGoods'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: Description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    dangerousGoodsKind:
+      type: string
+      enum:
+      - corrosiveSubstances
+      - explosives1
+      - explosives2
+      - explosives3
+      - explosives4
+      - explosives5
+      - explosives6
+      - flammableGases
+      - flammableLiquids
+      - flammableSolids
+      - infectiousSubstances
+      - miscellaneousDangerousSubstances
+      - nonFlammableGases
+      - organicPeroxides
+      - oxidizingSubstances
+      - radioactiveMaterial
+      - substancesEmittingFlammableGasesUponContactWithWater
+      - substancesLiableToSpontaneousCombustion
+      - toxicGases
+      - toxicSubstances
+      description: Kind of dangerous goods carried (s4auto:DangerousGoods_*).
+      x-ngsi:
+        type: Property
+    dangerousGoodsCompany:
+      type: string
+      description: Company that manages the transportation of the dangerous goods (s4auto:hasDangerousGoodsCompany).
+      x-ngsi:
+        type: Property
+    dangerousGoodsPhone:
+      type: string
+      description: 'Contact phone number of the assistance service in case of incident or accident, as a tel: URI per RFC 3966 (s4auto:hasDangerousGoodsPhone).'
+      x-ngsi:
+        type: Property
+    dangerousGoodsUnNumber:
+      type: integer
+      description: UN number identifying the substance, per the UN Recommendations on the Transport of Dangerous Goods - Model Regulations (s4auto:hasDangerousGoodsUnNumber).
+      x-ngsi:
+        type: Property
+    dangerousGoodsEmergencyActionCode:
+      type: string
+      description: Physical signage placard code on the vehicle informing how an emergency service should deal with an incident (s4auto:hasDangerousGoodsEmergencyActionCode).
+      x-ngsi:
+        type: Property
+    elevatedTemperature:
+      type: boolean
+      description: TRUE if the carried dangerous goods are transported at high temperature (s4auto:ElevatedTemperature).
+      x-ngsi:
+        type: Property
+    tunnelsRestricted:
+      type: boolean
+      description: TRUE if the heavy vehicle carrying the dangerous goods is restricted from entering tunnels (s4auto:TunnelsRestricted).
+      x-ngsi:
+        type: Property
+    limitedQuantity:
+      type: boolean
+      description: TRUE if the carried dangerous goods are packed with limited quantity (s4auto:LimitedQuantity).
+      x-ngsi:
+        type: Property
+    carriedByVehicle:
+      type: string
+      format: uri
+      description: The Vehicle carrying these dangerous goods (inverse of s4auto:Vehicle saref:consistsOf DangerousGoods).
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: Kind of dangerous goods being carried by a heavy vehicle (s4auto:DangerousGoods). Narrower kinds are defined per the `class`/`division` definitions of part II, chapter 2.1.1.1 of the European Agreement concerning the International Carriage of Dangerous Goods by Road (ADR).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4AUTO,Transportation,ConnectedAndAutomatedVehicles,ITS
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4auto/models/DangerousGoods/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4auto
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

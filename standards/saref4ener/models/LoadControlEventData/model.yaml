@@ -1,0 +1,93 @@
+LoadControlEventData:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - LoadControlEventData
+      description: NGSI-LD Entity type. It must be equal to 'LoadControlEventData'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasTimestamp:
+      type: string
+      format: date-time
+      description: The time the load control event information instance was created or received.
+      x-ngsi:
+        type: Property
+    hasDevice:
+      type: string
+      format: uri
+      description: A relationship between a load control event (used to send overload warning severity level and related load control commands) and the device interested by this event. Relationship to Device.
+      x-ngsi:
+        type: Relationship
+    triggersEventActionConsume:
+      type: string
+      enum:
+      - Emergency
+      - Increase
+      - Normal
+      - Pause
+      - Reduce
+      - Resume
+      description: A relationship between a load control event and the consume action triggered by this event Controlled vocabulary (EventActionConsume).
+      x-ngsi:
+        type: Property
+    triggersEventActionProduce:
+      type: string
+      enum:
+      - Emergency
+      - Increase
+      - Normal
+      - Pause
+      - Reduce
+      - Resume
+      description: A relationship between a load control event and the produce action triggered by this event Controlled vocabulary (EventActionProduce).
+      x-ngsi:
+        type: Property
+    hasIdentifier:
+      type: string
+      description: A unique identifier for this load control event.
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4ener/LoadControlEventData. An event used to send overload warning severity level and related load control commands to a device (e.g. a household appliance or a smart meter).
+  required:
+  - id
+  - type
+  - hasTimestamp
+  - hasDevice
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENER,LoadControl
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4ener/models/LoadControlEventData/schema.json
+  x-license-url: https://spdx.org/licenses/BSD-3-Clause.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

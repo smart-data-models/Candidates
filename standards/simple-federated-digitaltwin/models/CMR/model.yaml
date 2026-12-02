@@ -1,0 +1,93 @@
+CMR:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - CMR
+      description: NGSI-LD Entity type. It must be equal to 'CMR'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: DigitalTwin:name (inherited from LogisticsObject). Human-readable label for this document.
+      x-ngsi:
+        type: Property
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    UUID:
+      type: string
+      description: DigitalTwin:UUID (inherited from LogisticsObject). Unique identifier of this document as a logistics object, distinct from the NGSI-LD entity id.
+      x-ngsi:
+        type: Property
+    country:
+      type: string
+      description: DigitalTwin:country (inherited from LogisticsObject). Country associated with this document (e.g. country of issuance).
+      x-ngsi:
+        type: Property
+    documentID:
+      type: string
+      description: DigitalTwin:documentID (inherited from Document). Identifier of this CMR document.
+      x-ngsi:
+        type: Property
+    documentVersion:
+      type: string
+      description: DigitalTwin:documentVersion (inherited from Document). Version of this CMR document.
+      x-ngsi:
+        type: Property
+    hasDocumentType:
+      type: string
+      description: DigitalTwin:hasDocumentType (inherited from Document). The type of this document.
+      x-ngsi:
+        type: Property
+    hasMRN_Number:
+      type: string
+      description: DigitalTwin:hasMRN_Number (inherited from Document). Movement Reference Number associated with this document.
+      x-ngsi:
+        type: Property
+    hasExternalIdentifier:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'DigitalTwin:hasExternalIdentifier (inherited from LogisticsObject). External identifier(s) of this document in other systems. Range: DigitalTwin:ExternalIdentifier (out of scope of this candidate).'
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: The CMR consignment note ('carta de porte'), a document used for the regulation of road freight transport and adopted by most European states as an international agreement regulating legal issues in road freight transportation (simple-dt:CMR, SIMPLE extension to the FEDeRATED DigitalTwin ontology, subclass of Document).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: FEDeRATED,SIMPLE,Logistics,DigitalTwin
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/simple-federated-digitaltwin/models/CMR/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/simple-federated-digitaltwin
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,143 @@
+Permit:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Permit
+      description: NGSI-LD Entity type. It must be equal to 'Permit'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: Description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    authorisesVehicle:
+      type: string
+      format: uri
+      description: The Vehicle for which the permit is issued (edintveh:authorisesVehicle).
+      x-ngsi:
+        type: Relationship
+    authorisesInSegment:
+      type: string
+      format: uri
+      description: The street section where the permit authorises the vehicle to go through or park (edintveh:authorisesInSegment). The source ontology's range is an external 'Tramo' class from a different, older external ontology (ciudadesabiertas.es) that this candidate family's edint-infraestructura StreetSection entity has already superseded internally as of its v0.2.1 update -- kept pointing at StreetSection here rather than an unmodeled external class. This vehicle-census ontology has not itself been updated to reference that internal migration; see standard-metadata.yaml.
+      x-ngsi:
+        type: Relationship
+    permitOwner:
+      type: string
+      format: uri
+      description: The person or organisation for which the permit has been issued (edintveh:permitOwner). Same 'Owner' union-type handling as Vehicle.registeredOwner -- kept as an opaque Relationship.
+      x-ngsi:
+        type: Relationship
+    permitPeriodicity:
+      type: string
+      enum:
+      - Annual
+      - Monthly
+      description: Periodicity of the permit, from the VehiclePermitPeriodicity controlled vocabulary (edintveh:permitPeriodicity).
+      x-ngsi:
+        type: Property
+    permitStatus:
+      type: string
+      enum:
+      - Active
+      - Inactive
+      - Rejected
+      - InProcess
+      description: Status of the permit, from the VehiclePermitStatus controlled vocabulary (edintveh:permitStatus).
+      x-ngsi:
+        type: Property
+    permitType:
+      type: string
+      enum:
+      - Resident
+      - CommercialIndustrial
+      - Temporal
+      - Garage
+      - MedicalServices
+      - EssentialServices
+      description: Type of permit, from the VehiclePermitType controlled vocabulary (edintveh:permitType).
+      x-ngsi:
+        type: Property
+    activationDate:
+      type: string
+      format: date
+      description: The date on which the authorization is activated (edintveh:activationDate). xsd:date, no time component.
+      x-ngsi:
+        type: Property
+    beginningDate:
+      type: string
+      format: date
+      description: Starting date of the authorization period (edintveh:beginningDate). xsd:date, no time component.
+      x-ngsi:
+        type: Property
+    endingDate:
+      type: string
+      format: date
+      description: Permit expiration date (edintveh:endingDate). xsd:date, no time component.
+      x-ngsi:
+        type: Property
+  type: object
+  description: Official permit, usually issued by the city council or the traffic authority, that allows a particular vehicle to access, drive through, or park in an area where entry is restricted or regulated (edintveh:Permit).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: EDINT,Transportation
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/edint-censo-vehiculos/models/Permit/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

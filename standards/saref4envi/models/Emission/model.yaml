@@ -1,0 +1,55 @@
+Emission:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Emission
+      description: NGSI-LD Entity type. It must be equal to 'Emission'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    emissionKind:
+      type: string
+      description: 'Open/enumerated vocabulary, flattened from saref:hasFeatureKind whose range is the controlled vocabulary s4envi:EmissionKind (and its subclasses s4envi:AirEmissionKind, s4envi:SoilEmissionKind, s4envi:WaterEmissionKind) -- none modelled as their own entity. The category of this emission. Known individuals (non-exhaustive, open vocabulary): ''CarbonDioxide'' (air emission kind: carbon dioxide, a greenhouse gas), ''HeavyMetal'' (soil and water emission kind: heavy metals such as cadmium, mercury and lead, toxic to human health, animals and plants), ''Pesticide'' (soil emission kind), ''Hydrocarbon'' (water emission kind: chemical compound consisting of hydrogen and carbon).'
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4envi/Emission. Unwanted substance released into the air, water or soil. Subclass of saref:FeatureOfInterest (ETSI TS 103 410-2 clause 6.2.3.2.1). No location (not a geo:Feature in the ontology).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENVI,WasteManagement
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4envi/models/Emission/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4envi
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

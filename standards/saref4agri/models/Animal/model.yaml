@@ -1,0 +1,89 @@
+Animal:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Animal
+      description: NGSI-LD Entity type. It must be equal to 'Animal'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    name:
+      type: string
+      description: rdfs:label (max 1 per the ttl restriction). The name of the animal.
+      x-ngsi:
+        type: Property
+    identifier:
+      type: string
+      description: saref:hasIdentifier (max 1, xsd:string, inherited from SAREF core). The unique identifier of the animal (e.g. ear tag number).
+      x-ngsi:
+        type: Property
+    taxonRank:
+      type: string
+      description: obo:TAXRANK_1000000 ('has taxon rank') some obo:TAXRANK_0000000 ('Taxon rank'), reusing the OBO TAXRANK taxonomy vocabulary. The taxonomic classification of the animal, e.g. 'Bos taurus' (see the ex:Cow1/ex:Cow2 TAXRANK example in ETSI TS 103 410-6 clause 4.3.1, Figure 7).
+      x-ngsi:
+        type: Property
+    dateOfBirth:
+      type: string
+      format: date-time
+      description: s4agri:hasBirthDate (max 1, xsd:dateTime). The birth date of the animal.
+      x-ngsi:
+        type: Property
+    dateOfDeath:
+      type: string
+      format: date-time
+      description: s4agri:hasDeathDate (max 1, xsd:dateTime). The death date of the animal, if applicable.
+      x-ngsi:
+        type: Property
+    isLocatedIn:
+      type: string
+      format: uri
+      description: 's4agri:isLocatedIn some geo:Feature (inverse: s4agri:isLocationOf). The physical location (e.g. a Parcel) of the animal.'
+      x-ngsi:
+        type: Relationship
+    isMemberOf:
+      type: string
+      format: uri
+      description: 's4agri:isMemberOf some AnimalGroup (inverse: s4agri:hasMember). The AnimalGroup this animal is a member of.'
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'https://saref.etsi.org/saref4agri/Animal. An individual and identifiable living organism that feeds on organic matter, typically having specialized sense organs and nervous system and able to respond rapidly to stimuli. Subclass of saref:FeatureOfInterest (SAREF core class, not modeled here); animals and animal groups are related to measurements via the saref:FeatureOfInterest concept of SAREF. Animals can be further specialized using subclasses, e.g. a lactating cow created as a subclass of Animal (ETSI TS 103 410-6 clause 4.2.4/4.3.1 example, not part of the base ontology). NOTE: dataModel.Agrifood (the official Smart Data Models AgriFood subject) already publishes its own distinct entity also named ''Animal''; naming is kept verbatim from the ontology per translation rules, so this is a known name collision to resolve during Candidates review.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4AGRI,Agriculture,Livestock,FeatureOfInterest
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4agri/models/Animal/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4agri
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

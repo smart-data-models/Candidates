@@ -1,0 +1,107 @@
+ParkingSpotsByVehicleType:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ParkingSpotsByVehicleType
+      description: NGSI-LD Entity type. It must be equal to 'ParkingSpotsByVehicleType'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: Description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    hasParkingSpot:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: The individual ParkingSpot(s) in this group (edintapar:hasParkingSpot).
+      x-ngsi:
+        type: Relationship
+    numberOfParkingSpots:
+      type: integer
+      description: Number of parking spots for this vehicle type (edintapar:numberOfParkingSpots).
+      x-ngsi:
+        type: Property
+    vehicleType:
+      type: string
+      enum:
+      - Ambulance
+      - Bus
+      - Truck
+      - Van
+      - Quadricycle
+      - OffRoad
+      - Car
+      - ArticulatedVehicle
+      - PRMAdaptedVehicle
+      - AdaptableMixedVehicle
+      - HousingVehicle
+      description: The vehicle type this group of spots is reserved for, reusing edint-censo-vehiculos's VehicleType controlled vocabulary (same kos/edint/VehicleType concept scheme referenced by both ontologies).
+      x-ngsi:
+        type: Property
+  type: object
+  description: 'Group of parking spots for each type of vehicle: cars, motorcycles, bicycles, among others (edintapar:ParkingSpotsByVehicleType). Indicates the number of slots per vehicle type. NOTE: the source ontology declares no rdfs:domain at all for its ''vehicleType'' property; assigned to this entity per the property''s own name/comment (mirroring the equally-evident, but differently-broken, permitType situation on ParkingSpotsByPermitType); see standard-metadata.yaml.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: EDINT,UrbanInfrastructure,Transportation
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/edint-aparcamiento/models/ParkingSpotsByVehicleType/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

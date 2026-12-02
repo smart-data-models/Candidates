@@ -1,0 +1,425 @@
+Vehicle:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Vehicle
+      description: NGSI-LD Entity type. It must be equal to 'Vehicle'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: Description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    location:
+      type: object
+      description: Geojson reference to the item. WGS84 position, modeling s4auto:Position / s4auto:GeoPosition.
+      x-ngsi:
+        type: GeoProperty
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+        coordinates:
+          type: array
+          minItems: 2
+          items:
+            type: number
+          description: Coordinates of the Point, in WGS84 [longitude, latitude] order.
+          x-ngsi:
+            type: Property
+      required:
+      - type
+      - coordinates
+    heading:
+      type: number
+      description: Orientation of the horizontal velocity vector (s4auto:Heading), in degrees.
+      x-ngsi:
+        type: Property
+    speed:
+      type: number
+      description: Magnitude of the velocity vector (s4auto:Velocity3d), in m/s.
+      x-ngsi:
+        type: Property
+    acceleration:
+      type: number
+      description: Magnitude of the acceleration vector (s4auto:Acceleration3d), in m/s^2.
+      x-ngsi:
+        type: Property
+    yawRate:
+      type: number
+      description: Vehicle rotation rate around the z-axis centred on the empty-loaded vehicle's centre of mass (s4auto:YawRate), in degree/s.
+      x-ngsi:
+        type: Property
+    curvature:
+      type: number
+      description: Curvature of the vehicle trajectory, as the inverse of the vehicle turning-curve radius (s4auto:Curvature), in 1/m. Positive values indicate a turning curve to the left of the driver.
+      x-ngsi:
+        type: Property
+    vehicleKind:
+      type: string
+      enum:
+      - articulatedBus
+      - articulatedRoadTrain
+      - busSemiTrailer
+      - busTrailer
+      - bus
+      - caravan
+      - commercialVehicle
+      - compositeRoadTrain
+      - convertibleSaloon
+      - convertible
+      - coupe
+      - doubleRoadTrain
+      - forwardControlPassengerCar
+      - generalPurposeSemiTrailer
+      - generalPurposeTrailer
+      - interurbanCoach
+      - longDistanceCoach
+      - minibus
+      - moped
+      - motorCycle
+      - multipurposePassengerCar
+      - passengerCar
+      - passengerRoadTrain
+      - pullmanSaloon
+      - roadTrain
+      - saloon
+      - semiTrailerTowingVehicle
+      - semiTrailer
+      - specialBus
+      - specialCommercialVehicle
+      - specialPassengerCar
+      - specialRoadTrain
+      - specialSemiTrailer
+      - specialTrailer
+      - specialVehicle
+      - stationWagon
+      - trailer
+      - trailingTowingVehicle
+      - trolleyBus
+      - truckStationWagon
+      - urbanBus
+      description: Kind of vehicle, as defined by ISO 3833 (s4auto:*Vehicle).
+      x-ngsi:
+        type: Property
+    vehicleIdentification:
+      type: object
+      properties:
+        wmiNumber:
+          type: string
+          description: World Manufacturer Identifier (WMI) code, assigned according to ISO 3779 (s4auto:WMInumber).
+        vds:
+          type: string
+          description: Vehicle Descriptor Section (VDS), assigned according to ISO 3779 (s4auto:VDS).
+      description: Vehicle identification (s4auto:VehicleIdentification).
+      x-ngsi:
+        type: Property
+    vehicleHeight:
+      type: number
+      description: Height of the vehicle measured from the ground to the highest point, excluding antennas, in metres (s4auto:VehicleHeight).
+      x-ngsi:
+        type: Property
+    vehicleLength:
+      type: number
+      description: Length of the vehicle, in metres (s4auto:VehicleLength).
+      x-ngsi:
+        type: Property
+    vehicleWidth:
+      type: number
+      description: Width of the vehicle, excluding side mirrors, in metres (s4auto:VehicleWidth).
+      x-ngsi:
+        type: Property
+    vehicleMass:
+      type: number
+      description: Mass of the empty-loaded vehicle, in kg (s4auto:VehicleMass; ISO 1176 clause 4.6).
+      x-ngsi:
+        type: Property
+    wheelBase:
+      type: number
+      description: Perpendicular distance between front and rear axle of the vehicle (s4auto:WheelBaseVehicle), in metres.
+      x-ngsi:
+        type: Property
+    turningRadius:
+      type: number
+      description: Smallest circular turn (U-turn) the vehicle is capable of making, in metres (s4auto:TurningRadius).
+      x-ngsi:
+        type: Property
+    numberOfOccupants:
+      type: integer
+      description: Number of occupants in the vehicle (s4auto:NumberOfOccupants).
+      x-ngsi:
+        type: Property
+    driveDirection:
+      type: string
+      enum:
+      - forward
+      - backward
+      description: Direction in which the vehicle is moving (s4auto:DriveDirection).
+      x-ngsi:
+        type: Property
+    embarkationStatus:
+      type: boolean
+      description: Whether the vehicle (e.g. public transport, truck) is under the embarkation process (s4auto:EmbarkationStatus).
+      x-ngsi:
+        type: Property
+    exteriorLights:
+      type: object
+      properties:
+        lowBeamHeadlightsOn:
+          type: boolean
+          description: s4auto:ExteriorLights_lowBeamHeadlightsOn
+        highBeamHeadlightsOn:
+          type: boolean
+          description: s4auto:ExteriorLights_highBeamHeadlightsOn
+        leftTurnSignalOn:
+          type: boolean
+          description: s4auto:ExteriorLights_leftTurnSignalOn
+        rightTurnSignalOn:
+          type: boolean
+          description: s4auto:ExteriorLights_rightTurnSignalOn
+        daytimeRunningLightsOn:
+          type: boolean
+          description: s4auto:ExteriorLights_daytimeRunningLightsOn
+        reverseLightOn:
+          type: boolean
+          description: s4auto:ExteriorLights_reverseLightOn
+        fogLightOn:
+          type: boolean
+          description: s4auto:ExteriorLights_fogLightOn
+        parkingLightsOn:
+          type: boolean
+          description: s4auto:ExteriorLights_parkingLightsOn
+      description: Status of the exterior light switches of the vehicle (s4auto:ExteriorLights). TRUE indicates the corresponding switch is on; it does not indicate whether the lamp is alight.
+      x-ngsi:
+        type: Property
+    vehicleRole:
+      type: string
+      enum:
+      - default
+      - publicTransport
+      - specialTransport
+      - dangerousGoods
+      - roadWork
+      - rescue
+      - emergency
+      - safetyCar
+      - agriculture
+      - commercial
+      - military
+      - roadOperator
+      - taxi
+      description: Role played by the vehicle at a point in time (s4auto:VehicleRole).
+      x-ngsi:
+        type: Property
+    vehicleAcceleration:
+      type: string
+      enum:
+      - accelerate
+      - decelerate
+      description: Whether the vehicle's horizontal speed is increasing or decreasing (s4auto:VehicleAcceleration).
+      x-ngsi:
+        type: Property
+    turningDirection:
+      type: string
+      enum:
+      - left
+      - right
+      description: Direction in which the vehicle is turning (s4auto:TurningDirection).
+      x-ngsi:
+        type: Property
+    itineraryPath:
+      type: array
+      items:
+        type: object
+        properties:
+          type:
+            type: string
+            enum:
+            - Point
+          coordinates:
+            type: array
+            minItems: 2
+            items:
+              type: number
+      description: Ordered list of waypoints forming the vehicle's planned itinerary (s4auto:ItineraryPath, composed of s4auto:Position values).
+      x-ngsi:
+        type: Property
+    stabilityLossProbability:
+      type: integer
+      description: Estimated probability of loss of stability, 0 (stable) to 50 (total loss of stability); 63 means unavailable (s4auto:StabilityLossProbability).
+      x-ngsi:
+        type: Property
+    steeringWheelAngle:
+      type: number
+      description: Steering wheel angle of the vehicle, in the ISO 8855 vehicle coordinate system, in degrees (s4auto:SteeringWheelAngle).
+      x-ngsi:
+        type: Property
+    vehicleAutomationLevel:
+      type: integer
+      enum:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      description: 'SAE J3016 driving automation level: 0 (no automation) to 5 (full automation) (s4auto:VehicleAutomationLevel).'
+      x-ngsi:
+        type: Property
+    vehicleEnvironment:
+      type: object
+      properties:
+        airHumidity:
+          type: number
+          description: Air humidity, in % (s4auto:AirHumidity).
+        barometricPressure:
+          type: number
+          description: Uncompensated atmospheric pressure, in Pa (s4auto:BarometricPressure).
+        precipitationIntensity:
+          type: number
+          description: Total rainfall during one hour per square metre, in mm/h (s4auto:PrecipitationIntensity).
+        temperature:
+          type: number
+          description: Air temperature around the vehicle, in degrees Celsius (s4auto:Temperature).
+      description: Entities and conditions present in the area around the vehicle (s4auto:VehicleEnvironment).
+      x-ngsi:
+        type: Property
+    platoonRole:
+      type: string
+      enum:
+      - leader
+      - follower
+      - readyForLeading
+      - trailing
+      - unknown
+      description: Role the vehicle assumes in a platoon (s4auto:PlatoonRole).
+      x-ngsi:
+        type: Property
+    platoonAutomationLevel:
+      type: string
+      enum:
+      - levelA
+      - levelB
+      - levelC
+      description: Level of automation of the vehicle while platooning, per the ENSEMBLE project (s4auto:PlatoonAutomationLevel).
+      x-ngsi:
+        type: Property
+    platoonVehicleState:
+      type: string
+      enum:
+      - standalone
+      - searching
+      - forming
+      - engaging
+      - platooning
+      - disengaging
+      - unknown
+      description: State of the vehicle with respect to platooning (s4auto:PlatoonVehicleState).
+      x-ngsi:
+        type: Property
+    platoonPosition:
+      type: integer
+      description: Index of the vehicle in its platoon, starting from 0 (leader) up to N (trailing vehicle) (s4auto:PlatoonPosition).
+      x-ngsi:
+        type: Property
+    vehicleParkingState:
+      type: string
+      enum:
+      - parked
+      - parking
+      - drivingToParkingSpot
+      - drivingToPickUpSpot
+      - atDropOffSpot
+      - atPickUpSpot
+      - charging
+      description: State related to the parking phases of the vehicle (s4auto:VehicleParkingState).
+      x-ngsi:
+        type: Property
+    platoon:
+      type: string
+      format: uri
+      description: The Platoon this vehicle is currently a member of, if any (inverse of s4auto:Platoon saref:consistsOf Vehicle).
+      x-ngsi:
+        type: Relationship
+    trailer:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: The Trailer(s) attached to this vehicle (s4auto:Vehicle saref:consistsOf Trailer).
+      x-ngsi:
+        type: Relationship
+    dangerousGoods:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: The kind(s) of DangerousGoods carried by this vehicle, if any (s4auto:Vehicle saref:consistsOf DangerousGoods).
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'Self-propelled transport device, along with any attachments (e.g. trailers), that is a legal user of the transportation network (s4auto:Vehicle, subclass of s4auto:TrafficParticipant; Source: ISO/TS 19091:2019). Examples of vehicle kinds are car, truck, public transport and two-wheeler. The main IoT device considered in the vehicle is the s4auto:OnBoardUnit (see AutomotiveDevice).'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4AUTO,Transportation,ConnectedAndAutomatedVehicles,ITS
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4auto/models/Vehicle/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4auto
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

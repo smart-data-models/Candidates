@@ -1,0 +1,78 @@
+Item:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Item
+      description: NGSI-LD Entity type. It must be equal to 'Item'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    belongsToItemBatch:
+      type: string
+      format: uri
+      description: 'The item batch in which this item was created (inverse of ItemBatch''s containsItem). An item is created in exactly one item batch. Target model: ''ItemBatch''.'
+      x-ngsi:
+        type: Relationship
+    hasSerialNumber:
+      type: string
+      description: The serial number of this item, unique per item (at most one).
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4inma/hasSerialNumber
+    hasIdentifier:
+      type: string
+      format: uri
+      description: 'The unique identifier of this item (e.g. GTIN, IRDI, UUID). Target model: ''ID''.'
+      x-ngsi:
+        type: Relationship
+    consistsOf:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'An item can recursively consist of other items (sub-assemblies). Target model: ''Item''.'
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: https://saref.etsi.org/saref4inma/Item . A tangible object which can be uniquely identified, for example with a GTIN in the form of a barcode/QR/RFID tag. An item can be the result of an organization's production process (outflow of objects/goods) or a uniquely identifiable material (inflow of objects/supplies). Each item is created in exactly one ItemBatch, and can itself recursively consist of other items (sub-assemblies). Subclass of the external saref:FeatureOfInterest class (SAREF core).
+  required:
+  - id
+  - type
+  - belongsToItemBatch
+  - hasIdentifier
+  x-version: 0.0.1
+  x-model-tags: SAREF4INMA,Manufacturing,Item
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4inma/models/Item/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4inma
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

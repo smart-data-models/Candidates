@@ -1,0 +1,55 @@
+CommunicatingFunction:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - CommunicatingFunction
+      description: NGSI-LD Entity type. It must be equal to 'CommunicatingFunction'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    communicationProtocol:
+      type: string
+      description: Open-vocabulary protocol used by this communicating function, e.g. 'BLE', 'WiFi', 'LoRaWAN'.
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4wear/CommunicatingFunction. A function that allows a device to communicate with another device. Subclass of NotifyingFunction (itself a subclass of saref:EventFunction), per the SAREF4WEAR ontology (ETSI TS 103 410-9 clause 4.2.4). The ontology declares no own property for this class beyond the classification itself; communicationProtocol is added for a usable candidate model.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4WEAR,Wearables,Function
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4wear/models/CommunicatingFunction/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4wear
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

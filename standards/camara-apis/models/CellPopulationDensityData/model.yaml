@@ -1,0 +1,153 @@
+CellPopulationDensityData:
+  properties:
+    if:
+      properties:
+        dataType:
+          const: DENSITY_ESTIMATION
+      required:
+      - dataType
+    then:
+      required:
+      - minPplDensity
+      - pplDensity
+      - maxPplDensity
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:CellPopulationDensityData:<geohash>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - CellPopulationDensityData
+      description: NGSI-LD Entity type. It must be equal to 'CellPopulationDensityData'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    startTime:
+      type: string
+      format: date-time
+      maxLength: 64
+      description: Interval start time.
+      x-ngsi:
+        type: Property
+        model: https://raw.githubusercontent.com/camaraproject/PopulationDensityData/r4.3/code/API_definitions/population-density-data.yaml#/components/schemas/TimedPopulationDensityData/properties/startTime
+      examples:
+      - '2023-07-03T10:00:00Z'
+    endTime:
+      type: string
+      format: date-time
+      maxLength: 64
+      description: Interval end time.
+      x-ngsi:
+        type: Property
+        model: https://raw.githubusercontent.com/camaraproject/PopulationDensityData/r4.3/code/API_definitions/population-density-data.yaml#/components/schemas/TimedPopulationDensityData/properties/endTime
+      examples:
+      - '2023-07-03T11:00:00Z'
+    geohash:
+      type: string
+      description: Geohash string identifying a cell using the [Geohash system](https://en.wikipedia.org/wiki/Geohash), encoding a geographic location into a short string. Characters are taken from the base-32 geohash alphabet (`0-9` and `b-z` excluding `a`, `i`, `l`, `o`). The length of the string determines the cell granularity (precision).
+      x-ngsi:
+        type: Property
+        model: https://raw.githubusercontent.com/camaraproject/PopulationDensityData/r4.3/code/API_definitions/population-density-data.yaml#/components/schemas/CellPopulationDensityData/properties/geohash
+      pattern: ^[0-9bcdefghjkmnpqrstuvwxyz]{1,12}$
+      maxLength: 12
+      examples:
+      - ezdmemd
+    dataType:
+      type: string
+      description: 'Type of population density data returned for the cell, the possible values are: - `DENSITY_ESTIMATION`: The population density estimation is returned for the cell. - `LOW_DENSITY`: The data related to the cell is not sufficient to guarantee k-anonymity, so no population density estimation is returned. - `NO_DATA`: The cell is outside the MNO coverage area, so no population density data is returned.'
+      x-ngsi:
+        type: Property
+        model: https://raw.githubusercontent.com/camaraproject/PopulationDensityData/r4.3/code/API_definitions/population-density-data.yaml#/components/schemas/CellPopulationDensityData/properties/dataType
+      enum:
+      - NO_DATA
+      - LOW_DENSITY
+      - DENSITY_ESTIMATION
+    minPplDensity:
+      type: integer
+      format: int32
+      minimum: 0
+      maximum: 2147483647
+      description: Minimum estimated number of people for the cell.
+      x-ngsi:
+        type: Property
+        model: https://raw.githubusercontent.com/camaraproject/PopulationDensityData/r4.3/code/API_definitions/population-density-data.yaml#/components/schemas/DensityEstimation/allOf/1/properties/minPplDensity
+    pplDensity:
+      type: integer
+      format: int32
+      minimum: 0
+      maximum: 2147483647
+      description: Estimated number of people for the cell.
+      x-ngsi:
+        type: Property
+        model: https://raw.githubusercontent.com/camaraproject/PopulationDensityData/r4.3/code/API_definitions/population-density-data.yaml#/components/schemas/DensityEstimation/allOf/1/properties/pplDensity
+    maxPplDensity:
+      type: integer
+      format: int32
+      minimum: 0
+      maximum: 2147483647
+      description: Maximum estimated number of people for the cell.
+      x-ngsi:
+        type: Property
+        model: https://raw.githubusercontent.com/camaraproject/PopulationDensityData/r4.3/code/API_definitions/population-density-data.yaml#/components/schemas/DensityEstimation/allOf/1/properties/maxPplDensity
+    location:
+      type: object
+      description: 'Geojson reference to the item. Not a CAMARA field (Smart Data Models addition): a GeoJSON Polygon built from the bounding box of the `geohash` cell, so that NGSI-LD geo-queries work. The CAMARA object is kept unchanged.'
+      x-ngsi:
+        type: GeoProperty
+      properties:
+        type:
+          type: string
+          enum:
+          - Polygon
+        coordinates:
+          type: array
+          items:
+            type: array
+            minItems: 4
+            items:
+              type: array
+              minItems: 2
+              items:
+                type: number
+      required:
+      - type
+      - coordinates
+  type: object
+  description: Population density data of a cell in a concrete time range. In case of insufficient data, to guarantee an anonymized prediction due to the k-anonymity within a specific cell and time range, no population density data is returned and the property `dataType` value is LOW_DENSITY. In case of a cell not supported `dataType` value is NO_DATA (CAMARA population-density-data 1.0.0, PopulationDensityData release r4.3, OpenAPI component CellPopulationDensityData; field names kept verbatim.)
+  required:
+  - id
+  - type
+  - geohash
+  - dataType
+  x-version: 0.0.1
+  x-model-tags: CAMARA,PopulationDensityData,Crowd,Telecom,NetworkAPI
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/camara-apis/models/CellPopulationDensityData/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

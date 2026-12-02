@@ -1,0 +1,114 @@
+ResourcePool:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:ResourcePool:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ResourcePool
+      description: NGSI-LD Entity type. It must be equal to 'ResourcePool'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). A string. Generic attribute indicating the base class type of the extension class of the current object. Useful only when the class type of the current object is unknown to the implementation.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF685_ResourcePool/blob/7700c1dd83787eb5d85654d16fb611f01f02d629/Resource_Pool_Management.admin.swagger.json#/definitions/ResourcePool/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A string. Generic attribute containing the link to the schema that defines the structure of the class type of the current object.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF685_ResourcePool/blob/7700c1dd83787eb5d85654d16fb611f01f02d629/Resource_Pool_Management.admin.swagger.json#/definitions/ResourcePool/properties/@schemaLocation
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''ResourcePool'' or a sub-class / extension name. A string. Generic attribute containing the name of the resource class type.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF685_ResourcePool/blob/7700c1dd83787eb5d85654d16fb611f01f02d629/Resource_Pool_Management.admin.swagger.json#/definitions/ResourcePool/properties/@type
+    description:
+      type: string
+      description: A string. free-text description of the Resource Pool.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF685_ResourcePool/blob/7700c1dd83787eb5d85654d16fb611f01f02d629/Resource_Pool_Management.admin.swagger.json#/definitions/ResourcePool/properties/description
+    href:
+      type: string
+      description: A string. Hyperlink to access the Resource Pool.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF685_ResourcePool/blob/7700c1dd83787eb5d85654d16fb611f01f02d629/Resource_Pool_Management.admin.swagger.json#/definitions/ResourcePool/properties/href
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:ResourcePool:<tmfId>. A string. Identifier of an instance of the Resource Pool.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF685_ResourcePool/blob/7700c1dd83787eb5d85654d16fb611f01f02d629/Resource_Pool_Management.admin.swagger.json#/definitions/ResourcePool/properties/id
+    relatedParty:
+      type: string
+      description: A related party defines party or party role linked to a specific entity, who uses the resource of Resource Pool.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF685_ResourcePool/blob/7700c1dd83787eb5d85654d16fb611f01f02d629/Resource_Pool_Management.admin.swagger.json#/definitions/ResourcePool/properties/relatedParty
+    resourceCollection:
+      type: array
+      items:
+        type: object
+        description: an aggregate entity consisting of ResourceElement
+        properties:
+          '@referredType':
+            type: string
+            description: A string. Indicates the type of the referred object. This attribute is to be used when the object is representing a reference to an existing object instead of the of the object itself.
+          href:
+            type: string
+            description: A string. Hyperlink to access the Resource collection.
+          name:
+            type: string
+            description: Represents a user-friendly identifier of an object.
+          objectId:
+            type: string
+            description: A list of consisted Resources.
+      description: an aggregate entity consisting of ResourceElement
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF685_ResourcePool/blob/7700c1dd83787eb5d85654d16fb611f01f02d629/Resource_Pool_Management.admin.swagger.json#/definitions/ResourcePool/properties/resourceCollection
+  type: object
+  description: manages resource capacity with the resource state (TM Forum TMF685 Resource Pool Management 1.0, Swagger definition ResourcePool; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/ResourcePool/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

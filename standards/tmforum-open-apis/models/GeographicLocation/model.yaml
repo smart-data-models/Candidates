@@ -1,0 +1,102 @@
+GeographicLocation:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:GeographicLocation:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - GeographicLocation
+      description: NGSI-LD Entity type. It must be equal to 'GeographicLocation'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:GeographicLocation:<tmfId>. Unique identifier of the geographic location
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF675_GeographicLocation/blob/fed0239d350d8080e0e9dfe8e488b01981d151f9/TMF675-GeographicLocation-v4.0.0.swagger.json#/definitions/GeographicLocation/properties/id
+    href:
+      type: string
+      description: An URI used to access to the geographic location resource
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF675_GeographicLocation/blob/fed0239d350d8080e0e9dfe8e488b01981d151f9/TMF675-GeographicLocation-v4.0.0.swagger.json#/definitions/GeographicLocation/properties/href
+    name:
+      type: string
+      description: A user-friendly name for the place, such as [Paris Store], [London Store], [Main Home]
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF675_GeographicLocation/blob/fed0239d350d8080e0e9dfe8e488b01981d151f9/TMF675-GeographicLocation-v4.0.0.swagger.json#/definitions/Place/properties/name
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF675_GeographicLocation/blob/fed0239d350d8080e0e9dfe8e488b01981d151f9/TMF675-GeographicLocation-v4.0.0.swagger.json#/definitions/Place/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      format: uri
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF675_GeographicLocation/blob/fed0239d350d8080e0e9dfe8e488b01981d151f9/TMF675-GeographicLocation-v4.0.0.swagger.json#/definitions/Place/properties/@schemaLocation
+    tmfType:
+      type: string
+      enum:
+      - GeoJsonPoint
+      - GeoJsonMultiPoint
+      - GeoJsonLineString
+      - GeoJsonMultiLineString
+      - GeoJsonPolygon
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''GeographicLocation'' or a sub-class / extension name. The name of the GeoJSON structure used in the geometry attribute'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF675_GeographicLocation/blob/fed0239d350d8080e0e9dfe8e488b01981d151f9/TMF675-GeographicLocation-v4.0.0.swagger.json#/definitions/GeographicLocation/properties/@type
+    bbox:
+      type: array
+      items:
+        type: number
+      description: A bounding box array that contains the geometry. The axes order follows the axes order of the geometry
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF675_GeographicLocation/blob/fed0239d350d8080e0e9dfe8e488b01981d151f9/TMF675-GeographicLocation-v4.0.0.swagger.json#/definitions/GeographicLocation/properties/bbox
+  type: object
+  description: A GeographicLocation is a pure-virtual super-class to the GeoJSON-aligned geometries of Point (addresses and locations), MultiPoint, LineString (streets, highways and boundaries), MultiLineString and Polygon (countries, provinces, tracts of land). Use the @type attribute to specify which of these is being specified by the geometry attribute. (TM Forum TMF675 API GeographicLocation 4.0.0, Swagger definition GeographicLocation; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - tmfType
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/GeographicLocation/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

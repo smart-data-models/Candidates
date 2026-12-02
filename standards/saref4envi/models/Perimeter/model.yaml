@@ -1,0 +1,78 @@
+Perimeter:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Perimeter
+      description: NGSI-LD Entity type. It must be equal to 'Perimeter'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    location:
+      type: object
+      description: Geolocation of the perimeter, expressed as a GeoJSON Polygon.
+      x-ngsi:
+        type: GeoProperty
+      properties:
+        type:
+          type: string
+          enum:
+          - Polygon
+        coordinates:
+          type: array
+          items: {}
+    consistsOf:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'A perimeter consists of the generator(s) of a waste flux (ontology restriction: at least one). Links to WasteProducer entities.'
+      x-ngsi:
+        type: Relationship
+        model: https://saref.etsi.org/core/consistsOf
+    population:
+      type: integer
+      description: Total number of people living within a perimeter.
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4envi/Population
+  type: object
+  description: 'https://saref.etsi.org/saref4envi/Perimeter. Spatial extent considered as containing: (1) the attributee or attributees of a container, or (2) the generator or generators of a waste flux. Subclass of geo:Feature and saref:FeatureOfInterest (ETSI TS 103 410-2 clause 6.2.1.1.2); base class for s4envi:Building, s4envi:City, s4envi:Neighbourhood and s4envi:CollectionOfBuildings, whose own models document only their own additional attributes and inherit this model''s attributes, including location, consistsOf and population.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENVI,SmartCities
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4envi/models/Perimeter/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4envi
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

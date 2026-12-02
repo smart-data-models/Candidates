@@ -1,0 +1,111 @@
+GateOutEvent:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - GateOutEvent
+      description: NGSI-LD Entity type. It must be equal to 'GateOutEvent'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Human-readable label.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasTimestamp:
+      type: string
+      format: date-time
+      description: Event:hasTimestamp (inherited from Event). The timestamp associated with this event. A timestamp modifier is given via hasDateTimeType.
+      x-ngsi:
+        type: Property
+    hasDateTimeType:
+      type: string
+      enum:
+      - Actual
+      - Estimated
+      - Expected
+      - Planned
+      - Requested
+      description: 'Event:hasDateTimeType (inherited from Event). Whether hasTimestamp is an actual, estimated, expected, planned or requested date-time. Modeled as an enum: the base ontology declares exactly these five named individuals of Event:DateTimeType.'
+      x-ngsi:
+        type: Property
+    hasMilestone:
+      type: string
+      enum:
+      - Start
+      - End
+      description: 'Event:hasMilestone (inherited from Event). Whether this event marks the Start or End of the activity it represents. Modeled as an enum: the base ontology declares exactly these two named individuals of Event:Milestone.'
+      x-ngsi:
+        type: Property
+    hasSubmissionTimestamp:
+      type: string
+      format: date-time
+      description: Event:hasSubmissionTimestamp (inherited from Event). The date-time at which this event was submitted.
+      x-ngsi:
+        type: Property
+    involves:
+      type: string
+      format: uri
+      description: 'Event:involves (inherited from Event). Generic association between this event and a digital twin, business transaction, location or logistics actor; the source ontology''s own subproperties (involvesBusinessTransaction, involvesDigitalTwin, involvesPhysicalInfrastructure, below) give the specific meaning -- this generic property is documented for completeness but not expected to be used directly. Range: owl:Thing.'
+      x-ngsi:
+        type: Relationship
+    involvesBusinessTransaction:
+      type: string
+      format: uri
+      description: 'Event:involvesBusinessTransaction (inherited from Event, subPropertyOf involves). The business transaction this event is associated with. Range: businessService:BusinessTransaction -- modeled as CargoHandlingOrder / DischargeOrder / GateInOrder / GateOutOrder / ShuntingOrder / Consignment / Shipment / TransportService / CargoHandlingService in the sibling simple-federated-businessservice candidate (out of scope of this candidate).'
+      x-ngsi:
+        type: Relationship
+    involvesDigitalTwin:
+      type: string
+      format: uri
+      description: 'Event:involvesDigitalTwin (inherited from Event, subPropertyOf involves). The digital twin (e.g. a TransportMeans, Equipment or Goods instance) this event is associated with. Range: DigitalTwin:PhysicalObject -- out of scope of this candidate, see the sibling simple-federated-digitaltwin candidate.'
+      x-ngsi:
+        type: Relationship
+    involvesPhysicalInfrastructure:
+      type: string
+      format: uri
+      description: 'Event:involvesPhysicalInfrastructure (inherited from Event, subPropertyOf involves). The location/physical infrastructure this event is associated with. Range: geo:SpatialThing -- out of scope of this candidate, see the sibling simple-federated-physicalinfrastructure candidate.'
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: A Gate-Out Event is used to record the departure of a TransportMeans from a terminal (e.g., a truck goes out of a train terminal where it has delivered or has loaded a container). (simple-ev:GateOutEvent, SIMPLE extension to the FEDeRATED Event ontology, subclass of Event:DepartureEvent (an association between a TransportMeans and a location, milestone End), itself a subclass of Event:AtomicEvent and Event:Event).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: FEDeRATED,SIMPLE,Logistics,Event
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/simple-federated-event/models/GateOutEvent/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/simple-federated-event
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

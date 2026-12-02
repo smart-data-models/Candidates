@@ -1,0 +1,59 @@
+CollectionOfBuildings:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - CollectionOfBuildings
+      description: NGSI-LD Entity type. It must be equal to 'CollectionOfBuildings'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    consistsOf:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'A collection of buildings consists exclusively of Building entities (ontology restriction: allValuesFrom Building), narrower than the Perimeter-level consistsOf->WasteProducer relationship documented on the Perimeter model. Links to Building entities.'
+      x-ngsi:
+        type: Relationship
+        model: https://saref.etsi.org/core/consistsOf
+  type: object
+  description: 'https://saref.etsi.org/saref4envi/CollectionOfBuildings. Multiple buildings, not necessarily grouped spatially and not necessarily sharing any characteristics. Subclass of s4envi:Perimeter (ETSI TS 103 410-2 clause 6.2.1.1.9); location and population are inherited from the Perimeter model, not repeated here. This class additionally narrows saref:consistsOf, at its own level, to range over Building specifically (ontology restriction: allValuesFrom Building) -- distinct from (and in addition to) the inherited Perimeter-level consistsOf relationship to WasteProducer, which is not repeated here.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENVI,SmartCities
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4envi/models/CollectionOfBuildings/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4envi
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,588 @@
+PartyPrivacyAgreement:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:PartyPrivacyAgreement:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - PartyPrivacyAgreement
+      description: NGSI-LD Entity type. It must be equal to 'PartyPrivacyAgreement'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''PartyPrivacyAgreement'' or a sub-class / extension name. When sub-classing, this defines the sub-class Extensible name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@type
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@schemaLocation
+    href:
+      type: string
+      description: Hyperlink reference
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Addressable/properties/href
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:PartyPrivacyAgreement:<tmfId>. unique identifier
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Addressable/properties/id
+    name:
+      type: string
+      description: A human-readable name for the agreement
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Agreement/properties/name
+    agreementType:
+      type: string
+      description: The type of the agreement. For example commercial
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Agreement/properties/agreementType
+    agreementItem:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - id:
+            type: string
+            description: Identifier of the Agreement item (generally it is a sequence number 01, 02, 03, ...)
+          termOrCondition:
+            type: array
+            items:
+              allOf:
+              - '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              - description:
+                  type: string
+                  description: Text that explains the term or condition of the agreement.
+                id:
+                  type: string
+                  description: Unique number assigned for reference.
+                validFor:
+                  type: object
+                  description: A period of time, either as a deadline (endDateTime only) a startDateTime only, or both
+                  properties: {}
+      description: A part of the agreement expressed in terms of a product offering and possibly including specific terms and conditions.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Agreement/properties/agreementItem
+    relatedParty:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - role:
+            description: Role played by the related party or party role in the context of the specific entity it is linked to. Such as 'initiator', 'customer', 'salesAgent', 'user'
+            type: string
+          partyOrPartyRole:
+            type: object
+            description: ''
+            anyOf:
+            - type: object
+              description: A Party reference
+              allOf:
+              - $ref: '#/$defs/EntityRef'
+            - allOf:
+              - $ref: '#/$defs/EntityRef'
+              - partyId:
+                  type: string
+                  description: The identifier of the engaged party that is linked to the PartyRole object.
+                partyName:
+                  type: string
+                  description: The name of the engaged party that is linked to the PartyRole object.
+      description: RelatedParty reference. A related party defines party or party role or its reference, linked to a specific entity
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Agreement/properties/relatedParty
+    engagedParty:
+      type: array
+      items:
+        type: object
+        description: ''
+        anyOf:
+        - type: object
+          description: A Party reference
+          allOf:
+          - allOf:
+            - $ref: '#/$defs/Extensible'
+            - $ref: '#/$defs/Addressable'
+            - id:
+                type: string
+                description: The identifier of the referred entity.
+              href:
+                type: string
+                description: The URI of the referred entity.
+              name:
+                type: string
+                description: Name of the referred entity.
+              '@referredType':
+                type: string
+                description: The actual type of the target instance when needed for disambiguation.
+        - allOf:
+          - allOf:
+            - $ref: '#/$defs/Extensible'
+            - $ref: '#/$defs/Addressable'
+            - id:
+                type: string
+                description: The identifier of the referred entity.
+              href:
+                type: string
+                description: The URI of the referred entity.
+              name:
+                type: string
+                description: Name of the referred entity.
+              '@referredType':
+                type: string
+                description: The actual type of the target instance when needed for disambiguation.
+          - partyId:
+              type: string
+              description: The identifier of the engaged party that is linked to the PartyRole object.
+            partyName:
+              type: string
+              description: The name of the engaged party that is linked to the PartyRole object.
+      description: ''
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Agreement/properties/engagedParty.
+    agreementPeriod:
+      type: object
+      description: A period of time, either as a deadline (endDateTime only) a startDateTime only, or both
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Agreement/properties/agreementPeriod
+      properties:
+        startDateTime:
+          description: Start of the time period, using IETC-RFC-3339 format
+          type: string
+          format: date-time
+          examples:
+          - '1985-04-12T23:20:50.52Z'
+        endDateTime:
+          description: End of the time period, using IETC-RFC-3339 format
+          type: string
+          format: date-time
+          examples:
+          - '1985-04-12T23:20:50.52Z'
+    completionDate:
+      type: object
+      description: A period of time, either as a deadline (endDateTime only) a startDateTime only, or both
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Agreement/properties/completionDate
+      properties:
+        startDateTime:
+          description: Start of the time period, using IETC-RFC-3339 format
+          type: string
+          format: date-time
+          examples:
+          - '1985-04-12T23:20:50.52Z'
+        endDateTime:
+          description: End of the time period, using IETC-RFC-3339 format
+          type: string
+          format: date-time
+          examples:
+          - '1985-04-12T23:20:50.52Z'
+    description:
+      type: string
+      description: Narrative that explains the agreement and details about the it , such as why the agreement is taking place.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Agreement/properties/description
+    relatedDocument:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - role:
+            type: string
+          document:
+            type: object
+            description: ''
+            anyOf:
+            - allOf:
+              - $ref: '#/$defs/Entity'
+              - attachment:
+                  type: array
+                  items: {}
+                category:
+                  type: array
+                  items: {}
+                characteristic:
+                  type: array
+                  items: {}
+                creationDate:
+                  type: string
+                  format: date-time
+                  description: The date and time the document was created. A date and time formatted in compliance with the ISO8601 standard must be used.
+                description:
+                  type: string
+                  description: free-text description of the document
+                documentRelationship:
+                  type: array
+                  items: {}
+                documentSpecification:
+                  $ref: '#/$defs/DocumentSpecification'
+                lastUpdate:
+                  type: string
+                  format: date-time
+                  description: The date and time the document was last modified. A date and time formatted in compliance with the ISO8601 standard must be used.
+                lifecycleState:
+                  type: string
+                  description: The life cycle state of the document.
+                relatedEntity:
+                  $ref: '#/$defs/RelatedEntity'
+                relatedParty:
+                  type: array
+                  items: {}
+                documentType:
+                  type: string
+                  description: Name of the document type
+                version:
+                  type: string
+                  description: A particular form or variety of an artefact that is different from others or from the original. The form represents differences in properties that characterize an artefact, that are not enough to warrant creating a new artefact
+                name:
+                  type: string
+                  description: A string used to give a name to the document
+            - type: object
+              allOf:
+              - $ref: '#/$defs/EntityRef'
+      description: Documents related to the agreement, suc as signed off contract
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Agreement/properties/relatedDocument
+    initialDate:
+      type: string
+      format: date-time
+      description: Date at which the agreement was initialized
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Agreement/properties/initialDate
+    statementOfIntent:
+      type: string
+      description: An overview and goals of the Agreement
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Agreement/properties/statementOfIntent
+    status:
+      type: string
+      description: 'The current status of the agreement. Typical values are: in process, approved and rejected'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Agreement/properties/status
+    version:
+      type: string
+      description: A string identifying the version of the agreement
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Agreement/properties/version
+    agreementSpecification:
+      type: string
+      format: uri
+      description: Agreement specification reference. An AgreementSpecification represents a template of an agreement that can be used when establishing partnerships. In TMF this is a AgreementSpecificationRef object; here the NGSI-LD id of the referenced AgreementSpecification entity (urn:ngsi-ld:AgreementSpecification:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Agreement/properties/agreementSpecification
+    agreementAuthorization:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - date:
+            type: string
+            format: date-time
+            description: The date associated with the authorization state.
+          signatureRepresentation:
+            type: string
+            description: Indication that represents whether the signature is a physical paper signature or a digital signature.
+          state:
+            type: string
+            description: Current status of the authorization, for example in process, approved, rejected.
+      description: A business participant that is responsible for approving the agreement.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Agreement/properties/agreementAuthorization
+    characteristic:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - id:
+            type: string
+            description: Unique identifier of the characteristic
+          name:
+            type: string
+            description: Name of the characteristic
+          valueType:
+            type: string
+            description: Data type of the value of the characteristic
+          characteristicRelationship:
+            type: array
+            items:
+              allOf:
+              - '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              - id:
+                  type: string
+                  description: Unique identifier of the characteristic
+                relationshipType:
+                  type: string
+                  description: The type of relationship
+      description: Describes a given characteristic of an object or entity through a name/value pair.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Agreement/properties/characteristic
+    agreementRelationship:
+      type: array
+      items:
+        allOf:
+        - allOf:
+          - '@type':
+              type: string
+              description: When sub-classing, this defines the sub-class Extensible name
+            '@baseType':
+              type: string
+              description: When sub-classing, this defines the super-class
+            '@schemaLocation':
+              type: string
+              description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          - href:
+              type: string
+              description: Hyperlink reference
+            id:
+              type: string
+              description: unique identifier
+          - id:
+              type: string
+              description: The identifier of the referred entity.
+            href:
+              type: string
+              description: The URI of the referred entity.
+            name:
+              type: string
+              description: Name of the referred entity.
+            '@referredType':
+              type: string
+              description: The actual type of the target instance when needed for disambiguation.
+        - id:
+            type: string
+            description: Unique identifier of the related agreement
+          name:
+            type: string
+            description: Name of the agreement
+          relationshipType:
+            type: string
+            description: Type of relationship such as containment, substitution, dependency, exclusivity
+          validFor:
+            type: object
+            description: A period of time, either as a deadline (endDateTime only) a startDateTime only, or both
+            properties:
+              startDateTime:
+                description: Start of the time period, using IETC-RFC-3339 format
+                type: string
+                format: date-time
+                examples:
+                - '1985-04-12T23:20:50.52Z'
+              endDateTime:
+                description: End of the time period, using IETC-RFC-3339 format
+                type: string
+                format: date-time
+                examples:
+                - '1985-04-12T23:20:50.52Z'
+      description: A uni-directionmal relationship from this agreement to another agreement
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/Agreement/properties/agreementRelationship
+    partyPrivacyProfile:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: The privacy profiles that are the subject of the agreement. In TMF this is an array of PartyPrivacyProfileRef objects; here the NGSI-LD ids of the referenced PartyPrivacyProfile entities (urn:ngsi-ld:PartyPrivacyProfile:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/PartyPrivacyAgreement/properties/partyPrivacyProfile
+    partyPrivacyProfileCharacteristic:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - characterisitc:
+            allOf:
+            - type: object
+              description: Base Extensible schema for use in TMForum Open-APIs - When used for in a schema it means that the Entity described by the schema MUST be extended with the @type
+              properties:
+                '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              required:
+              - '@type'
+            - type: object
+              description: 'Describes a given characteristic of an object or entity through a name/value pair. The value is given by the sub-class named in @type (discriminator in the TMF specification): StringCharacteristic, StringArrayCharacteristic, ObjectCharacteristic, ObjectArrayCharacteristic, NumberCharacteristic, NumberArrayCharacteristic, MapAnyCharacteristicValue, IntegerCharacteristic, IntegerArrayCharacteristic, FloatCharacteristic; see $defs.'
+              properties:
+                id:
+                  type: string
+                  description: Unique identifier of the characteristic
+                name:
+                  type: string
+                  description: Name of the characteristic
+                valueType:
+                  type: string
+                  description: Data type of the value of the characteristic
+                characteristicRelationship:
+                  type: array
+                  items:
+                    allOf:
+                    - {}
+                    - {}
+            type: object
+          relatedParty:
+            type: array
+            description: A list of parties to which the allowed use of the characteristic applies.
+            items:
+              allOf:
+              - '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              - role:
+                  description: Role played by the related party or party role in the context of the specific entity it is linked to. Such as 'initiator', 'customer', 'salesAgent', 'user'
+                  type: string
+                partyOrPartyRole:
+                  type: object
+                  description: ''
+                  anyOf:
+                  - {}
+                  - {}
+          privacyUsagePurpose:
+            type: string
+            description: Defines the purpose authorized or refused for the characteristic (e.g. ADMIN, INFORMATION, MARKETING, RESEARCH, etc.
+      description: A list of (typically) high criticality characteristics whose chosen privacy rules are included in the agreement
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF644_Privacy/blob/v5.0.0/TMF644-Privacy-v5.0.0.oas.yaml#/components/schemas/PartyPrivacyAgreement/properties/partyPrivacyProfileCharacteristic
+  type: object
+  description: A specific type of agreement that formalizes the privacy profiles requested for a party (TM Forum TMF644 Privacy 5.0.0, OpenAPI component PartyPrivacyAgreement; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - tmfType
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/PartyPrivacyAgreement/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

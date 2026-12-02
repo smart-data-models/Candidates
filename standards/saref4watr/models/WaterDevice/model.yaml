@@ -1,0 +1,87 @@
+WaterDevice:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - WaterDevice
+      description: NGSI-LD Entity type. It must be equal to 'WaterDevice'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasFabricationNumber:
+      type: string
+      description: subPropertyOf saref:hasIdentifier. The fabrication number of a device. Maps to s4watr:hasFabricationNumber.
+      x-ngsi:
+        type: Property
+    hasFirmwareVersion:
+      type: string
+      description: subPropertyOf saref:hasVersion. The firmware version of a device. Maps to s4watr:hasFirmwareVersion.
+      x-ngsi:
+        type: Property
+    hasHardwareVersion:
+      type: string
+      description: subPropertyOf saref:hasVersion. The hardware version of a device. Maps to s4watr:hasHardwareVersion.
+      x-ngsi:
+        type: Property
+    operatesAtRadioFrequency:
+      type: number
+      description: The radio frequency (Hz) at which a device operates. Maps to s4watr:operatesAtRadioFrequency.
+      x-ngsi:
+        type: Property
+    requiresPower:
+      type: number
+      description: The power (W) required by a device. Maps to s4watr:requiresPower.
+      x-ngsi:
+        type: Property
+    location:
+      type: object
+      description: Geoproperty. Geojson reference to the item. Maps to geo:hasGeometry in the SAREF4WATR/GeoSPARQL ontology.
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+        coordinates:
+          type: array
+          items:
+            type: number
+  type: object
+  description: 'https://saref.etsi.org/saref4watr/WaterDevice. A water device is a device that is also a water asset. Subclass of WaterAsset and saref:Device per the SAREF4WATR ontology (saref:Device imported, not separately modeled here). This is the root device class: FireHydrant, Pump and Valve inherit these properties with no additions of their own, while WaterMeter adds further properties of its own. Own properties: hasFabricationNumber, hasFirmwareVersion, hasHardwareVersion, operatesAtRadioFrequency, requiresPower.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4WATR,Water,Device
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4watr/models/WaterDevice/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4watr
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

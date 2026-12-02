@@ -1,0 +1,87 @@
+CityObject:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - CityObject
+      description: NGSI-LD Entity type. It must be equal to 'CityObject'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    location:
+      type: object
+      description: GeoJSON reference to the item, derived from geo:hasGeometry. Point providing the geographical position of the city object.
+      x-ngsi:
+        type: GeoProperty
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+        coordinates:
+          type: array
+          minItems: 2
+          items:
+            type: number
+          description: Coordinates of the Point, in WGS84 [longitude, latitude] order.
+          x-ngsi:
+            type: Property
+      required:
+      - type
+      - coordinates
+    sfContains:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Other geo:Feature entities spatially contained within this city object.
+      x-ngsi:
+        type: Relationship
+        model: http://www.opengis.net/ont/geosparql#sfContains
+    sfWithin:
+      type: string
+      format: uri
+      description: The geo:Feature (e.g. a road segment or an AdministrativeArea) that this city object is spatially within.
+      x-ngsi:
+        type: Relationship
+        model: http://www.opengis.net/ont/geosparql#sfWithin
+  type: object
+  description: 'https://saref.etsi.org/saref4city/CityObject. Generic class for describing city objects (e.g. a lamppost or a building). SAREF4CITY intends instances to typically be co-typed with a more specific domain extension (e.g. SAREF4ENVI for a lamppost, SAREF4BLDG for a building) that adds the object''s own detailed properties; CityObject itself only contributes the generic identity and topology facets. Subclass of geo:Feature (http://www.opengis.net/ont/geosparql#Feature), from which it inherits the topology pattern used throughout SAREF4CITY: a geospatial position (mapped here to the standard NGSI-LD `location` GeoProperty, derived from geo:hasGeometry) and the geo:sfContains / geo:sfWithin containment relationships (e.g. a road segment feature containing a lamppost).'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4CITY,SmartCity,CityObject,Topology
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4city/models/CityObject/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4city
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

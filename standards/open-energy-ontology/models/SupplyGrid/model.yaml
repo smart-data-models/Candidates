@@ -1,0 +1,157 @@
+SupplyGrid:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - SupplyGrid
+      description: NGSI-LD Entity type. It must be equal to 'SupplyGrid'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    name:
+      type: string
+      description: The name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: A description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    location:
+      type: object
+      description: 'Geojson reference to the item. Point, LineString or Polygon (RFC 7946). Not an OEO term: OEO has no direct geometry on artificial objects, so the NGSI-LD core location is used.'
+      x-ngsi:
+        type: GeoProperty
+      required:
+      - type
+      - coordinates
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+          - LineString
+          - Polygon
+          - MultiPoint
+          - MultiLineString
+          - MultiPolygon
+        coordinates:
+          type: array
+        bbox:
+          type: array
+          items:
+            type: number
+          minItems: 4
+    areaServed:
+      type: string
+      description: The geographic area where the grid provides service. Not an OEO term.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/areaServed
+    oeoClass:
+      type: string
+      format: uri
+      enum:
+      - https://openenergyplatform.org/ontology/oeo/OEO_00360004
+      - https://openenergyplatform.org/ontology/oeo/OEO_00110020
+      - https://openenergyplatform.org/ontology/oeo/OEO_00000143
+      - https://openenergyplatform.org/ontology/oeo/OEO_00020004
+      - https://openenergyplatform.org/ontology/oeo/OEO_00020005
+      - https://openenergyplatform.org/ontology/oeo/OEO_00000200
+      - https://openenergyplatform.org/ontology/oeo/OEO_00110019
+      description: 'The specific OEO class of this entity (rdf:type), as the class IRI. OEO v2.14.0 declares 7 classes in the ''supply grid'' hierarchy (this class and all its subclasses), all allowed here: control area = oeo:OEO_00360004; distribution grid = oeo:OEO_00110020; electricity grid = oeo:OEO_00000143; gas grid = oeo:OEO_00020004; heating grid = oeo:OEO_00020005; supply grid = oeo:OEO_00000200; transmission grid = oeo:OEO_00110019.'
+      x-ngsi:
+        type: Relationship
+    hasPart:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: GridComponent entities that are part of this supply grid (BFO 'has part').
+      x-ngsi:
+        type: Relationship
+    hasSource:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Grid nodes (GridComponent) of this grid that work as entry points to the supply system (oeo:OEO_00000528 'has source').
+      x-ngsi:
+        type: Relationship
+    hasSink:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Grid nodes (GridComponent) of this grid that work as extraction points of the supply system (oeo:OEO_00000527 'has sink').
+      x-ngsi:
+        type: Relationship
+    ratedVoltage:
+      type: array
+      items:
+        type: string
+        format: uri
+        enum:
+        - https://openenergyplatform.org/ontology/oeo/OEO_00410073
+        - https://openenergyplatform.org/ontology/oeo/OEO_00410072
+        - https://openenergyplatform.org/ontology/oeo/OEO_00410070
+        - https://openenergyplatform.org/ontology/oeo/OEO_00410071
+      description: 'Rated voltage classes this grid operates on (oeo:OEO_00410068 subclasses: low, medium, high, extra high rated voltage).'
+      x-ngsi:
+        type: Relationship
+    gridOperator:
+      type: array
+      items:
+        type: string
+      description: 'Name(s) of the grid operator(s) (TSO/DSO) responsible for this object. Not an OEO term: OEO declares ''power plant operator'' but no grid operator class.'
+      x-ngsi:
+        type: Property
+  type: object
+  description: 'A supply grid is a supply system of systematically connected artificial objects that can work as a supply system (oeo:OEO_00000200 ''supply grid'', Open Energy Ontology v2.14.0, definition verbatim; also ''grid'', ''network''). Modelled generically: the specific OEO subclass (electricity grid, transmission grid, distribution grid, gas grid, heating grid, control area) is carried in oeoClass.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: OpenEnergyOntology,OEO,Energy,Grid
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/open-energy-ontology/models/SupplyGrid/schema.json
+  x-license-url: https://spdx.org/licenses/CC0-1.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

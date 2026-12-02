@@ -1,0 +1,89 @@
+Address:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Address
+      description: NGSI-LD Entity type. It must be equal to 'Address'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    countryCode:
+      type: string
+      description: Country code in ISO 3166-1 alpha-2, alpha-3 or numeric format.
+      x-ngsi:
+        type: Property
+    countryName:
+      type: string
+      description: The name of the country.
+      x-ngsi:
+        type: Property
+    gps:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: GPS in ISO 6709:2008/Cor 1:2009 format. Links to one or more GPSLocation entities.
+      x-ngsi:
+        type: Relationship
+    streetAddress:
+      type: string
+      description: The street address of a postal address.
+      x-ngsi:
+        type: Property
+    postalCode:
+      type: string
+      description: The local postal code of the address.
+      x-ngsi:
+        type: Property
+    locality:
+      type: string
+      description: The locality (e.g. city or town) associated with the address.
+      x-ngsi:
+        type: Property
+    region:
+      type: string
+      description: The NUTS2 region code of the geographical location. Controlled-vocabulary value (NUTS2Region), enumeration not resolved in this pass.
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://w3id.org/gaia-x/2.1.11#class/Address. Full address of the entity.
+  required:
+  - id
+  - type
+  - countryCode
+  x-version: 0.0.1
+  x-model-tags: GaiaX,Ontology,CrossCutting
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/gaiax-ontology-v2111/models/Address/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/gaiax-ontology-v2111
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

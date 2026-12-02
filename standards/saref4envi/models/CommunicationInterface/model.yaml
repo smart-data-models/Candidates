@@ -1,0 +1,50 @@
+CommunicationInterface:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - CommunicationInterface
+      description: NGSI-LD Entity type. It must be equal to 'CommunicationInterface'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4envi/CommunicationInterface. An interface defines which primitive operations and services the lower layer makes available to the upper one, when referring to network layers (definition adapted from Tanenbaum, Computer Networks, 4th ed.). Subclass of saref4syst:ConnectionPoint (SAREF4SYST, out of this candidate's scope; carries no properties translated here). Used as the range of usesCommunicationInterface from saref:Device/saref:DeviceKind entities (e.g. Lamppost, WasteProcessingDevice and its subclasses).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENVI,General
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4envi/models/CommunicationInterface/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4envi
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

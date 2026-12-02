@@ -1,0 +1,64 @@
+MemoryCapabilities:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - MemoryCapabilities
+      description: NGSI-LD Entity type. It must be equal to 'MemoryCapabilities'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    memory:
+      type: string
+      format: uri
+      description: Amount of virtual RAM available in the given flavor. Links to a Memory entity.
+      x-ngsi:
+        type: Relationship
+    overProvisioningRatio:
+      type: number
+      minimum: 1
+      maximum: 3
+      description: Non-negative float (>=1) defining the overprovisioning amount. A value of 1 means no overprovisioning; >1 indicates virtual RAM exceeds physical RAM (e.g. factor 2 = 2x); maximum value is 3.
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://w3id.org/gaia-x/2.1.11#class/MemoryCapabilities. Describes the memory (RAM) capabilities available in a given service flavor, including any overprovisioning ratio.
+  required:
+  - id
+  - type
+  - memory
+  x-version: 0.0.1
+  x-model-tags: GaiaX,Ontology,Infrastructure,Compute
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/gaiax-ontology-v2111/models/MemoryCapabilities/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/gaiax-ontology-v2111
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

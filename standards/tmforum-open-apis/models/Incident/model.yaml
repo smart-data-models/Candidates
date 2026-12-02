@@ -1,0 +1,463 @@
+Incident:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:Incident:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Incident
+      description: NGSI-LD Entity type. It must be equal to 'Incident'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:Incident:<tmfId>. unique identifier
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/id
+    href:
+      type: string
+      description: Hyperlink, a reference to the incident entity
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/href
+    ackTime:
+      examples:
+      - '2022-03-10T04:01:12Z'
+      type: string
+      format: date-time
+      description: The ackTime or acknowledgeTime of the incident. An acknowledged incident is being worked on, but is not yet resolved
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/ackTime
+    category:
+      examples:
+      - BTS Software Fault
+      type: string
+      description: The category of the incident (category is the term used by ITU)
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/category
+    clearTime:
+      examples:
+      - '2022-03-10T04:01:12Z'
+      type: string
+      format: date-time
+      description: The clear time of the incident
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/clearTime
+    domain:
+      type: string
+      description: The domain of the incident, for example RAN, PON, OTN, Cross-Domain etc
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/domain
+    incidentDetail:
+      type: string
+      description: A textual succinct description of the nature, symptoms, cause, or effect of the incident.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/incidentDetail
+    incidentResolutionSuggestion:
+      type: string
+      description: Incident resolution suggestion or tip to resolve the incident
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/incidentResolutionSuggestion
+    name:
+      type: string
+      description: The name of the incident. A short-form string that provides succinct, important information about the incident
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/name
+    occurTime:
+      examples:
+      - '2022-03-10T04:01:12Z'
+      type: string
+      format: date-time
+      description: Indicates the time (as a date + time) at which the incident occurred at its source
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/occurTime
+    updateTime:
+      examples:
+      - '2022-03-10T04:01:12Z'
+      type: string
+      description: The last update time of the incident
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/updateTime
+    ackState:
+      type: string
+      enum:
+      - acknowledged
+      - unacknowledged
+      description: Provides the Acknowledgement State of the incident (unacknowledged | acknowledged).
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/ackState
+    affectedEntity:
+      examples:
+      - e.g  a ref to a service or resource
+      type: array
+      items:
+        type: object
+        description: Entity reference schema to be use for all entityRef class.
+        properties:
+          id:
+            type: string
+            description: unique identifier
+          href:
+            type: string
+            format: uri
+            description: Hyperlink reference
+          name:
+            type: string
+            description: Name of the related entity.
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@referredType':
+            type: string
+            description: The actual type of the target instance when needed for disambiguation.
+        required:
+        - id
+      description: List of affected entities
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/affectedEntity
+    eventId:
+      type: array
+      items:
+        type: object
+        description: Base schema for REST Resources
+        properties:
+          id:
+            examples:
+            - aac9969d-219d-4ff1-b256-1765dcf9b342
+            type: string
+            description: ID created by the implementing service
+          href:
+            examples:
+            - http://myservice.com/resource-path
+            type: string
+            description: Hyperlink to access the test resource
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+      description: The correlation event object such as alarm, externalAlarm, performance, etc.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/eventId
+    extensionInfo:
+      type: array
+      items:
+        type: object
+        description: Describes a given characteristic of an object or entity through a name/value pair.
+        required:
+        - name
+        - value
+        properties:
+          id:
+            type: string
+            description: Unique identifier of the characteristic
+          name:
+            type: string
+            description: Name of the characteristic
+          valueType:
+            type: string
+            description: Data type of the value of the characteristic
+          characteristicRelationship:
+            type: array
+            items:
+              type: object
+              description: Another Characteristic that is related to the current Characteristic.
+              properties:
+                id:
+                  type: string
+                  description: Unique identifier of the characteristic
+                href:
+                  type: string
+                  format: uri
+                  description: Hyperlink reference
+                relationshipType:
+                  type: string
+                  description: The type of relationship
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  format: uri
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+                '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+          value:
+            description: The value of the characteristic
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+      description: This is used for extend the incident with attributes
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/extensionInfo
+    externalIdentifier:
+      type: array
+      items:
+        type: object
+        description: An identification of an entity that is owned by or originates in a software system different from the current system, for example a ProductOrder handed off from a commerce platform into an order handling system. The structure identifies the system itself, the nature of the entity within the system (e.g. class name) and the unique ID of the entity within the system. It is anticipated that multiple external IDs can be held for a single entity, e.g. if the entity passed through multiple systems on the way to the current system. In this case the consumer is expected to sequence the IDs in the array in reverse order of provenance, i.e. most recent system first in the list.
+        required:
+        - id
+        properties:
+          id:
+            examples:
+            - MC2255771199555
+            type: string
+            description: identification of the entity within the external system.
+          href:
+            type: string
+            format: uri
+            description: Hyperlink reference
+          externalIdentifierType:
+            examples:
+            - ProductOrder
+            type: string
+            description: Type of the identification, typically would be the type of the entity within the external system
+          owner:
+            examples:
+            - MagentoCommerce
+            type: string
+            description: Name of the external system that owns the entity.
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+      description: An identification of an entity that is owned by or originates in a software system different from the current system, for example a ProductOrder handed off from a commerce platform into an order handling system. The structure identifies the system itself, the nature of the entity within the system (e.g. class name) and the unique ID of the entity within the system. It is anticipated that multiple external IDs can be held for a single entity, e.g. if the entity passed through multiple systems on the way to the current system. In this case the consumer is expected to sequence the IDs in the array in reverse order of provenance, i.e. most recent system first in the list.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/externalIdentifier
+    impact:
+      type: string
+      enum:
+      - extensive
+      - significant
+      - moderate
+      - minor
+      description: Impact which indicates the degree of impact on affected services or users. This field is optional. The options are extensive, significant, moderate, and minor
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/impact
+    priority:
+      type: string
+      enum:
+      - critical
+      - high
+      - medium
+      - low
+      description: The priority of the incident, priority critical/high/medium/low
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/priority
+    rootCause:
+      type: array
+      items:
+        type: object
+        description: The name of RootCause, for example:Power Down
+        required:
+        - location
+        properties:
+          id:
+            type: string
+            description: unique identifier
+          href:
+            type: string
+            format: uri
+            description: Hyperlink reference
+          location:
+            examples:
+            - Ne Name=cc_lte1, Cabinet No.=0, Subrack No.=0, Slot No.=0
+            type: string
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+      description: A root cause is a fundamental or underlying reason behind why an incident occurred that identifies one or more failures. An incident many have multiple rootCauses
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/rootCause
+    rootEventId:
+      type: array
+      items:
+        type: object
+        description: Base schema for REST Resources
+        properties:
+          id:
+            examples:
+            - aac9969d-219d-4ff1-b256-1765dcf9b342
+            type: string
+            description: ID created by the implementing service
+          href:
+            examples:
+            - http://myservice.com/resource-path
+            type: string
+            description: Hyperlink to access the test resource
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+      description: The root event object such as alarm, externalAlarm, performance, etc.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/rootEventId
+    sourceObject:
+      examples:
+      - e.g. weak optical signals, the fault object is a PON port, the root cause is an optical splitter, and the affected object is an ONU
+      type: array
+      items:
+        type: object
+        description: Base schema for REST Resources
+        properties:
+          id:
+            examples:
+            - aac9969d-219d-4ff1-b256-1765dcf9b342
+            type: string
+            description: ID created by the implementing service
+          href:
+            examples:
+            - http://myservice.com/resource-path
+            type: string
+            description: Hyperlink to access the test resource
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+      description: The objects show the incident, it may be part of Network Equipment. Fault object, which may be an NE or a port.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/sourceObject
+    state:
+      type: string
+      enum:
+      - raised
+      - updated
+      - cleared
+      description: Incident state. The options are raised | updated | cleared. Cleared means Resolved)
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/state
+    urgency:
+      type: string
+      enum:
+      - critical
+      - high
+      - medium
+      - low
+      description: Urgency is the speed required for resolving the service issues. A measure of how long it will be until an incident has a significant impact on the business. This field is optional. The options are critical, high, medium, and low
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/urgency
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      format: uri
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/@schemaLocation
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''Incident'' or a sub-class / extension name. When sub-classing, this defines the sub-class Extensible name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF724_IncidentManagement/blob/v4.0.0/TMF724_Incident_Management_API_v4.0.0_swagger.json#/definitions/Incident/properties/@type
+  type: object
+  description: An Incident is a record of an event that has altered the operational state of a entity (Resource, Service or Customers Product). An incident represents an issue that needs to be diagnosed and resolved. (TM Forum TMF724 Incident 4.0.1, Swagger definition Incident; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/Incident/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

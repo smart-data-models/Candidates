@@ -1,0 +1,50 @@
+PublicAdministration:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - PublicAdministration
+      description: NGSI-LD Entity type. It must be equal to 'PublicAdministration'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4city/PublicAdministration. Public leadership of public affairs directly responsible for executive action (definition taken from Wikidata, https://www.wikidata.org/wiki/Q31728). Subclass of org:Organization (http://www.w3.org/ns/org#Organization) per the SAREF4CITY ontology, with no properties of its own. Note that org:Organization is not itself a subclass of s4city:Agent (it is a sibling branch under foaf:Agent), so a PublicAdministration instance does not automatically carry the cpsv:provides / cpsv:uses relationships; per the normative ETSI TS 103 410-4 worked example, instances that need to provide or use PublicService entities are additionally typed as s4city:Agent (see the Agent model) in the same way a single real-world entity (e.g. a city council) is simultaneously an Organization and an Agent.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4CITY,SmartCity,PublicAdministration,Agent
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4city/models/PublicAdministration/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4city
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

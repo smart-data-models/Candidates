@@ -1,0 +1,62 @@
+Collection:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Collection
+      description: NGSI-LD Entity type. It must be equal to 'Collection'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Human-readable label (rdfs:label in the source).
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    brickClass:
+      type: string
+      format: uri
+      description: 'The specific Brick class of this collection (e.g. https://brickschema.org/schema/Brick#Automation_Collection). INCOMPLETE BY DESIGN: Collection has no Brick-native membership property in any real Brick example checked (examples/collection/collection.ttl, examples/chiller-system/chiller-plant.ttl, examples/iaq_sensor_deployment) -- every real Collection instance found expresses its membership via RealEstateCore''s rec:includes / rec:hasMember, not a Brick property. One of Brick''s own example files even comments on this directly. This schema is therefore published as a placeholder (identity + brickClass only, no members) rather than either inventing a non-Brick property or silently omitting Collection altogether. A membership Relationship should be added once the planned RealEstateCore candidate exists for it to point to.'
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'A logical grouping of points, equipment or other entities that doesn''t correspond to a physical or system relationship (brick:Collection and its subclasses, e.g. Automation_Collection). INCOMPLETE BY DESIGN: Collection has no Brick-native membership property in any real Brick example checked (examples/collection/collection.ttl, examples/chiller-system/chiller-plant.ttl, examples/iaq_sensor_deployment) -- every real Collection instance found expresses its membership via RealEstateCore''s rec:includes / rec:hasMember, not a Brick property. One of Brick''s own example files even comments on this directly. This schema is therefore published as a placeholder (identity + brickClass only, no members) rather than either inventing a non-Brick property or silently omitting Collection altogether. A membership Relationship should be added once the planned RealEstateCore candidate exists for it to point to.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: BrickSchema,BuildingAutomation,IoT
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/brick-schema/models/Collection/schema.json
+  x-license-url: https://spdx.org/licenses/BSD-3-Clause.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

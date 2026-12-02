@@ -1,0 +1,89 @@
+EnergyAndPowerProperty:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - EnergyAndPowerProperty
+      description: NGSI-LD Entity type. It must be equal to 'EnergyAndPowerProperty'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    propertyType:
+      type: string
+      enum:
+      - ActiveEnergy
+      - ActivePower
+      - ApparentPower
+      - Current
+      - DemandRegister
+      - PowerFactor
+      - ReactiveEnergy
+      - ReactivePower
+      - Voltage
+      description: The specific kind of energy/power property this instance represents, drawn from the SAREF4GRID controlled vocabulary of named EnergyAndPowerProperty individuals (the 'general' properties of Figures 14-15 of the specification); a meter/OBIS-specific property narrower than one of these can reference it via broaderPropertyType.
+      x-ngsi:
+        type: Property
+    broaderPropertyType:
+      type: string
+      enum:
+      - ActiveEnergy
+      - ActivePower
+      - ApparentPower
+      - Current
+      - DemandRegister
+      - PowerFactor
+      - ReactiveEnergy
+      - ReactivePower
+      - Voltage
+      description: Property (skos:broader). When this instance represents a specific, narrower, OBIS-identified property (e.g. 'TotalIncrementalActiveEnergyImport'), this names the general EnergyAndPowerProperty individual it specializes.
+    hasObis:
+      type: string
+      description: '[COSEM/IEC 62056] OBIS code identifying this power-line property instance.'
+      x-ngsi:
+        type: Property
+    unitOfMeasure:
+      type: string
+      description: Unit of measure of the property's values, where defined (om:... unit from the Ontology of units of Measure referenced by SAREF4GRID).
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4grid/EnergyAndPowerProperty. Class to group those properties related to the energy and power of power lines. Subclass of saref:Property (core SAREF). SAREF4GRID does not aim to provide an exhaustive definition of all the properties defined in IEC 62056-6-2; instead it defines this set of general, named individual properties (listed in the propertyType enum below, e.g. s4grid:ActiveEnergy, s4grid:Voltage) and lets more specific, meter/OBIS-specific properties be related to them via SKOS (skos:broader/skos:narrower). This model represents one instance of such a (general or specific) property.
+  required:
+  - id
+  - type
+  - propertyType
+  x-version: 0.0.1
+  x-model-tags: SAREF4GRID,SmartGrid,PowerQuality,Metering
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4grid/models/EnergyAndPowerProperty/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4grid
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,78 @@
+Batch:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Batch
+      description: NGSI-LD Entity type. It must be equal to 'Batch'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasIdentifier:
+      type: string
+      format: uri
+      description: 'Links the batch to its unique identifier (e.g. a GTIN, IRDI or UUID instance). Target model: ''ID''.'
+      x-ngsi:
+        type: Relationship
+    hasSize:
+      type: string
+      format: uri
+      description: 'The size of the batch, i.e. the amount of objects it contains (at most one Size). Target model: ''Size''.'
+      x-ngsi:
+        type: Relationship
+    needsEquipment:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'Indicates that producing this batch needs a particular production equipment. Target model: ''ProductionEquipment''.'
+      x-ngsi:
+        type: Relationship
+    consistsOf:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'A batch can recursively consist of other (sub-)batches. Target model: ''Batch''.'
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'https://saref.etsi.org/saref4inma/Batch . A uniform collection of tangible objects or Lot: either a collection of produced items (outflow of products) or a collection of raw material or required material (inflow of products). It is assumed the objects in a batch are similar and thus share attributes. Subclass of the external saref:FeatureOfInterest class (SAREF core). ItemBatch and MaterialBatch are its concrete SAREF4INMA subclasses; their own additional properties are documented on those models, while the properties below (declared directly on Batch) are inherited by both and not repeated there.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4INMA,Manufacturing,Batch
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4inma/models/Batch/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4inma
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

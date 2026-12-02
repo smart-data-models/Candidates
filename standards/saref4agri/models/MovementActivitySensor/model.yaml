@@ -1,0 +1,75 @@
+MovementActivitySensor:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - MovementActivitySensor
+      description: NGSI-LD Entity type. It must be equal to 'MovementActivitySensor'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    observes:
+      type: string
+      description: Property/Relationship. saref:observes. A free-text label for the quantity observed (e.g. 'MovementActivity'), since v2.1.1 declares no dedicated saref4agri:Property named individual for motion/activity level.
+    hasFeatureOfInterest:
+      type: string
+      format: uri
+      description: saref:hasFeatureOfInterest. The Animal (or AnimalGroup) this measurement is about.
+      x-ngsi:
+        type: Relationship
+    value:
+      type: number
+      description: saref:hasValue. The last activity-level measurement reported by the sensor (e.g. a motion/step count).
+      x-ngsi:
+        type: Property
+    unitCode:
+      type: string
+      description: saref:isMeasuredIn. The unit of measure for 'value' (e.g. 'counts/h').
+      x-ngsi:
+        type: Property
+    dateObserved:
+      type: string
+      format: date-time
+      description: The date and time this measurement was made.
+      x-ngsi:
+        type: Property
+  type: object
+  description: 'https://saref.etsi.org/saref4agri/MovementActivitySensor. A class to describe a motion sensor. Subclass of saref:Sensor (SAREF core class, not modeled here); inherited saref:Sensor vocabulary is documented here rather than repeated structurally, per the Gaia-X inheritance-flattening precedent. NOTE: the SAREF4AGRI v2.1.1 ontology does not declare a dedicated saref4agri:Property named individual for ''movement''/''activity level'' (unlike Precipitation, SoilMoisture, etc.); ''observes'' is therefore left as free text rather than constrained to the ten declared named individuals. NOTE: the official dataModel.Agrifood subject publishes a conceptually related but differently-named ''AnimalMovement'' entity.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4AGRI,Agriculture,Livestock,Sensor
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4agri/models/MovementActivitySensor/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4agri
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

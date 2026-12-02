@@ -1,0 +1,197 @@
+ServiceOffering:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ServiceOffering
+      description: NGSI-LD Entity type. It must be equal to 'ServiceOffering'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    aggregationOfResources:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Resources related to the entity that can exist independently of it. Links to one or more Resource entities.
+      x-ngsi:
+        type: Relationship
+    providedBy:
+      type: string
+      format: uri
+      description: The participant providing the service. Links to a LegalPerson entity.
+      x-ngsi:
+        type: Relationship
+    dependsOn:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Service offerings related to the service. Links to one or more ServiceOffering entities.
+      x-ngsi:
+        type: Relationship
+    serviceOfferingTermsAndConditions:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: One or more Terms and Conditions applying to that service. Links to one or more TermsAndConditions entities.
+      x-ngsi:
+        type: Relationship
+    servicePolicy:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: One or more policies expressed using a DSL (e.g., Rego or ODRL). Links to one or more AccessUsagePolicy entities.
+      x-ngsi:
+        type: Relationship
+    dataProtectionRegime:
+      type: array
+      items:
+        type: string
+      description: One or more data protection regimes applying to the service offering. Controlled-vocabulary value (PersonalDataProtectionRegime), enumeration not resolved in this pass.
+      x-ngsi:
+        type: Property
+    dataAccountExport:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: One or more methods to export data out of the service. Links to one or more DataAccountExport entities.
+      x-ngsi:
+        type: Relationship
+    keyword:
+      type: array
+      items:
+        type: string
+      description: Keywords that describe/tag the service.
+      x-ngsi:
+        type: Property
+    provisionType:
+      type: string
+      description: Provision type of the service. Controlled-vocabulary value (ProvisionTypes), enumeration not resolved in this pass.
+      x-ngsi:
+        type: Property
+    endpoint:
+      type: string
+      format: uri
+      description: Endpoint through which the Service Offering can be accessed. Links to an Endpoint entity.
+      x-ngsi:
+        type: Relationship
+    hostedOn:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Resource(s) where the service is hosted and instantiated. Links to one or more VirtualResource or PhysicalResource entities.
+      x-ngsi:
+        type: Relationship
+    serviceScope:
+      type: string
+      description: Plain text describing the service scope.
+      x-ngsi:
+        type: Property
+    legalDocuments:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Legal documents in relation to the service or the customer. Links to one or more LegalDocument entities.
+      x-ngsi:
+        type: Relationship
+    subContractors:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Sub-contractors processing customer data. Links to one or more SubContractor entities.
+      x-ngsi:
+        type: Relationship
+    customerInstructions:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Customer instructions describing customer data guidance. Links to one or more CustomerInstructions entities.
+      x-ngsi:
+        type: Relationship
+    dataPortability:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Data portability documents describing measures. Links to one or more DataPortability entities.
+      x-ngsi:
+        type: Relationship
+    possiblePersonalDataTransfers:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Data transfer documents describing the extent of transfers. Links to one or more DataTransfer entities.
+      x-ngsi:
+        type: Relationship
+    requiredMeasures:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Technical and organizational measures. Links to one or more Measure entities.
+      x-ngsi:
+        type: Relationship
+    cryptographicSecurityStandards:
+      type: array
+      items:
+        type: string
+      description: Cryptographic security standards protecting data. Controlled-vocabulary value (CryptographicSecurityStandards), enumeration not resolved in this pass.
+      x-ngsi:
+        type: Property
+    providerContactInformation:
+      type: string
+      format: uri
+      description: Contact information for reaching the service provider. Links to a ContactInformation entity.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: https://w3id.org/gaia-x/2.1.11#class/ServiceOffering. A digital service available for order. Subclass of GaiaXEntity per the Gaia-X ontology; inherited properties are documented on the GaiaXEntity model and not repeated here.
+  required:
+  - id
+  - type
+  - providedBy
+  - serviceOfferingTermsAndConditions
+  x-version: 0.0.1
+  x-model-tags: GaiaX,Ontology,ServiceOffering
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/gaiax-ontology-v2111/models/ServiceOffering/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/gaiax-ontology-v2111
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

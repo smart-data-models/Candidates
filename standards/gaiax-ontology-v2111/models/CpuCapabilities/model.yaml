@@ -1,0 +1,70 @@
+CpuCapabilities:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - CpuCapabilities
+      description: NGSI-LD Entity type. It must be equal to 'CpuCapabilities'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    pCPU:
+      type: string
+      format: uri
+      description: Hardware capabilities of the physical CPU used by the given flavor. Links to a CPU entity.
+      x-ngsi:
+        type: Relationship
+    vCPUs:
+      type: integer
+      minimum: 1
+      description: Number of virtual CPUs available in the given flavor.
+      x-ngsi:
+        type: Property
+    overProvisioningRatio:
+      type: integer
+      minimum: 1
+      description: Ratio defining CPU overprovisioning; a value of 1 means no overprovisioning, while values >1 indicate physical CPUs shared among multiple virtual CPUs.
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://w3id.org/gaia-x/2.1.11#class/CpuCapabilities. Describes CPU capabilities for a server flavor, encompassing physical and virtual CPU specifications.
+  required:
+  - id
+  - type
+  - pCPU
+  - vCPUs
+  x-version: 0.0.1
+  x-model-tags: GaiaX,Ontology,Compute,ServerFlavor
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/gaiax-ontology-v2111/models/CpuCapabilities/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/gaiax-ontology-v2111
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

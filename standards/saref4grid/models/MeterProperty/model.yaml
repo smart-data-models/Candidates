@@ -1,0 +1,103 @@
+MeterProperty:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - MeterProperty
+      description: NGSI-LD Entity type. It must be equal to 'MeterProperty'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    propertyType:
+      type: string
+      enum:
+      - BillingPeriod
+      - LongPowerFailuresNumber
+      - Manufacturer
+      - Network
+      - Phase
+      - PhaseAngle
+      - PowerLimit
+      - PowerQuality
+      - ProfileStatus
+      - Quadrant
+      - ScreenDisplay
+      - Threshold
+      - TimeThreshold
+      - TransformerRatio
+      - VoltageSagNumber
+      - VoltageSwellNumber
+      description: The specific kind of meter property this instance represents, drawn from the SAREF4GRID controlled vocabulary of named MeterProperty individuals (the 'general' properties of Figure 6 of the specification).
+      x-ngsi:
+        type: Property
+    broaderPropertyType:
+      type: string
+      enum:
+      - BillingPeriod
+      - LongPowerFailuresNumber
+      - Manufacturer
+      - Network
+      - Phase
+      - PhaseAngle
+      - PowerLimit
+      - PowerQuality
+      - ProfileStatus
+      - Quadrant
+      - ScreenDisplay
+      - Threshold
+      - TimeThreshold
+      - TransformerRatio
+      - VoltageSagNumber
+      - VoltageSwellNumber
+      description: Property (skos:broader). When this instance represents a specific, narrower, OBIS-identified property (e.g. 'ActivePowerLimitContract1TariffPeriod1'), this names the general MeterProperty individual it specializes.
+    hasObis:
+      type: string
+      description: '[COSEM/IEC 62056] OBIS code identifying this meter property instance.'
+      x-ngsi:
+        type: Property
+    unitOfMeasure:
+      type: string
+      description: Unit of measure of the property's values, where defined (e.g. om:watt). Notice that some meter properties do not specify a unit of measure.
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4grid/MeterProperty. Class to group those properties related to electric grid meters. Subclass of saref:Property (core SAREF). Same general/specific-via-SKOS pattern as EnergyAndPowerProperty, scoped to meter (device-level, not power-line) properties; these are the properties a GridMeter links to via saref:hasPropertyValue.
+  required:
+  - id
+  - type
+  - propertyType
+  x-version: 0.0.1
+  x-model-tags: SAREF4GRID,SmartGrid,PowerQuality,Metering
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4grid/models/MeterProperty/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4grid
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

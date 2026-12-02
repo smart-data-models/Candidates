@@ -1,0 +1,104 @@
+SeasonProfile:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - SeasonProfile
+      description: NGSI-LD Entity type. It must be equal to 'SeasonProfile'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasSeasonProfileName:
+      type: string
+      description: '[COSEM] User defined name identifying the current season profile.'
+      x-ngsi:
+        type: Property
+    hasSeasonStart:
+      type: string
+      format: date-time
+      description: '[COSEM] Starting time of the season profile. The current season profile is terminated by the starting time of the next season.'
+      x-ngsi:
+        type: Property
+    hasDayProfile:
+      type: string
+      format: uri
+      description: '[COSEM] Day profile for every day of the week of a season.'
+      x-ngsi:
+        type: Relationship
+    hasMondayProfile:
+      type: string
+      format: uri
+      description: Relationship (sub-property of hasDayProfile). It defines the day profile valid each Monday of the season.
+    hasTuesdayProfile:
+      type: string
+      format: uri
+      description: Relationship (sub-property of hasDayProfile). It defines the day profile valid each Tuesday of the season.
+    hasWednesdayProfile:
+      type: string
+      format: uri
+      description: Relationship (sub-property of hasDayProfile). It defines the day profile valid each Wednesday of the season.
+    hasThursdayProfile:
+      type: string
+      format: uri
+      description: Relationship (sub-property of hasDayProfile). It defines the day profile valid each Thursday of the season.
+    hasFridayProfile:
+      type: string
+      format: uri
+      description: Relationship (sub-property of hasDayProfile). It defines the day profile valid each Friday of the season.
+    hasSaturdayProfile:
+      type: string
+      format: uri
+      description: Relationship (sub-property of hasDayProfile). It defines the day profile valid each Saturday of the season.
+    hasSundayProfile:
+      type: string
+      format: uri
+      description: Relationship (sub-property of hasDayProfile). It defines the day profile valid each Sunday of the season.
+  type: object
+  description: https://saref.etsi.org/saref4grid/SeasonProfile. [COSEM] This class represents a season which is defined by its starting date and a specific day profile to be executed.
+  required:
+  - id
+  - type
+  - hasSeasonProfileName
+  - hasSeasonStart
+  - hasMondayProfile
+  - hasTuesdayProfile
+  - hasWednesdayProfile
+  - hasThursdayProfile
+  - hasFridayProfile
+  - hasSaturdayProfile
+  - hasSundayProfile
+  x-version: 0.0.1
+  x-model-tags: SAREF4GRID,SmartGrid,Automation,Tariff,ActivityCalendar
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4grid/models/SeasonProfile/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4grid
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

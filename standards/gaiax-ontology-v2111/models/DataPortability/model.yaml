@@ -1,0 +1,115 @@
+DataPortability:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - DataPortability
+      description: NGSI-LD Entity type. It must be equal to 'DataPortability'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    resource:
+      type: string
+      description: Resource of the service offering concerned by data portability.
+      x-ngsi:
+        type: Property
+    contactInformation:
+      type: string
+      format: uri
+      description: Allows providing a specific provider contact point for data portability. Links to a ContactInformation entity.
+      x-ngsi:
+        type: Relationship
+    means:
+      type: array
+      items:
+        type: string
+      description: Means used to transfer the customer's stored data to another provider.
+      x-ngsi:
+        type: Property
+    documentations:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Documentation(s) explaining how data portability can be done.
+      x-ngsi:
+        type: Property
+    legalDocument:
+      type: string
+      format: uri
+      description: Legal document describing the data portability agreement between the Provider and the Customer. Links to a LegalDocument entity.
+      x-ngsi:
+        type: Relationship
+    deletionMethods:
+      type: array
+      items:
+        type: string
+      description: Methods used to delete the customer's data.
+      x-ngsi:
+        type: Property
+    deletionTimeframe:
+      type: string
+      description: Timeframe within which the customer's data will be deleted.
+      x-ngsi:
+        type: Property
+    formats:
+      type: array
+      items:
+        type: string
+      description: Technical formats for Provider support in importation/exportation processes.
+      x-ngsi:
+        type: Property
+    pricing:
+      type: string
+      format: uri
+      description: Link to the service's pricing page.
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://w3id.org/gaia-x/2.1.11#class/DataPortability. Which resource of the service offering is concerned by this data portability measure. For example, backup files, stored personal data, infrastructure description file (IaaS), etc.
+  required:
+  - id
+  - type
+  - resource
+  - means
+  - documentations
+  - legalDocument
+  - deletionMethods
+  - deletionTimeframe
+  - formats
+  - pricing
+  x-version: 0.0.1
+  x-model-tags: GaiaX,Ontology,DataProduct,DataPortability
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/gaiax-ontology-v2111/models/DataPortability/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/gaiax-ontology-v2111
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

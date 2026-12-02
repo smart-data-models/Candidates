@@ -1,0 +1,59 @@
+Datacenter:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Datacenter
+      description: NGSI-LD Entity type. It must be equal to 'Datacenter'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    aggregationOfResources:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: References the availability zones (at least one must exist) out of which a datacenter is aggregated. Links to one or more AvailabilityZone entities.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: https://w3id.org/gaia-x/2.1.11#class/Datacenter. A datacenter is an aggregation of availability zones. Subclass of PhysicalResource per the Gaia-X ontology; inherited properties are documented on the PhysicalResource model and not repeated here.
+  required:
+  - id
+  - type
+  - aggregationOfResources
+  x-version: 0.0.1
+  x-model-tags: GaiaX,Ontology,Infrastructure
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/gaiax-ontology-v2111/models/Datacenter/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/gaiax-ontology-v2111
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

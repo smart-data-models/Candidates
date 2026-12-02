@@ -1,0 +1,79 @@
+IncentiveTableProfile:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - IncentiveTableProfile
+      description: NGSI-LD Entity type. It must be equal to 'IncentiveTableProfile'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    isChangeable:
+      type: boolean
+      description: A relationship indicating that this element can be changed by its operator. The boolean value indicates whether it is indeed changeable. In the SAREF4ENER extension this property is intended for PowerLimits and IncentiveTable elements, such as the IncentiveTableProfile, IncentiveTableSlot, and the IncentiveTableTier.
+      x-ngsi:
+        type: Property
+    requiresUpdate:
+      type: boolean
+      description: 'The relationship between the incentive table element and the boolean data indicating whether the incentive table requires an update. In the SAREF4ENER extension this property is intended for the following classes: - IncentiveTableProfile - IncentiveTableTier - IncentiveTableSlot'
+      x-ngsi:
+        type: Property
+    hasScopeType:
+      type: string
+      enum:
+      - Committed
+      - Preliminary
+      description: The relationship between the incentive table and the scope type Controlled vocabulary (ScopeType).
+      x-ngsi:
+        type: Property
+    hasPowerPlan:
+      type: string
+      format: uri
+      description: A reference to a power plan indicating the preliminary or committed usage of the energy smart device for a specific period. Relationship to PowerPlan.
+      x-ngsi:
+        type: Relationship
+    hasTier:
+      type: string
+      description: The relationship between the incentive table and the tiers it consists of
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4ener/IncentiveTableProfile. This flexibility profile describes the usage of an incentive table to describe an incentive type in the form of costs (relative or absolute), CO2 emissions or renewable energy percentage that can be associated to power values (expressed as a time-series of power data-points). Subclass of FlexibilityProfile per the SAREF4ENER ontology; inherited properties are documented on the FlexibilityProfile model and not repeated here.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENER,FlexibilityProfile
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4ener/models/IncentiveTableProfile/schema.json
+  x-license-url: https://spdx.org/licenses/BSD-3-Clause.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

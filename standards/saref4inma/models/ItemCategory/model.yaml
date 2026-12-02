@@ -1,0 +1,97 @@
+ItemCategory:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ItemCategory
+      description: NGSI-LD Entity type. It must be equal to 'ItemCategory'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasIdentifier:
+      type: string
+      format: uri
+      description: 'The unique identifier of this item category. Target model: ''ID''.'
+      x-ngsi:
+        type: Relationship
+    hasModelNumber:
+      type: string
+      description: The model number of this item category (at most one); the combination of hasModelNumber and hasVersion should be unique.
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/saref4inma/hasModelNumber
+    hasManufacturer:
+      type: string
+      description: The manufacturer of this item category (at most one).
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/core/hasManufacturer (reused from SAREF core)
+    hasVersion:
+      type: string
+      description: The version number of this item category (at most one).
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/core/hasVersion (reused from SAREF core)
+    hasUpdate:
+      type: string
+      format: uri
+      description: 'Links to the newer revision of this item category, if any. Target model: ''ItemCategory''.'
+      x-ngsi:
+        type: Relationship
+    isCategoryOf:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'The item batches that belong to this item category (inverse of ItemBatch''s belongsToCategory). Target model: ''ItemBatch''.'
+      x-ngsi:
+        type: Relationship
+    isProducedBy:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'The production equipment categories (e.g. welding machines, laser cutting machines) that can produce items of this category. Target model: ''ProductionEquipmentCategory''.'
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: https://saref.etsi.org/saref4inma/ItemCategory . Describes a single type of item in terms of its static properties (e.g. a certain type of sensor). Each ItemCategory can have multiple related ItemBatches, which all contain individual Items whose essential properties are the same, even though small deviations between batches might occur because different batches can use different MaterialBatches and/or ProductionEquipment. An ItemCategory is produced by some ProductionEquipmentCategory.
+  required:
+  - id
+  - type
+  - hasIdentifier
+  x-version: 0.0.1
+  x-model-tags: SAREF4INMA,Manufacturing,Item
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4inma/models/ItemCategory/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4inma
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

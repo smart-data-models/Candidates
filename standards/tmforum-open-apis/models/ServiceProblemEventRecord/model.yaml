@@ -1,0 +1,443 @@
+ServiceProblemEventRecord:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:ServiceProblemEventRecord:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ServiceProblemEventRecord
+      description: NGSI-LD Entity type. It must be equal to 'ServiceProblemEventRecord'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''ServiceProblemEventRecord'' or a sub-class / extension name. When sub-classing, this defines the sub-class Extensible name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF656_ServiceProblemManagement/blob/v5.1.0/TMF656-Service_Problem_Management-v5.1.0.oas.yaml#/components/schemas/Extensible/properties/@type
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF656_ServiceProblemManagement/blob/v5.1.0/TMF656-Service_Problem_Management-v5.1.0.oas.yaml#/components/schemas/Extensible/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF656_ServiceProblemManagement/blob/v5.1.0/TMF656-Service_Problem_Management-v5.1.0.oas.yaml#/components/schemas/Extensible/properties/@schemaLocation
+    href:
+      type: string
+      description: Hyperlink reference
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF656_ServiceProblemManagement/blob/v5.1.0/TMF656-Service_Problem_Management-v5.1.0.oas.yaml#/components/schemas/Addressable/properties/href
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:ServiceProblemEventRecord:<tmfId>. unique identifier
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF656_ServiceProblemManagement/blob/v5.1.0/TMF656-Service_Problem_Management-v5.1.0.oas.yaml#/components/schemas/Addressable/properties/id
+    eventTime:
+      type: string
+      format: date-time
+      description: Time at which the event occurred
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF656_ServiceProblemManagement/blob/v5.1.0/TMF656-Service_Problem_Management-v5.1.0.oas.yaml#/components/schemas/ServiceProblemEventRecord/properties/eventTime
+    eventType:
+      type: string
+      description: 'Type of the recorded event. This is one of the event types of Service Problem. Example: ServiceProblemCreateEvent, ServiceProblemStateChangeEvent'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF656_ServiceProblemManagement/blob/v5.1.0/TMF656-Service_Problem_Management-v5.1.0.oas.yaml#/components/schemas/ServiceProblemEventRecord/properties/eventType
+    recordTime:
+      type: string
+      format: date-time
+      description: Time at which the record was created
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF656_ServiceProblemManagement/blob/v5.1.0/TMF656-Service_Problem_Management-v5.1.0.oas.yaml#/components/schemas/ServiceProblemEventRecord/properties/recordTime
+    serviceProblem:
+      type: string
+      format: uri
+      description: In TMF this is a ServiceProblemRef object; here the NGSI-LD id of the referenced ServiceProblem entity (urn:ngsi-ld:ServiceProblem:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF656_ServiceProblemManagement/blob/v5.1.0/TMF656-Service_Problem_Management-v5.1.0.oas.yaml#/components/schemas/ServiceProblemEventRecord/properties/serviceProblem
+    notification:
+      type: object
+      description: A notification from the possible Events for Service Problem (such as creation, status change, information required, change).
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF656_ServiceProblemManagement/blob/v5.1.0/TMF656-Service_Problem_Management-v5.1.0.oas.yaml#/components/schemas/ServiceProblemEventRecord/properties/notification
+      anyOf:
+      - description: ServiceProblemCreateEvent generic structure
+        allOf:
+        - description: event with common attributes.
+          allOf:
+          - $ref: '#/$defs/Extensible'
+          - href:
+              type: string
+              description: Hyperlink reference
+            id:
+              type: string
+              description: unique identifier
+            correlationId:
+              type: string
+              description: The correlation id for this event.
+            domain:
+              type: string
+              description: The domain of the event.
+            title:
+              type: string
+              description: The title of the event.
+            description:
+              type: string
+              description: An explanation of the event.
+            priority:
+              type: string
+              description: A priority.
+            timeOccurred:
+              type: string
+              format: date-time
+              description: The time the event occurred.
+            source:
+              $ref: '#/$defs/EntityRef'
+            reportingSystem:
+              $ref: '#/$defs/EntityRef'
+            relatedParty:
+              type: array
+              description: Collection of related parties
+              items:
+                $ref: '#/$defs/RelatedPartyRefOrPartyRoleRef'
+            analyticCharacteristic:
+              type: array
+              description: Collection of analytic characteristics
+              items:
+                $ref: '#/$defs/Characteristic'
+            eventId:
+              type: string
+              description: The identifier of the notification.
+            eventTime:
+              type: string
+              format: date-time
+              description: Time of the event occurrence.
+            eventType:
+              type: string
+              description: The type of the notification.
+            event:
+              description: The event linked to the involved resource object
+              type: object
+        - event:
+            type: object
+            description: ServiceProblemCreateEventPayload generic structure
+            properties:
+              serviceProblem:
+                $ref: '#/$defs/ServiceProblem'
+            required:
+            - serviceProblem
+      - description: ServiceProblemInformationRequiredEvent generic structure
+        allOf:
+        - description: event with common attributes.
+          allOf:
+          - $ref: '#/$defs/Extensible'
+          - href:
+              type: string
+              description: Hyperlink reference
+            id:
+              type: string
+              description: unique identifier
+            correlationId:
+              type: string
+              description: The correlation id for this event.
+            domain:
+              type: string
+              description: The domain of the event.
+            title:
+              type: string
+              description: The title of the event.
+            description:
+              type: string
+              description: An explanation of the event.
+            priority:
+              type: string
+              description: A priority.
+            timeOccurred:
+              type: string
+              format: date-time
+              description: The time the event occurred.
+            source:
+              $ref: '#/$defs/EntityRef'
+            reportingSystem:
+              $ref: '#/$defs/EntityRef'
+            relatedParty:
+              type: array
+              description: Collection of related parties
+              items:
+                $ref: '#/$defs/RelatedPartyRefOrPartyRoleRef'
+            analyticCharacteristic:
+              type: array
+              description: Collection of analytic characteristics
+              items:
+                $ref: '#/$defs/Characteristic'
+            eventId:
+              type: string
+              description: The identifier of the notification.
+            eventTime:
+              type: string
+              format: date-time
+              description: Time of the event occurrence.
+            eventType:
+              type: string
+              description: The type of the notification.
+            event:
+              description: The event linked to the involved resource object
+              type: object
+        - event:
+            type: object
+            description: ServiceProblemInformationRequiredEventPayload generic structure
+            properties:
+              serviceProblem:
+                $ref: '#/$defs/ServiceProblemRef'
+              informationRequired:
+                $ref: '#/$defs/InformationRequiredArray'
+            required:
+            - serviceProblem
+            - informationRequired
+      - description: ServiceProblemStateChangeEvent generic structure
+        allOf:
+        - description: event with common attributes.
+          allOf:
+          - $ref: '#/$defs/Extensible'
+          - href:
+              type: string
+              description: Hyperlink reference
+            id:
+              type: string
+              description: unique identifier
+            correlationId:
+              type: string
+              description: The correlation id for this event.
+            domain:
+              type: string
+              description: The domain of the event.
+            title:
+              type: string
+              description: The title of the event.
+            description:
+              type: string
+              description: An explanation of the event.
+            priority:
+              type: string
+              description: A priority.
+            timeOccurred:
+              type: string
+              format: date-time
+              description: The time the event occurred.
+            source:
+              $ref: '#/$defs/EntityRef'
+            reportingSystem:
+              $ref: '#/$defs/EntityRef'
+            relatedParty:
+              type: array
+              description: Collection of related parties
+              items:
+                $ref: '#/$defs/RelatedPartyRefOrPartyRoleRef'
+            analyticCharacteristic:
+              type: array
+              description: Collection of analytic characteristics
+              items:
+                $ref: '#/$defs/Characteristic'
+            eventId:
+              type: string
+              description: The identifier of the notification.
+            eventTime:
+              type: string
+              format: date-time
+              description: Time of the event occurrence.
+            eventType:
+              type: string
+              description: The type of the notification.
+            event:
+              description: The event linked to the involved resource object
+              type: object
+        - event:
+            type: object
+            description: ServiceProblemStateChangeEventPayload generic structure
+            properties:
+              serviceProblem:
+                $ref: '#/$defs/ServiceProblem_EVO'
+            required:
+            - serviceProblem
+      - description: ServiceProblemAttributeValueChangeEvent generic structure
+        allOf:
+        - description: event with common attributes.
+          allOf:
+          - $ref: '#/$defs/Extensible'
+          - href:
+              type: string
+              description: Hyperlink reference
+            id:
+              type: string
+              description: unique identifier
+            correlationId:
+              type: string
+              description: The correlation id for this event.
+            domain:
+              type: string
+              description: The domain of the event.
+            title:
+              type: string
+              description: The title of the event.
+            description:
+              type: string
+              description: An explanation of the event.
+            priority:
+              type: string
+              description: A priority.
+            timeOccurred:
+              type: string
+              format: date-time
+              description: The time the event occurred.
+            source:
+              $ref: '#/$defs/EntityRef'
+            reportingSystem:
+              $ref: '#/$defs/EntityRef'
+            relatedParty:
+              type: array
+              description: Collection of related parties
+              items:
+                $ref: '#/$defs/RelatedPartyRefOrPartyRoleRef'
+            analyticCharacteristic:
+              type: array
+              description: Collection of analytic characteristics
+              items:
+                $ref: '#/$defs/Characteristic'
+            eventId:
+              type: string
+              description: The identifier of the notification.
+            eventTime:
+              type: string
+              format: date-time
+              description: Time of the event occurrence.
+            eventType:
+              type: string
+              description: The type of the notification.
+            event:
+              description: The event linked to the involved resource object
+              type: object
+        - event:
+            type: object
+            description: ServiceProblemAttributeValueChangeEventPayload generic structure
+            properties:
+              serviceProblem:
+                $ref: '#/$defs/ServiceProblem_EVO'
+            required:
+            - serviceProblem
+      - description: ServiceProblemDeleteEvent generic structure
+        allOf:
+        - description: event with common attributes.
+          allOf:
+          - $ref: '#/$defs/Extensible'
+          - href:
+              type: string
+              description: Hyperlink reference
+            id:
+              type: string
+              description: unique identifier
+            correlationId:
+              type: string
+              description: The correlation id for this event.
+            domain:
+              type: string
+              description: The domain of the event.
+            title:
+              type: string
+              description: The title of the event.
+            description:
+              type: string
+              description: An explanation of the event.
+            priority:
+              type: string
+              description: A priority.
+            timeOccurred:
+              type: string
+              format: date-time
+              description: The time the event occurred.
+            source:
+              $ref: '#/$defs/EntityRef'
+            reportingSystem:
+              $ref: '#/$defs/EntityRef'
+            relatedParty:
+              type: array
+              description: Collection of related parties
+              items:
+                $ref: '#/$defs/RelatedPartyRefOrPartyRoleRef'
+            analyticCharacteristic:
+              type: array
+              description: Collection of analytic characteristics
+              items:
+                $ref: '#/$defs/Characteristic'
+            eventId:
+              type: string
+              description: The identifier of the notification.
+            eventTime:
+              type: string
+              format: date-time
+              description: Time of the event occurrence.
+            eventType:
+              type: string
+              description: The type of the notification.
+            event:
+              description: The event linked to the involved resource object
+              type: object
+        - event:
+            type: object
+            description: ServiceProblemDeleteEventPayload generic structure
+            properties:
+              serviceProblem:
+                $ref: '#/$defs/ServiceProblem_EVO'
+            required:
+            - serviceProblem
+  type: object
+  description: ServiceProblemEventRecord is a record of an event (related to a service problem) received from another system. It is a system-generated record that captures events related to a ServiceProblem, such as status changes, updates, acknowledgements, or resolution activities. It is not created directly by API consumers and serves as an audit and traceability mechanism for problem management activities. (TM Forum TMF656 Service Problem Management 5.1.0, OpenAPI component ServiceProblemEventRecord; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - tmfType
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/ServiceProblemEventRecord/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

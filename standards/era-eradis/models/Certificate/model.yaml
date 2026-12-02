@@ -1,0 +1,166 @@
+Certificate:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Certificate
+      description: NGSI-LD Entity type. It must be equal to 'Certificate'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    areaOfOperation:
+      type: string
+      format: uri
+      description: '(33) ‘area of operation’ means a network or networks within one or more Member States where a railway undertaking intends to operate.; Controlled-vocabulary value: IRI of a skos:Concept from the relevant ERA code list (see era-skos), not enumerated here as the source ontology leaves this range open.'
+      x-ngsi:
+        type: Property
+    borderPointStation:
+      type: string
+      format: uri
+      description: Link a certificate to the border station for operations Target type (OperationalPoint/ReferenceBorderPoint) is published under the era-rinf standard.
+      x-ngsi:
+        type: Relationship
+    coversDangerousGoods:
+      type: boolean
+      description: Covers for a `type of operation` involving the freight transport of dangerous goods
+      x-ngsi:
+        type: Property
+    coversHighSpeed:
+      type: boolean
+      description: Covers for `type of operation` of passenger transport services at speeds higher than 250km/h, or speeds considered as such through TEN-T.
+      x-ngsi:
+        type: Property
+    coversOnlyShunting:
+      type: boolean
+      description: Covers for a `type of operation` limited to only shunting operations
+      x-ngsi:
+        type: Property
+    relatedCertificate:
+      type: string
+      description: Identification number of a related Certificate.
+      x-ngsi:
+        type: Property
+    transportationVolumeFreight:
+      type: string
+      description: The transportation volume for freight services.
+      x-ngsi:
+        type: Property
+    transportationVolumePassenger:
+      type: string
+      description: The transportation volume for passenger services.
+      x-ngsi:
+        type: Property
+    vehicleTypeCategory:
+      type: string
+      format: uri
+      description: 'Controlled-vocabulary value: IRI of a skos:Concept from ERA''s ''Vehicle Categories'' SKOS concept scheme (http://data.europa.eu/949/concepts/vehicle-types/Categories), 4 concepts, enumerated below from era-skos.'
+      x-ngsi:
+        type: Property
+      enum:
+      - http://data.europa.eu/949/concepts/vehicle-types/1X
+      - http://data.europa.eu/949/concepts/vehicle-types/3X-4X
+      - http://data.europa.eu/949/concepts/vehicle-types/5X
+      - http://data.europa.eu/949/concepts/vehicle-types/7X
+    vehicleTypeSubCategory:
+      type: string
+      format: uri
+      description: 'Indicates the further classification (but not any family/platform) of vehicles within a vehicle category. Controlled-vocabulary value: IRI of a skos:Concept from ERA''s ''Vehicle Sub Categories'' SKOS concept scheme (http://data.europa.eu/949/concepts/vehicle-types/SubCategories), 26 concepts, enumerated below from era-skos.'
+      x-ngsi:
+        type: Property
+      enum:
+      - http://data.europa.eu/949/concepts/vehicle-types/CarCarrier
+      - http://data.europa.eu/949/concepts/vehicle-types/Coach
+      - http://data.europa.eu/949/concepts/vehicle-types/DrivingCoach
+      - http://data.europa.eu/949/concepts/vehicle-types/DrivingVan
+      - http://data.europa.eu/949/concepts/vehicle-types/EmergencyVehicles
+      - http://data.europa.eu/949/concepts/vehicle-types/EnvrionmentVehicles
+      - http://data.europa.eu/949/concepts/vehicle-types/FixedRakeOfCoaches
+      - http://data.europa.eu/949/concepts/vehicle-types/FreightTrainset
+      - http://data.europa.eu/949/concepts/vehicle-types/FreightWagon
+      - http://data.europa.eu/949/concepts/vehicle-types/FreightWagonsRake
+      - http://data.europa.eu/949/concepts/vehicle-types/HauledSpecialVehicle
+      - http://data.europa.eu/949/concepts/vehicle-types/InfraInspectionVehicles
+      - http://data.europa.eu/949/concepts/vehicle-types/Locomotive
+      - http://data.europa.eu/949/concepts/vehicle-types/OnTrackMachines
+      - http://data.europa.eu/949/concepts/vehicle-types/OtherHauledPassenger
+      - http://data.europa.eu/949/concepts/vehicle-types/OtherTractionVehicles
+      - http://data.europa.eu/949/concepts/vehicle-types/PassengerTrainset
+      - http://data.europa.eu/949/concepts/vehicle-types/PersonnelCarriage
+      - http://data.europa.eu/949/concepts/vehicle-types/PowerUnit
+      - http://data.europa.eu/949/concepts/vehicle-types/Railcar
+      - http://data.europa.eu/949/concepts/vehicle-types/RoadRailVehicles
+      - http://data.europa.eu/949/concepts/vehicle-types/SelfPropelledSpecialVehicle
+      - http://data.europa.eu/949/concepts/vehicle-types/SeparateRailBogies
+      - http://data.europa.eu/949/concepts/vehicle-types/Shunter
+      - http://data.europa.eu/949/concepts/vehicle-types/TramTrain
+      - http://data.europa.eu/949/concepts/vehicle-types/Van
+    permissionStatus:
+      type: string
+      format: uri
+      description: 'the status of the Permission, from a controlled Vocabulary, expressing how it evolves from being drafted to being valid and eventually possibly revoked/withdrawn. Controlled-vocabulary value: IRI of a skos:Concept from the relevant ERA code list (see era-skos), not enumerated here as the source ontology leaves this range open.'
+      x-ngsi:
+        type: Property
+    permits:
+      type: string
+      format: uri
+      description: 'the process, activity, role or other scope which the Permission allows to the Requesting Body to execute or hold Controlled-vocabulary value: IRI of a skos:Concept from the relevant ERA code list (see era-skos), not enumerated here as the source ontology leaves this range open.'
+      x-ngsi:
+        type: Property
+    requestedIn:
+      type: string
+      format: uri
+      description: aiming to be enabled to act as covered by the Permission and its conditions, by issuing Target type (Request) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+    submittedIn:
+      type: string
+      format: uri
+      description: The submission of a permission or evidence to a case Target type (Case) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+    valid:
+      type: string
+      format: uri
+      description: valid during a certain time Target type (Interval) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'Certificate (era:Certificate''s own definition, verbatim, in the source ontology): Base class for those Certificates in the ERADIS register, which allow a IOD/SD described process. Inherits attributes from era:Permission (inlined here rather than via schema $ref, per this repo''s convention).'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: ERA,ERADIS,Railway,Certification,Compliance
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/era-eradis/models/Certificate/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/era-eradis
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,135 @@
+ContactLineSystem:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ContactLineSystem
+      description: NGSI-LD Entity type. It must be equal to 'ContactLineSystem'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    conditionalRegenerativeBrake:
+      type: string
+      format: uri
+      description: 'Indication whether regenerative braking is permitted, not permitted, or permitted under specific conditions. (RINF register parameter index: 1.1.1.2.2.4) Controlled-vocabulary value: IRI of a skos:Concept from ERA''s ''Regenerative Braking'' SKOS concept scheme (http://data.europa.eu/949/concepts/regenerative-braking/RegenerativeBraking), 5 concepts, enumerated below from era-skos.'
+      x-ngsi:
+        type: Property
+      enum:
+      - http://data.europa.eu/949/concepts/regenerative-braking/10
+      - http://data.europa.eu/949/concepts/regenerative-braking/20
+      - http://data.europa.eu/949/concepts/regenerative-braking/30
+      - http://data.europa.eu/949/concepts/regenerative-braking/40
+      - http://data.europa.eu/949/concepts/regenerative-braking/50
+    conditionsAppliedRegenerativeBraking:
+      type: string
+      format: uri
+      description: 'Name and/or reference of the document specifying the conditions applying in regards to regenerative braking. (RINF register parameter index: 1.1.1.2.2.4.1)'
+      x-ngsi:
+        type: Relationship
+    contactLineSystemType:
+      type: string
+      format: uri
+      description: 'Indication of the type of the contact line system. (RINF register parameter index: 1.1.1.2.2.1.1) Controlled-vocabulary value: IRI of a skos:Concept from ERA''s ''Contact Line Systems'' SKOS concept scheme (http://data.europa.eu/949/concepts/contact-line-systems/ContactLineSystems), 4 concepts, enumerated below from era-skos.'
+      x-ngsi:
+        type: Property
+      enum:
+      - http://data.europa.eu/949/concepts/contact-line-systems/10
+      - http://data.europa.eu/949/concepts/contact-line-systems/20
+      - http://data.europa.eu/949/concepts/contact-line-systems/30
+      - http://data.europa.eu/949/concepts/contact-line-systems/40
+    currentLimitationRequired:
+      type: boolean
+      description: 'Indication of whether an on board current or power limitation function on vehicles is required. (RINF register parameter index: 1.1.1.2.5.1)'
+      x-ngsi:
+        type: Property
+    energySupplySystem:
+      type: string
+      format: uri
+      description: 'Indication of the traction supply system (nominal voltage and frequency). (RINF register parameter index: 1.1.1.2.2.1.2) Controlled-vocabulary value: IRI of a skos:Concept from ERA''s ''Energy Supply Systems'' SKOS concept scheme (http://data.europa.eu/949/concepts/energy-supply-systems/EnergySupplySystems), 19 concepts, enumerated below from era-skos.'
+      x-ngsi:
+        type: Property
+      enum:
+      - http://data.europa.eu/949/concepts/energy-supply-systems/AC10
+      - http://data.europa.eu/949/concepts/energy-supply-systems/AC20
+      - http://data.europa.eu/949/concepts/energy-supply-systems/DC30
+      - http://data.europa.eu/949/concepts/energy-supply-systems/DC40
+      - http://data.europa.eu/949/concepts/energy-supply-systems/DC60
+      - http://data.europa.eu/949/concepts/energy-supply-systems/DC70
+      - http://data.europa.eu/949/concepts/energy-supply-systems/DC80
+      - http://data.europa.eu/949/concepts/energy-supply-systems/DC90
+      - http://data.europa.eu/949/concepts/energy-supply-systems/eratv/1-2kv
+      - http://data.europa.eu/949/concepts/energy-supply-systems/eratv/1000V-ac-16-2-3hz
+      - http://data.europa.eu/949/concepts/energy-supply-systems/eratv/1000v-ac-50hz
+      - http://data.europa.eu/949/concepts/energy-supply-systems/eratv/1500v-ac-50hz
+      - http://data.europa.eu/949/concepts/energy-supply-systems/eratv/3x400v-50hz
+      - http://data.europa.eu/949/concepts/energy-supply-systems/eratv/autonomous
+      - http://data.europa.eu/949/concepts/energy-supply-systems/eratv/dc-1-5kv-specific-case-fr
+      - http://data.europa.eu/949/concepts/energy-supply-systems/eratv/hybrid
+      - http://data.europa.eu/949/concepts/energy-supply-systems/eratv/none-for-hauled-passenger-vehicles-and-special-vehicles
+      - http://data.europa.eu/949/concepts/energy-supply-systems/eratv/notFitted
+      - http://data.europa.eu/949/concepts/energy-supply-systems/eratv/three-phase
+    maxCurrentStandstillPantograph:
+      type: number
+      description: 'Indication of the maximum allowable train current at standstill expressed in amperes. (RINF register parameter index: 1.1.1.2.2.3, 1.2.2.0.6.1)'
+      x-ngsi:
+        type: Property
+    maxTrainCurrent:
+      type: integer
+      description: 'Indication of the maximum allowable train current expressed in amperes. (RINF register parameter index: 1.1.1.2.2.2)'
+      x-ngsi:
+        type: Property
+    maximumContactWireHeight:
+      type: number
+      description: 'Indication of the maximum contact wire height expressed in metres. (RINF register parameter index: 1.1.1.2.2.5)'
+      x-ngsi:
+        type: Property
+    minimumContactWireHeight:
+      type: number
+      description: 'Indication of the minimum contact wire height expressed in metres. (RINF register parameter index: 1.1.1.2.2.6)'
+      x-ngsi:
+        type: Property
+    umax2:
+      type: integer
+      description: 'Highest non-permanent voltage (Umax2) for France on lines not compliant with values defined in the EN50163:2004+A1:2007+A2:2020+A3:2022 (RINF register parameter index: 1.1.1.2.2.1.3)'
+      x-ngsi:
+        type: Property
+  type: object
+  description: 'Contact Line System (era:ContactLineSystem''s own definition, verbatim, in the source ontology): System that is used to transmit electrical energy to road or rail vehicles.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: ERA,RINF,Railway,Infrastructure
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/era-rinf/models/ContactLineSystem/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/era-rinf
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

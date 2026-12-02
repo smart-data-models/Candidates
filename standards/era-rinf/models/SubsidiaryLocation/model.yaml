@@ -1,0 +1,122 @@
+SubsidiaryLocation:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - SubsidiaryLocation
+      description: NGSI-LD Entity type. It must be equal to 'SubsidiaryLocation'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    allocationCompany:
+      type: string
+      format: uri
+      description: The organisation in charge to allocate the code for the subsidiary location.
+      x-ngsi:
+        type: Relationship
+    linkedToPrimaryLocation:
+      type: string
+      format: uri
+      description: Relates a subsidiary location with a primary location.
+      x-ngsi:
+        type: Relationship
+    subsidiaryLocationCode:
+      type: string
+      description: The numeric code for the subsidiary location
+      x-ngsi:
+        type: Property
+    subsidiaryLocationName:
+      type: string
+      description: The common name given to the subsidiary location
+      x-ngsi:
+        type: Property
+    subsidiaryLocationType:
+      type: string
+      format: uri
+      description: 'Indicates the subsidiary location type that belongs to a taxonomy. Controlled-vocabulary value: IRI of a skos:Concept from ERA''s ''Subsidiary location types'' SKOS concept scheme (http://data.europa.eu/949/concepts/subsidiary-location-types/SubsidiaryLocationTypes), 37 concepts, enumerated below from era-skos.'
+      x-ngsi:
+        type: Property
+      enum:
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/00
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/04
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/05
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/06
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/07
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/09
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/25
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/28
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/29
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/36
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/37
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/39
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/40
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/41
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/42
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/43
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/45
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/46
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/47
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/48
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/50
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/51
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/52
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/54
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/56
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/57
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/58
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/59
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/60
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/61
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/70
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/71
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/72
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/74
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/75
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/76
+      - http://data.europa.eu/949/concepts/subsidiary-location-types/99
+    validity:
+      type: string
+      format: uri
+      description: Relates a feature with a temporal feature to indicate a validity period. Target type (TemporalFeature) is not published as its own SDM model in this RINF pass.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'Subsidiary location (era:SubsidiaryLocation''s own definition, verbatim, in the source ontology): Subsidiary location must be linked to a Primary Location and specifies in more detailed way part, attributes, or usage of Primary location. It may be also a non-rail point or a rail point that is not managed by an Infrastructure Manager (IM). It may be defined by entity having company code according to their needs. The Subsidiary location is optional and dependent upon business needs. Inherits attributes from era:Feature (inlined here rather than via schema $ref, per this repo''s convention).'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: ERA,RINF,Railway,Infrastructure
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/era-rinf/models/SubsidiaryLocation/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/era-rinf
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

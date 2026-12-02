@@ -1,0 +1,68 @@
+Agent:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Agent
+      description: NGSI-LD Entity type. It must be equal to 'Agent'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    provides:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: The PublicService entities this agent provides, directly or by outsourcing; the Agent that provides the service is the one ultimately responsible for its provision.
+      x-ngsi:
+        type: Relationship
+        model: http://purl.org/vocab/cpsv#provides
+    uses:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: The PublicService entities this agent uses, playing the role of user (providing the input and receiving the output without a direct role in providing the service) -- typically an individual citizen or an outside organisation.
+      x-ngsi:
+        type: Relationship
+        model: http://purl.org/vocab/cpsv#uses
+  type: object
+  description: https://saref.etsi.org/saref4city/Agent. An agent making an action in the context of a city; an agent could be a person, software, organization, etc. Subclass of foaf:Agent (http://xmlns.com/foaf/0.1/Agent), restricted so that cpsv:provides and cpsv:uses can only point to s4city:PublicService instances. A s4city:PublicAdministration (which is itself a subclass of org:Organization, not of Agent) is typically also typed as an Agent in instance data when it needs to provide or use public services, per the normative ETSI TS 103 410-4 worked example.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4CITY,SmartCity,Agent,PublicService
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4city/models/Agent/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4city
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

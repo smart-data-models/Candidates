@@ -1,0 +1,68 @@
+DemandDrivenProfile:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - DemandDrivenProfile
+      description: NGSI-LD Entity type. It must be equal to 'DemandDrivenProfile'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasDemandRate:
+      type: string
+      format: uri
+      description: The present demand rate that needs to be satisfied by the system Relationship to NumberRange.
+      x-ngsi:
+        type: Relationship
+    hasDemandRateForecast:
+      type: string
+      format: uri
+      description: This property relates a Demand Driven Profile to a TimeSeries object that indicates a forecast of the average demand rate. Relationship to TimeSeries.
+      x-ngsi:
+        type: Relationship
+    isActuatedBy:
+      type: string
+      format: uri
+      description: A reference to an (external) actuator that can potentially activate this profile or where the instruction originates from. References an external/core-SAREF concept (Actuator) not itself translated in this candidate.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: https://saref.etsi.org/saref4ener/DemandDrivenProfile. The Flexibility Profile following the Demand Driven strategy. Subclass of FlexibilityProfile per the SAREF4ENER ontology; inherited properties are documented on the FlexibilityProfile model and not repeated here.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENER,FlexibilityProfile
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4ener/models/DemandDrivenProfile/schema.json
+  x-license-url: https://spdx.org/licenses/BSD-3-Clause.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

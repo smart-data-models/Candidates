@@ -1,0 +1,61 @@
+NetworkInterface:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - NetworkInterface
+      description: NGSI-LD Entity type. It must be equal to 'NetworkInterface'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasMACAddress:
+      type: string
+      description: '[COSEM] Holds the MAC address.'
+      x-ngsi:
+        type: Property
+    hasObis:
+      type: string
+      description: '[COSEM/IEC 62056] OBIS code uniquely identifying this network interface COSEM object.'
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4grid/NetworkInterface. [COSEM] This class holds the MAC address of the physical device (or, more generally, of a device or software). There shall be an instance of this class for each network interface of the physical device.
+  required:
+  - id
+  - type
+  - hasMACAddress
+  x-version: 0.0.1
+  x-model-tags: SAREF4GRID,SmartGrid,SmartMeter,DeviceManagement
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4grid/models/NetworkInterface/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4grid
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

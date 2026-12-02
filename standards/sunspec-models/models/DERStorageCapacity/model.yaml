@@ -1,0 +1,102 @@
+DERStorageCapacity:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:DERStorageCapacity:<Mn>-<SN> (manufacturer and serial number of the device).'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - DERStorageCapacity
+      description: NGSI-LD Entity type. It must be equal to 'DERStorageCapacity'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    refCommon:
+      type: string
+      format: uri
+      description: 'The `common` entity (SunSpec model 1: manufacturer, model, serial number) of the device that exposes this SunSpec model. Not a SunSpec point (Smart Data Models addition): in SunSpec all models of a device are read from the same Modbus map, whose first model is always model 1.'
+      x-ngsi:
+        type: Relationship
+        model: https://schema.org/URL
+    dateObserved:
+      type: string
+      format: date-time
+      description: 'Date and time when the values of this SunSpec model were read from the device. Not a SunSpec point (Smart Data Models addition): SunSpec models carry no timestamp.'
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    WHRtg:
+      type: number
+      description: Energy Rating. Energy rating of the DER storage. SunSpec type uint16 with scale factor WH_SF; the value is given already scaled (register value x 10^WH_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_713.json#WHRtg
+        units: WH
+    WHAvail:
+      type: number
+      description: Energy Available. Energy available of the DER storage (WHAvail = WHRtg * SoC * SoH). SunSpec type uint16 with scale factor WH_SF; the value is given already scaled (register value x 10^WH_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_713.json#WHAvail
+        units: WH
+    SoC:
+      type: number
+      description: 'State of Charge. State of charge of the DER storage. SOC shall be fixed to 0% for DER without storage capabilities. SunSpec type uint16 with scale factor Pct_SF; the value is given already scaled (register value x 10^Pct_SF). Standards: IEEE 1547-2018.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_713.json#SoC
+        units: Pct
+    SoH:
+      type: number
+      description: State of Health. State of health of the DER storage. SunSpec type uint16 with scale factor Pct_SF; the value is given already scaled (register value x 10^Pct_SF).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_713.json#SoH
+        units: Pct
+    Sta:
+      type: string
+      enum:
+      - OK
+      - WARNING
+      - ERROR
+      description: Status. Storage status. Values are the SunSpec symbol names (OK=0, WARNING=1, ERROR=2). SunSpec type enum16.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_713.json#Sta
+  type: object
+  description: DER Storage Capacity. DER storage capacity. SunSpec Information Model 713 (DERStorageCapacity), sunspec/models v2026-04-20. Point names kept verbatim; values are given already scaled, so the scale-factor (*_SF), padding and model framing (ID, L) points are left out.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SunSpec,DER,Solar,PV,Inverter,Modbus,IEEE1547
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/sunspec-models/models/DERStorageCapacity/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

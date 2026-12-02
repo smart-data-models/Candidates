@@ -1,0 +1,120 @@
+Labeling:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity. Built as urn:ngsi-ld:<type>:<battery passport id>, the same suffix for every aspect of one passport.
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Labeling
+      description: NGSI-LD Entity type. It must be equal to 'Labeling'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    refGeneralProductInformation:
+      type: string
+      format: uri
+      description: Not a Battery Pass term (Smart Data Models addition). Reference to the GeneralProductInformation entity of the same battery passport, which carries the product and passport identifiers. The Battery Pass aspects themselves have no shared identifier field; in the source they are tied together by the passport that contains them.
+      x-ngsi:
+        type: Relationship
+    declarationOfConformity:
+      type: string
+      format: uri
+      description: |-
+        A battery passport must include the EU declaration of conformity.
+
+        The regulation specifies the following requirements regarding the EU declaration of conformity (see BattReg Annex XIII (1r) and BattReg Article 18 (2)):
+
+        - The EU declaration of conformity has the model structure set out in Annex IX.
+        - The EU declaration of conformity must contain the elements specified in the relevant modules set out in Annex VIII.
+        - The EU declaration of conformity must be kept up to date.
+        - It is translated into the language or languages required by the Member State in which the battery is placed or made available on the market or put into service.
+        - It must be drawn up in electronic format and, where requested, it must be provided in paper format.
+
+        DIN DKE Spec chapter reference: 6.2.7
+      x-ngsi:
+        type: Property
+        model: urn:samm:io.BatteryPass.Labels:1.2.0#declarationOfConformity
+    resultOfTestReport:
+      type: string
+      format: uri
+      description: |-
+        URL to a document that includes results of tests reports proving compliance in the market conformity assessment procedure with the requirements as per the technical documentation (Art. 7-10, Art. 12-14 and due diligence policies ).
+
+        DIN DKE Spec chapter reference 6.2.8
+      x-ngsi:
+        type: Property
+        model: urn:samm:io.BatteryPass.Labels:1.2.0#resultOfTestReport
+    labels:
+      description: "'Separate collection' or 'WEEE label' indicating that a product should not be discarded as unsorted waste but must be sent to separate collection facilities for recovery and recycling. To be printed on the physical label and displayed via the battery passport, suggested to be translated also to text to ensure machine readability.\n\nDIN DKE Spec chapter reference: \n\n6.2.2 Separate collection\n6.2.3 Material symbol for Cadmium and Lead\n6.2.4 Carbon Footprint perfromance class\n6.2.5 Extinguishing agent"
+      x-ngsi:
+        type: Property
+        model: urn:samm:io.BatteryPass.Labels:1.2.0#labels
+      type: array
+      items:
+        description: Entity for the definition required battery labeling
+        type: object
+        properties:
+          labelingSymbol:
+            type: string
+            format: uri
+            description: The path of a resource.
+          labelingMeaning:
+            type: object
+            description: Explanation of the meaning of all symbols and labels (including separate collection; cadmium and lead; and carbon footprint and carbon footprint performance class symbols; and symbols and labels printed on batteries or their accompanying documents but not accessible via the battery passport).
+          labelingSubject:
+            type: string
+            enum:
+            - SeparateCollection
+            - HazardousMaterial
+            - CarbonFootPrint
+            - ExtinguishingAgent
+            description: Short name of required labeling subjects
+        required:
+        - labelingSymbol
+        - labelingMeaning
+        - labelingSubject
+  type: object
+  description: |-
+    Data model for battery labels and conformity
+
+    Copyright 2024 Circulor (for and on behalf of the Battery Pass Consortium). This work is li-censed under a Creative Commons License Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Readers may reproduce material for their own publications, as long as it is not sold com-mercially and is given appropriate attribution. (Battery Pass Data Model aspect urn:samm:io.BatteryPass.Labels:1.2.0#Labeling. Structure from the SAMM-generated JSON Schema; property names, descriptions and units from the current .ttl source, with names kept verbatim, including their original spelling.)
+  required:
+  - id
+  - type
+  - declarationOfConformity
+  - resultOfTestReport
+  - labels
+  - refGeneralProductInformation
+  x-version: 0.0.1
+  x-model-tags: BatteryPass,BatteryPassport,DigitalProductPassport,EUBatteryRegulation,SAMM,DIN-DKE-SPEC-99100
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/battery-pass-data-model/models/Labeling/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

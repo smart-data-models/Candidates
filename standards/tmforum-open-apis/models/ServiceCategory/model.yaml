@@ -1,0 +1,157 @@
+ServiceCategory:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:ServiceCategory:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ServiceCategory
+      description: NGSI-LD Entity type. It must be equal to 'ServiceCategory'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:ServiceCategory:<tmfId>. Unique identifier of the category
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCategory/properties/id
+    href:
+      type: string
+      description: Reference of the category
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCategory/properties/href
+    description:
+      type: string
+      description: Description of the category
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCategory/properties/description
+    isRoot:
+      type: boolean
+      description: If true, this Boolean indicates that the category is a root of categories
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCategory/properties/isRoot
+    lastUpdate:
+      type: string
+      format: date-time
+      description: Date and time of the last update
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCategory/properties/lastUpdate
+    lifecycleStatus:
+      type: string
+      description: Used to indicate the current lifecycle status
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCategory/properties/lifecycleStatus
+    name:
+      type: string
+      description: Name of the category
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCategory/properties/name
+    parentId:
+      type: string
+      description: Unique identifier of the parent category
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCategory/properties/parentId
+    version:
+      type: string
+      description: ServiceCategory version
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCategory/properties/version
+    category:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: List of child categories in the tree for in this category. In TMF this is an array of ServiceCategoryRef objects; here the NGSI-LD ids of the referenced ServiceCategory entities (urn:ngsi-ld:ServiceCategory:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCategory/properties/category
+    serviceCandidate:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: List of service candidates associated with this category. In TMF this is an array of ServiceCandidateRef objects; here the NGSI-LD ids of the referenced ServiceCandidate entities (urn:ngsi-ld:ServiceCandidate:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCategory/properties/serviceCandidate
+    validFor:
+      type: object
+      description: The period for which the category is valid
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCategory/properties/validFor
+      properties:
+        endDateTime:
+          type: string
+          format: date-time
+          description: End of the time period, using IETC-RFC-3339 format
+        startDateTime:
+          type: string
+          format: date-time
+          description: Start of the time period, using IETC-RFC-3339 format. If you define a start, you must also define an end
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCategory/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      format: uri
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCategory/properties/@schemaLocation
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''ServiceCategory'' or a sub-class / extension name. When sub-classing, this defines the sub-class entity name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCategory/properties/@type
+  type: object
+  description: The (service) category resource is used to group service candidates in logical containers. Categories can contain other categories. (TM Forum TMF633 Service Catalog Management 4.0.0, Swagger definition ServiceCategory; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/ServiceCategory/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

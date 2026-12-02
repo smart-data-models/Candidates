@@ -1,0 +1,105 @@
+PublicService:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - PublicService
+      description: NGSI-LD Entity type. It must be equal to 'PublicService'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: Description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    identifier:
+      type: string
+      description: A unique code assigned to the service to enable identification across systems (edintserpub:identifier), e.g. 'SP-URB-001'.
+      x-ngsi:
+        type: Property
+    availability:
+      type: string
+      description: The current or declared availability of the public service (edintserpub:availability), e.g. channels and periods when it can be accessed. The source ontology does not constrain this to a structured format.
+      x-ngsi:
+        type: Property
+    typePublicService:
+      type: string
+      format: uri
+      description: The category of public service, from the PublicServicesType controlled vocabulary (edintserpub:typePublicService, subproperty of DCAT-AP/CPSV's data.europa.eu/m8g/isClassifiedBy). Kept as a Relationship to the concept URI rather than an enum -- the source's own KOS scheme has ~48 concepts, similar in scale to edint-infraestructura's InfrastructureType.
+      x-ngsi:
+        type: Relationship
+    hasAdministrativeProcedure:
+      type: string
+      format: uri
+      description: The AdministrativeProcedure through which this service is managed, processed, or resolved (edintserpub:hasAdministrativeProcedure).
+      x-ngsi:
+        type: Relationship
+    hasCompetentAuthority:
+      type: string
+      format: uri
+      description: The public organization ultimately responsible for managing and providing the service (edintserpub:hasCompetentAuthority, reusing the EU Core Public Service Vocabulary's cv:PublicOrganisation concept per its definition). Not formally declared with an rdfs:domain in the source ontology, but used on PublicService in the source's own real example data.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'A municipal public service offered by a public administration or by an entity on its behalf (edintserpub:PublicService). NOTE: the source ontology''s own generated ontology.ttl has two tooling artifacts affecting this class: its own class IRI is malformed (declared under ''http://www.semanticweb.org/owl/owlapi/turtle#'' instead of this ontology''s real servicios-publicos# namespace), and it is declared rdfs:subClassOf itself (a tautology). Both ignored here; this entity uses the real servicios-publicos# IRI confirmed by the property domains and the source''s own real example data.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: EDINT,SmartCities
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/edint-servicios-publicos/models/PublicService/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

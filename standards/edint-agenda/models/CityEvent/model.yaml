@@ -1,0 +1,213 @@
+CityEvent:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - CityEvent
+      description: NGSI-LD Entity type. It must be equal to 'CityEvent'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: Description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    identifier:
+      type: string
+      description: A human-readable code identifying the event in the source data (dct:identifier), e.g. '50280843'.
+      x-ngsi:
+        type: Property
+    startDate:
+      type: string
+      format: date-time
+      description: The date and time the event starts (schema:startDate). Inherited from Event.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    endDate:
+      type: string
+      format: date-time
+      description: The date and time the event ends (schema:endDate). Inherited from Event.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    address:
+      type: object
+      description: The mailing address of the event venue.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/address
+      properties:
+        streetAddress:
+          type: string
+          description: ''
+          x-ngsi:
+            type: Property
+            model: https://schema.org/streetAddress.
+        addressLocality:
+          type: string
+          description: ''
+          x-ngsi:
+            type: Property
+            model: https://schema.org/addressLocality.
+        postalCode:
+          type: string
+          description: ''
+          x-ngsi:
+            type: Property
+            model: https://schema.org/postalCode.
+        addressRegion:
+          type: string
+          description: ''
+          x-ngsi:
+            type: Property
+            model: https://schema.org/addressRegion.
+        addressCountry:
+          type: string
+          description: ''
+          x-ngsi:
+            type: Property
+            model: https://schema.org/addressCountry.
+    isAccessibleForFree:
+      type: boolean
+      description: Whether attending the event is free of charge. Not formally declared as a property in this ontology's own ontology.ttl, but used in the source's own real example data (reusing the genuine schema.org term directly); included per that real usage.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/isAccessibleForFree
+    eventStatus:
+      type: string
+      enum:
+      - Scheduled
+      - Cancelled
+      - Postponed
+      - Rescheduled
+      description: 'Current status of the event, from the EventStatus controlled vocabulary. NOTE: this ontology''s own ontology.ttl formally declares an ''eventStatus'' property under its own agenda# namespace, but the source''s own real example data instead uses the genuine schema.org ''eventStatus'' term directly. Modeled here under schema:eventStatus, per the real, demonstrated usage; see standard-metadata.yaml.'
+      x-ngsi:
+        type: Property
+        model: https://schema.org/eventStatus
+    attendanceMode:
+      type: string
+      enum:
+      - InPerson
+      - Online
+      - Mixed
+      description: Attendance mode -- in person, online, or mixed -- from the AttendanceMode controlled vocabulary (edintagenda:attendanceMode).
+      x-ngsi:
+        type: Property
+    eventType:
+      type: string
+      enum:
+      - Cultural
+      - Sports
+      - Social
+      - Concierto
+      - Ferias
+      - Exposicion
+      - ActividadesDeportivas
+      - ArtesEscenicasSocial
+      description: Type of event, from the EventType controlled vocabulary (edintagenda:eventType). Includes both the 3 top-level categories (Cultural, Sports, Social) and 5 narrower concepts (e.g. Concierto/Concert, a narrower term under Cultural) -- the source's own KOS scheme mixes both levels without excluding the broader ones from direct use, and the real example data instantiates a narrower concept (Ferias) directly.
+      x-ngsi:
+        type: Property
+    schedule:
+      type: string
+      description: The schedule of the event specifying the hours each day (edintagenda:schedule). The source ontology does not constrain this to a structured format; the real example uses a comma-separated day-of-week abbreviation list.
+      x-ngsi:
+        type: Property
+    documentation:
+      type: string
+      format: uri
+      description: A document with more information about the event (edintagenda:documentation).
+      x-ngsi:
+        type: Relationship
+        model: https://schema.org/DigitalDocument
+    takesPlaceIn:
+      type: string
+      format: uri
+      description: The venue (edint-infraestructura's Facility) where the event takes place (edintagenda:takesPlaceIn).
+      x-ngsi:
+        type: Relationship
+    organizedBy:
+      type: string
+      format: uri
+      description: The Organization that manages the event (edintagenda:organizedBy).
+      x-ngsi:
+        type: Relationship
+    isHeldIn:
+      type: string
+      format: uri
+      description: The administrative entity (e.g. Barrio, Distrito, Municipio) where the event is held (edintagenda:isHeldIn). These territorial classes are external and not modeled by this candidate family; kept as an opaque Relationship.
+      x-ngsi:
+        type: Relationship
+    interior:
+      type: boolean
+      description: Whether the event takes place in an enclosed location (edintagenda:interior).
+      x-ngsi:
+        type: Property
+    price:
+      type: string
+      description: The price of the event (edintagenda:price). The source ontology does not constrain this to a structured currency format.
+      x-ngsi:
+        type: Property
+  type: object
+  description: An event that will take place in a city, e.g. a cultural, sports or social activity published in a municipal public agenda (edintagenda:CityEvent, subclass of geosparql:Feature and schema:Event).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: EDINT,SmartCities
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/edint-agenda/models/CityEvent/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

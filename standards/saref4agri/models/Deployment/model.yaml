@@ -1,0 +1,79 @@
+Deployment:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Deployment
+      description: NGSI-LD Entity type. It must be equal to 'Deployment'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    deployedOnPlatform:
+      type: string
+      format: uri
+      description: 'ssn:deployedOnPlatform some sosa:Platform (inverse: ssn:inDeployment). The relation between a deployment and the Platform in which it is deployed.'
+      x-ngsi:
+        type: Relationship
+    deployedSystem:
+      type: string
+      format: uri
+      description: 'ssn:deployedSystem some ssn:System (inverse: ssn:hasDeployment). The relation between a deployment and the system deployed (e.g. a WateringSystem or WeatherStation).'
+      x-ngsi:
+        type: Relationship
+    deploymentPeriodStart:
+      type: string
+      format: date-time
+      description: s4agri:hasDeploymentPeriod some time:Interval, time:hasBeginning. The start of the time span during which the system is deployed.
+      x-ngsi:
+        type: Property
+    deploymentPeriodEnd:
+      type: string
+      format: date-time
+      description: s4agri:hasDeploymentPeriod some time:Interval, time:hasEnd. The end of the time span during which the system is deployed.
+      x-ngsi:
+        type: Property
+    location:
+      type: object
+      description: s4agri:isDeployedAtSpace some geo:SpatialObject. The spatial area in which the system is deployed.
+      x-ngsi:
+        type: GeoProperty
+  type: object
+  description: https://saref.etsi.org/saref4agri/Deployment. The scenario, including temporal and spatial information, in which the systems and devices are installed. Subclass of ssn:Deployment (W3C SSN, not modeled here). Represents a specific installation of a given agricultural system (e.g. a smart irrigation system) on a sosa:Platform for a given time period and at a given geographical location. See the ex:ArvalisDeployment20162017Land07 example in ETSI TS 103 410-6 clause 4.3.2, Figure 9.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4AGRI,Agriculture,SmartIrrigation,Deployment
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4agri/models/Deployment/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4agri
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

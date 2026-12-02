@@ -1,0 +1,279 @@
+ThresholdJob:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:ThresholdJob:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ThresholdJob
+      description: NGSI-LD Entity type. It must be equal to 'ThresholdJob'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''ThresholdJob'' or a sub-class / extension name. When sub-classing, this defines the sub-class Extensible name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF649_PerformanceThresholding/blob/v5.0.0/TMF649-Performance_Thresholding-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@type
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF649_PerformanceThresholding/blob/v5.0.0/TMF649-Performance_Thresholding-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF649_PerformanceThresholding/blob/v5.0.0/TMF649-Performance_Thresholding-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@schemaLocation
+    href:
+      type: string
+      description: Hyperlink reference
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF649_PerformanceThresholding/blob/v5.0.0/TMF649-Performance_Thresholding-v5.0.0.oas.yaml#/components/schemas/Addressable/properties/href
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:ThresholdJob:<tmfId>. Unique identifier of the Threshold Job, used to reference and manage it within the Threshold Management system.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF649_PerformanceThresholding/blob/v5.0.0/TMF649-Performance_Thresholding-v5.0.0.oas.yaml#/components/schemas/ThresholdJob/properties/id
+    adminState:
+      enum:
+      - LOCKED
+      - UNLOCKED
+      - SHUTTING_DOWN
+      type: string
+      description: Enumeration of administrative states of a resource. Possible values indicate whether the resource is locked, unlocked, or shutting down.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF649_PerformanceThresholding/blob/v5.0.0/TMF649-Performance_Thresholding-v5.0.0.oas.yaml#/components/schemas/ThresholdJob/properties/adminState
+    creationDate:
+      type: string
+      format: date-time
+      description: Timestamp indicating when the Threshold Job was originally created in the Performance Management system.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF649_PerformanceThresholding/blob/v5.0.0/TMF649-Performance_Thresholding-v5.0.0.oas.yaml#/components/schemas/ThresholdJob/properties/creationDate
+    executionState:
+      type: string
+      description: 'The current runtime state of the Threshold Job. Supported states: ''Active'' - The job is currently active and executing threshold evaluation. ''Suspended'' - The job is temporarily stopped but can be resumed. ''Failed'' - The job stopped due to a failure. ''Completed'' - The job has finished its execution successfully and is no longer active.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF649_PerformanceThresholding/blob/v5.0.0/TMF649-Performance_Thresholding-v5.0.0.oas.yaml#/components/schemas/ThresholdJob/properties/executionState
+    granularity:
+      type: string
+      description: Defines the evaluation granularity of the Threshold Job (e.g., G_5MN, G_15MN, G_30MN, G_1H). It specifies the periodic time interval at which KPIs are assessed against threshold rules.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF649_PerformanceThresholding/blob/v5.0.0/TMF649-Performance_Thresholding-v5.0.0.oas.yaml#/components/schemas/ThresholdJob/properties/granularity
+    jobPriority:
+      type: integer
+      format: int32
+      description: Relative priority level assigned to the Threshold Job. Higher priority jobs may be executed or scheduled ahead of lower priority jobs.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF649_PerformanceThresholding/blob/v5.0.0/TMF649-Performance_Thresholding-v5.0.0.oas.yaml#/components/schemas/ThresholdJob/properties/jobPriority
+    lastUpdate:
+      type: string
+      format: date-time
+      description: Timestamp of the most recent update or modification to the Threshold Job definition.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF649_PerformanceThresholding/blob/v5.0.0/TMF649-Performance_Thresholding-v5.0.0.oas.yaml#/components/schemas/ThresholdJob/properties/lastUpdate
+    monitoredObjectsCriteria:
+      type: array
+      items:
+        type: object
+        description: Monitored objects are specified by the MonitoredObjectsCriteria.
+        properties:
+          monitoredObjectFilter:
+            description: A filter that can be used in conjunction with the monitored object class for specifying the set of instances that are referenced
+            type: string
+      description: Criteria that define the scope of monitored objects (resources, services, or customers) to which the Threshold Job applies.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF649_PerformanceThresholding/blob/v5.0.0/TMF649-Performance_Thresholding-v5.0.0.oas.yaml#/components/schemas/ThresholdJob/properties/monitoredObjectsCriteria
+    performanceThreshold:
+      type: string
+      format: uri
+      description: In TMF this is a ThresholdRef object; here the NGSI-LD id of the referenced Threshold entity (urn:ngsi-ld:Threshold:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF649_PerformanceThresholding/blob/v5.0.0/TMF649-Performance_Thresholding-v5.0.0.oas.yaml#/components/schemas/ThresholdJob/properties/performanceThreshold
+    scheduleDefinition:
+      allOf:
+      - '@type':
+          type: string
+          description: When sub-classing, this defines the sub-class Extensible name
+        '@baseType':
+          type: string
+          description: When sub-classing, this defines the super-class
+        '@schemaLocation':
+          type: string
+          description: A URI to a JSON-Schema file that defines additional attributes and relationships
+      - id:
+          type: string
+          description: Identifier of the schedule definition, it should be locally unique
+        validFor:
+          type: object
+          description: A period of time, either as a deadline (endDateTime only) a startDateTime only, or both
+          properties:
+            startDateTime:
+              description: Start of the time period, using IETC-RFC-3339 format
+              type: string
+              format: date-time
+              examples:
+              - '1985-04-12T23:20:50.52Z'
+            endDateTime:
+              description: End of the time period, using IETC-RFC-3339 format
+              type: string
+              format: date-time
+              examples:
+              - '1985-04-12T23:20:50.52Z'
+        recurringFrequency:
+          description: 'A recurring frequency to run a job within day that is included in schedule definition, for example: every 5 minutes, 15 minute, 30 minutes, 1 hour'
+          type: string
+        excludedDate:
+          description: A list of specific dates that should be excluded from the Schedule Definition.
+          type: array
+          items:
+            type: string
+            format: date-time
+        scheduleDefinitionHourRange:
+          description: A list of time ranges within a specific day that the schedule will be active on, for example 08:00-12:00, 16:00-19:00.
+          type: array
+          items:
+            type: object
+            description: Represents a range of hours within a single day. The range can have only a start time, only an end time, or both. Times must be specified in 24-hour HH:mm format.
+            properties:
+              startHour:
+                description: The beginning of the hour range, expressed in 24-hour HH:mm format (e.g., 09:00 for 9 AM, 17:30 for 5:30 PM).
+                type: string
+                pattern: ^([01]\d|2[0-3]):([0-5]\d)$
+                examples:
+                - 09:00
+              endHour:
+                description: The end of the hour range, expressed in 24-hour HH:mm format (e.g., 12:00 for noon, 23:59 for one minute before midnight).
+                type: string
+                pattern: ^([01]\d|2[0-3]):([0-5]\d)$
+                examples:
+                - '12:00'
+        weeklyScheduleDefinition:
+          description: The weekly schedule is used to define a schedule that is based on the days of the week, e.g. a schedule that will be active only on Monday and Tuesday.
+          type: array
+          items:
+            allOf:
+            - '@type':
+                type: string
+                description: When sub-classing, this defines the sub-class Extensible name
+              '@baseType':
+                type: string
+                description: When sub-classing, this defines the super-class
+              '@schemaLocation':
+                type: string
+                description: A URI to a JSON-Schema file that defines additional attributes and relationships
+            - days:
+                type: array
+                items:
+                  type: integer
+                  minimum: 1
+                  maximum: 7
+                uniqueItems: true
+                description: List of days in the week on which recurrence occurs.
+        monthlyScheduleDayOfMonthDefinition:
+          description: The schedule definition for running the threshold job
+          type: array
+          items:
+            type: string
+            format: date-time
+        monthlyScheduleDayOfWeekDefinition:
+          allOf:
+          - type: object
+            description: Base Extensible schema for use in TMForum Open-APIs - When used for in a schema it means that the Entity described by the schema MUST be extended with the @type
+            properties:
+              '@type':
+                type: string
+                description: When sub-classing, this defines the sub-class Extensible name
+              '@baseType':
+                type: string
+                description: When sub-classing, this defines the super-class
+              '@schemaLocation':
+                type: string
+                description: A URI to a JSON-Schema file that defines additional attributes and relationships
+            required:
+            - '@type'
+          - type: object
+            properties:
+              dayOfMonthRecurrence:
+                type: array
+                items:
+                  allOf:
+                  - $ref: '#/$defs/Extensible'
+                  - days:
+                      type: array
+                      items: {}
+                      uniqueItems: true
+                      description: List of days in the month on which recurrence occurs.
+              recurringDaySequence:
+                type: string
+        dateScheduleDefinition:
+          description: The date schedule is used to define a schedule that is based on specific dates and times. Each value must be a valid IETF RFC 3339 date-time string (e.g., '2015-12-31T23:59:59Z', '2013-02-28T09:00:00-05:00').
+          type: array
+          items:
+            type: string
+            format: date-time
+          examples:
+          - - '2015-12-31T23:59:59Z'
+            - '2013-02-28T09:00:00-05:00'
+      description: The schedule definition for running jobs.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF649_PerformanceThresholding/blob/v5.0.0/TMF649-Performance_Thresholding-v5.0.0.oas.yaml#/components/schemas/ThresholdJob/properties/scheduleDefinition
+    trackingRecord:
+      type: string
+      description: Optional field to store tracking or correlation information related to the Threshold Job (e.g., audit trails, external references, or operator notes).
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF649_PerformanceThresholding/blob/v5.0.0/TMF649-Performance_Thresholding-v5.0.0.oas.yaml#/components/schemas/ThresholdJob/properties/trackingRecord
+  type: object
+  description: The Threshold Job is the operational entity to execute a threshold (a set of threshold rules). As part of the definition of a Threshold Job, a scope of monitored objects is provided and a schedule for the threshold evaluation is determined. (TM Forum TMF649 Performance Thresholding 5.0.0, OpenAPI component ThresholdJob; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - tmfType
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/ThresholdJob/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

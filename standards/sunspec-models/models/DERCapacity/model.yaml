@@ -1,0 +1,379 @@
+DERCapacity:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:DERCapacity:<Mn>-<SN> (manufacturer and serial number of the device).'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - DERCapacity
+      description: NGSI-LD Entity type. It must be equal to 'DERCapacity'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    refCommon:
+      type: string
+      format: uri
+      description: 'The `common` entity (SunSpec model 1: manufacturer, model, serial number) of the device that exposes this SunSpec model. Not a SunSpec point (Smart Data Models addition): in SunSpec all models of a device are read from the same Modbus map, whose first model is always model 1.'
+      x-ngsi:
+        type: Relationship
+        model: https://schema.org/URL
+    WMaxRtg:
+      type: number
+      description: 'Active Power Max Rating. Maximum active power rating at unity power factor in watts. SunSpec type uint16 with scale factor W_SF; the value is given already scaled (register value x 10^W_SF). Static value (does not change during operation). Standards: IEEE 1547-2018.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#WMaxRtg
+        units: W
+    WOvrExtRtg:
+      type: number
+      description: 'Active Power (Over-Excited) Rating. Active power rating at specified over-excited power factor in watts. SunSpec type uint16 with scale factor W_SF; the value is given already scaled (register value x 10^W_SF). Static value (does not change during operation). Standards: IEEE 1547-2018.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#WOvrExtRtg
+        units: W
+    WOvrExtRtgPF:
+      type: number
+      description: 'Specified Over-Excited PF. Specified over-excited power factor. SunSpec type uint16 with scale factor PF_SF; the value is given already scaled (register value x 10^PF_SF). Static value (does not change during operation). Standards: IEEE 1547-2018.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#WOvrExtRtgPF
+    WUndExtRtg:
+      type: number
+      description: 'Active Power (Under-Excited) Rating. Active power rating at specified under-excited power factor in watts. SunSpec type uint16 with scale factor W_SF; the value is given already scaled (register value x 10^W_SF). Static value (does not change during operation). Standards: IEEE 1547-2018.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#WUndExtRtg
+        units: W
+    WUndExtRtgPF:
+      type: number
+      description: 'Specified Under-Excited PF. Specified under-excited power factor. SunSpec type uint16 with scale factor PF_SF; the value is given already scaled (register value x 10^PF_SF). Static value (does not change during operation). Standards: IEEE 1547-2018.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#WUndExtRtgPF
+    VAMaxRtg:
+      type: number
+      description: 'Apparent Power Max Rating. Maximum apparent power rating in voltamperes. SunSpec type uint16 with scale factor VA_SF; the value is given already scaled (register value x 10^VA_SF). Static value (does not change during operation). Standards: IEEE 1547-2018.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#VAMaxRtg
+        units: VA
+    VarMaxInjRtg:
+      type: number
+      description: 'Reactive Power Injected Rating. Maximum injected reactive power rating in vars. SunSpec type uint16 with scale factor Var_SF; the value is given already scaled (register value x 10^Var_SF). Static value (does not change during operation). Standards: IEEE 1547-2018.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#VarMaxInjRtg
+        units: Var
+    VarMaxAbsRtg:
+      type: number
+      description: 'Reactive Power Absorbed Rating. Maximum absorbed reactive power rating in vars. SunSpec type uint16 with scale factor Var_SF; the value is given already scaled (register value x 10^Var_SF). Static value (does not change during operation). Standards: IEEE 1547-2018.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#VarMaxAbsRtg
+        units: Var
+    WChaRteMaxRtg:
+      type: number
+      description: 'Charge Rate Max Rating. Maximum active power charge rate in watts. SunSpec type uint16 with scale factor W_SF; the value is given already scaled (register value x 10^W_SF). Static value (does not change during operation). Standards: IEEE 1547-2018.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#WChaRteMaxRtg
+        units: W
+    WDisChaRteMaxRtg:
+      type: number
+      description: Discharge Rate Max Rating. Maximum active power discharge rate in watts. SunSpec type uint16 with scale factor W_SF; the value is given already scaled (register value x 10^W_SF). Static value (does not change during operation).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#WDisChaRteMaxRtg
+        units: W
+    VAChaRteMaxRtg:
+      type: number
+      description: 'Charge Rate Max VA Rating. Maximum apparent power charge rate in voltamperes. SunSpec type uint16 with scale factor VA_SF; the value is given already scaled (register value x 10^VA_SF). Static value (does not change during operation). Standards: IEEE 1547-2018.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#VAChaRteMaxRtg
+        units: VA
+    VADisChaRteMaxRtg:
+      type: number
+      description: Discharge Rate Max VA Rating. Maximum apparent power discharge rate in voltamperes. SunSpec type uint16 with scale factor VA_SF; the value is given already scaled (register value x 10^VA_SF). Static value (does not change during operation).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#VADisChaRteMaxRtg
+        units: VA
+    VNomRtg:
+      type: number
+      description: 'AC Voltage Nominal Rating. Voltages are LN for single phase DER (e.g. 120 V nominal), LL for split phase DER (e.g. 240 V nominal), and LL for three phase DER (e.g., 480 V nominal). SunSpec type uint16 with scale factor V_SF; the value is given already scaled (register value x 10^V_SF). Static value (does not change during operation). Standards: IEEE 1547-2018.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#VNomRtg
+        units: V
+    VMaxRtg:
+      type: number
+      description: 'AC Voltage Max Rating. AC voltage maximum rating. Voltages are LN for single phase DER (e.g. 120 V nominal), LL for split phase DER (e.g. 240 V nominal), and LL for three phase DER (e.g., 480 V nominal). SunSpec type uint16 with scale factor V_SF; the value is given already scaled (register value x 10^V_SF). Static value (does not change during operation). Standards: IEEE 1547-2018.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#VMaxRtg
+        units: V
+    VMinRtg:
+      type: number
+      description: 'AC Voltage Min Rating. AC voltage minimum rating. Voltages are LN for single phase DER (e.g. 120 V nominal), LL for split phase DER (e.g. 240 V nominal), and LL for three phase DER (e.g., 480 V nominal). SunSpec type uint16 with scale factor V_SF; the value is given already scaled (register value x 10^V_SF). Static value (does not change during operation). Standards: IEEE 1547-2018.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#VMinRtg
+        units: V
+    AMaxRtg:
+      type: number
+      description: AC Current Max Rating. AC current maximum rating in amps. SunSpec type uint16 with scale factor A_SF; the value is given already scaled (register value x 10^A_SF). Static value (does not change during operation).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#AMaxRtg
+        units: A
+    PFOvrExtRtg:
+      type: number
+      description: PF Over-Excited Rating (Unused). Unused. Please use WOvrExtRtgPF. This point is duplicative of WOvrExtRtgPF. SunSpec type uint16 with scale factor PF_SF; the value is given already scaled (register value x 10^PF_SF). Static value (does not change during operation).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#PFOvrExtRtg
+    PFUndExtRtg:
+      type: number
+      description: PF Under-Excited Rating (Unused). Unused. Please use WUndExtRtgPF. This point is duplicative of WUndExtRtgPF. SunSpec type uint16 with scale factor PF_SF; the value is given already scaled (register value x 10^PF_SF). Static value (does not change during operation).
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#PFUndExtRtg
+    ReactSusceptRtg:
+      type: number
+      description: 'Reactive Susceptance. Reactive susceptance that remains connected to the Area EPS in the cease to energize and trip state. SunSpec type uint16 with scale factor S_SF; the value is given already scaled (register value x 10^S_SF). Static value (does not change during operation). Standards: IEEE 1547-2018.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#ReactSusceptRtg
+        units: S
+    NorOpCatRtg:
+      type: string
+      enum:
+      - CAT_A
+      - CAT_B
+      description: 'Normal Operating Category. Normal operating performance category as specified in IEEE 1547-2018. Values are the SunSpec symbol names (CAT_A=0, CAT_B=1). SunSpec type enum16. Static value (does not change during operation). Standards: IEEE 1547-2018.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#NorOpCatRtg
+    AbnOpCatRtg:
+      type: string
+      enum:
+      - CAT_1
+      - CAT_2
+      - CAT_3
+      description: 'Abnormal Operating Category. Abnormal operating performance category as specified in IEEE 1547-2018. Values are the SunSpec symbol names (CAT_1=0, CAT_2=1, CAT_3=2). SunSpec type enum16. Static value (does not change during operation). Standards: IEEE 1547-2018.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#AbnOpCatRtg
+    CtrlModes:
+      type: array
+      uniqueItems: true
+      items:
+        type: string
+        enum:
+        - MAX_W
+        - FIXED_W
+        - FIXED_VAR
+        - FIXED_PF
+        - VOLT_VAR
+        - FREQ_WATT
+        - DYN_REACT_CURR
+        - LV_TRIP
+        - HV_TRIP
+        - WATT_VAR
+        - VOLT_WATT
+        - SCHEDULED
+        - LF_TRIP
+        - HF_TRIP
+      description: 'Supported Control Modes. Supported control mode functions. Bitfield: the array lists the names of the bits that are set (MAX_W=bit 0, FIXED_W=bit 1, FIXED_VAR=bit 2, FIXED_PF=bit 3, VOLT_VAR=bit 4, FREQ_WATT=bit 5, DYN_REACT_CURR=bit 6, LV_TRIP=bit 7, HV_TRIP=bit 8, WATT_VAR=bit 9, VOLT_WATT=bit 10, SCHEDULED=bit 11, LF_TRIP=bit 12, HF_TRIP=bit 13); an empty array means no bit set. SunSpec type bitfield32. Static value (does not change during operation). Standards: IEEE 1547-2018.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#CtrlModes
+    IntIslandCatRtg:
+      type: array
+      uniqueItems: true
+      items:
+        type: string
+        enum:
+        - UNCATEGORIZED
+        - INT_ISL_CAPABLE
+        - BLACK_START_CAPABLE
+        - ISOCH_CAPABLE
+      description: 'Intentional Island Categories. Bitfield: the array lists the names of the bits that are set (UNCATEGORIZED=bit 0, INT_ISL_CAPABLE=bit 1, BLACK_START_CAPABLE=bit 2, ISOCH_CAPABLE=bit 3); an empty array means no bit set. SunSpec type bitfield16. Static value (does not change during operation).'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#IntIslandCatRtg
+    WMax:
+      type: number
+      description: Active Power Max Setting. Maximum active power setting used to adjust maximum active power setting. SunSpec type uint16 with scale factor W_SF; the value is given already scaled (register value x 10^W_SF). Read-write setting.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#WMax
+        units: W
+    WMaxOvrExt:
+      type: number
+      description: Active Power (Over-Excited) Setting. Active power setting at specified over-excited power factor in watts. SunSpec type uint16 with scale factor W_SF; the value is given already scaled (register value x 10^W_SF). Read-write setting.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#WMaxOvrExt
+        units: W
+    WOvrExtPF:
+      type: number
+      description: Specified Over-Excited PF. Specified over-excited power factor. SunSpec type uint16 with scale factor PF_SF; the value is given already scaled (register value x 10^PF_SF). Read-write setting.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#WOvrExtPF
+    WMaxUndExt:
+      type: number
+      description: Active Power (Under-Excited) Setting. Active power setting at specified under-excited power factor in watts. SunSpec type uint16 with scale factor W_SF; the value is given already scaled (register value x 10^W_SF). Read-write setting.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#WMaxUndExt
+        units: W
+    WUndExtPF:
+      type: number
+      description: Specified Under-Excited PF. Specified under-excited power factor. SunSpec type uint16 with scale factor PF_SF; the value is given already scaled (register value x 10^PF_SF). Read-write setting.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#WUndExtPF
+    VAMax:
+      type: number
+      description: Apparent Power Max Setting. Maximum apparent power setting used to adjust maximum apparent power rating. SunSpec type uint16 with scale factor VA_SF; the value is given already scaled (register value x 10^VA_SF). Read-write setting.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#VAMax
+        units: VA
+    VarMaxInj:
+      type: number
+      description: Reactive Power Injected Setting. Maximum injected reactive power setting used to adjust maximum injected reactive power rating. SunSpec type uint16 with scale factor Var_SF; the value is given already scaled (register value x 10^Var_SF). Read-write setting.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#VarMaxInj
+        units: Var
+    VarMaxAbs:
+      type: number
+      description: Reactive Power Absorbed Setting. Maximum absorbed reactive power setting used to adjust maximum absorbed reactive power rating. SunSpec type uint16 with scale factor Var_SF; the value is given already scaled (register value x 10^Var_SF). Read-write setting.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#VarMaxAbs
+        units: Var
+    WChaRteMax:
+      type: number
+      description: Charge Rate Max Setting. Maximum active power charge rate setting used to adjust maximum active power charge rate rating. SunSpec type uint16 with scale factor W_SF; the value is given already scaled (register value x 10^W_SF). Read-write setting.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#WChaRteMax
+        units: W
+    WDisChaRteMax:
+      type: number
+      description: Discharge Rate Max Setting. Maximum active power discharge rate setting used to adjust maximum active power discharge rate rating. SunSpec type uint16 with scale factor W_SF; the value is given already scaled (register value x 10^W_SF). Read-write setting.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#WDisChaRteMax
+        units: W
+    VAChaRteMax:
+      type: number
+      description: Charge Rate Max VA Setting. Maximum apparent power charge rate setting used to adjust maximum apparent power charge rate rating. SunSpec type uint16 with scale factor VA_SF; the value is given already scaled (register value x 10^VA_SF). Read-write setting.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#VAChaRteMax
+        units: VA
+    VADisChaRteMax:
+      type: number
+      description: Discharge Rate Max VA Setting. Maximum apparent power discharge rate setting used to adjust maximum apparent power discharge rate rating. SunSpec type uint16 with scale factor VA_SF; the value is given already scaled (register value x 10^VA_SF). Read-write setting.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#VADisChaRteMax
+        units: VA
+    VNom:
+      type: number
+      description: Nominal AC Voltage Setting. Voltages are LN for single phase DER (e.g. 120 V nominal), LL for split phase DER (e.g. 240 V nominal), and LL for three phase DER (e.g., 480 V nominal). SunSpec type uint16 with scale factor V_SF; the value is given already scaled (register value x 10^V_SF). Read-write setting.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#VNom
+        units: V
+    VMax:
+      type: number
+      description: AC Voltage Max Setting. AC voltage maximum setting used to adjust AC voltage maximum rating. Voltages are LN for single phase DER (e.g. 120 V nominal), LL for split phase DER (e.g. 240 V nominal), and LL for three phase DER (e.g., 480 V nominal). SunSpec type uint16 with scale factor V_SF; the value is given already scaled (register value x 10^V_SF). Read-write setting.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#VMax
+        units: V
+    VMin:
+      type: number
+      description: AC Voltage Min Setting. AC voltage minimum setting used to adjust AC voltage minimum rating. Voltages are LN for single phase DER (e.g. 120 V nominal), LL for split phase DER (e.g. 240 V nominal), and LL for three phase DER (e.g., 480 V nominal). SunSpec type uint16 with scale factor V_SF; the value is given already scaled (register value x 10^V_SF). Read-write setting.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#VMin
+        units: V
+    AMax:
+      type: number
+      description: AC Current Max Setting. Maximum AC current setting used to adjust maximum AC current rating. SunSpec type uint16 with scale factor A_SF; the value is given already scaled (register value x 10^A_SF). Read-write setting.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#AMax
+        units: A
+    PFOvrExt:
+      type: number
+      description: PF Over-Excited Setting (Unused). Unused. Please use WOvrExtPF. This point is duplicative of WOvrExtPF. SunSpec type uint16 with scale factor PF_SF; the value is given already scaled (register value x 10^PF_SF). Read-write setting.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#PFOvrExt
+    PFUndExt:
+      type: number
+      description: PF Under-Excited Setting (Unused). Unused. Please use WUndExtPF. This point is duplicative of WUndExtPF. SunSpec type uint16 with scale factor PF_SF; the value is given already scaled (register value x 10^PF_SF). Read-write setting.
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#PFUndExt
+    IntIslandCat:
+      type: array
+      uniqueItems: true
+      items:
+        type: string
+        enum:
+        - UNCATEGORIZED
+        - INT_ISL_CAPABLE
+        - BLACK_START_CAPABLE
+        - ISOCH_CAPABLE
+      description: 'Intentional Island Categories. Bitfield: the array lists the names of the bits that are set (UNCATEGORIZED=bit 0, INT_ISL_CAPABLE=bit 1, BLACK_START_CAPABLE=bit 2, ISOCH_CAPABLE=bit 3); an empty array means no bit set. SunSpec type bitfield16. Read-write setting.'
+      x-ngsi:
+        type: Property
+        model: https://github.com/sunspec/models/blob/v2026-04-20/json/model_702.json#IntIslandCat
+  type: object
+  description: DER Capacity. DER capacity model. SunSpec Information Model 702 (DERCapacity), sunspec/models v2026-04-20. Point names kept verbatim; values are given already scaled, so the scale-factor (*_SF), padding and model framing (ID, L) points are left out.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SunSpec,DER,Solar,PV,Inverter,Modbus,IEEE1547
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/sunspec-models/models/DERCapacity/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

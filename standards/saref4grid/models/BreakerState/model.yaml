@@ -1,0 +1,73 @@
+BreakerState:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - BreakerState
+      description: NGSI-LD Entity type. It must be equal to 'BreakerState'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasOutputState:
+      type: boolean
+      description: '[COSEM] Shows the actual physical state of the device connection to the supply: (true) Connected, (false) Disconnected.'
+      x-ngsi:
+        type: Property
+    hasControlState:
+      type: integer
+      description: 'Shows the internal state of the disconnect control object: (0) Disconnected, (1) Connected, (2) Ready for reconnection.'
+      x-ngsi:
+        type: Property
+    hasControlMode:
+      type: integer
+      description: '[COSEM] Configures the behaviour of the disconnect control object for all triggers, i.e. the possible state transitions.'
+      x-ngsi:
+        type: Property
+    hasObis:
+      type: string
+      description: '[COSEM/IEC 62056] OBIS code uniquely identifying this breaker/disconnect-control COSEM object.'
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4grid/BreakerState. [COSEM] This class manages an internal or external disconnect unit of the meter (e.g. electricity breaker, gas valve) in order to connect or disconnect -- partly or entirely -- the premises of the consumer to / from the supply. Subclass of saref:State (core SAREF).
+  required:
+  - id
+  - type
+  - hasOutputState
+  - hasControlState
+  - hasControlMode
+  x-version: 0.0.1
+  x-model-tags: SAREF4GRID,SmartGrid,SmartMeter,DeviceManagement
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4grid/models/BreakerState/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4grid
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

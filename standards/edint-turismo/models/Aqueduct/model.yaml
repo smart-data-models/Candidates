@@ -1,0 +1,113 @@
+Aqueduct:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Aqueduct
+      description: NGSI-LD Entity type. It must be equal to 'Aqueduct'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    name:
+      type: string
+      description: Name of this resource (estur:name).
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    hasLocation:
+      type: string
+      format: uri
+      description: The Location of this resource (estur:hasLocation).
+      x-ngsi:
+        type: Relationship
+    hasContactPoint:
+      type: string
+      format: uri
+      description: The ContactPoint of this resource, if any (estur:hasContactPoint).
+      x-ngsi:
+        type: Relationship
+    hasDescription:
+      type: string
+      format: uri
+      description: The Description of this resource (estur:hasDescription).
+      x-ngsi:
+        type: Relationship
+    hasBookingChannel:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'The BookingChannel(s) through which a visit to this resource can be booked, if applicable (estur:hasBookingChannel). Formally consistent here: HistoricalOrCulturalResource is a direct subclass of TourismResource, which is in hasBookingChannel''s declared domain.'
+      x-ngsi:
+        type: Relationship
+    hasMultimedia:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Multimedia resources associated with this resource (estur:hasMultimedia).
+      x-ngsi:
+        type: Relationship
+    hasOpeningHours:
+      type: string
+      format: uri
+      description: The opening hours of this resource (estur:hasOpeningHours).
+      x-ngsi:
+        type: Relationship
+    offersAdditionalHistoricalAndCulturalResourceService:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Additional services offered at this resource, from the HistoricalAndCulturalResourceService controlled vocabulary (estur:offersAdditionalHistoricalAndCulturalResourceService).
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'Aqueduct, a specialization of HistoricalOrCulturalResource (estur:HistoricalOrCulturalResource, SEGITTUR Core Tourism Ontology) — one of 43 such subclasses in the full ontology (others include Museum, Castle, Cathedral, Monastery, etc.), of which this candidate only covers the three demonstrated with real example data. NOTE: the source repository''s example data uses the misspellings ''Amphiteatre'' and ''Acueduct''; the authoritative ontology spells these ''Amphitheatre'' and ''Aqueduct'', which are used here.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: EDINT,SEGITTUR,Tourism
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/edint-turismo/models/Aqueduct/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-SA-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

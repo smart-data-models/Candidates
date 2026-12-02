@@ -1,0 +1,271 @@
+AppliedCustomerBillingRate:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:AppliedCustomerBillingRate:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - AppliedCustomerBillingRate
+      description: NGSI-LD Entity type. It must be equal to 'AppliedCustomerBillingRate'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''AppliedCustomerBillingRate'' or a sub-class / extension name. When sub-classing, this defines the sub-class Extensible name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF678_CustomerBill/blob/v5.0.0/TMF678-CustomerBill-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@type
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF678_CustomerBill/blob/v5.0.0/TMF678-CustomerBill-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF678_CustomerBill/blob/v5.0.0/TMF678-CustomerBill-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@schemaLocation
+    href:
+      type: string
+      description: Hyperlink reference
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF678_CustomerBill/blob/v5.0.0/TMF678-CustomerBill-v5.0.0.oas.yaml#/components/schemas/Addressable/properties/href
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:AppliedCustomerBillingRate:<tmfId>. unique identifier
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF678_CustomerBill/blob/v5.0.0/TMF678-CustomerBill-v5.0.0.oas.yaml#/components/schemas/Addressable/properties/id
+    appliedTax:
+      type: array
+      items:
+        allOf:
+        - type: object
+          description: Base entity schema for use in TMForum Open-APIs
+          x-ngsi:
+            type: Property
+          allOf:
+          - '@type':
+              type: string
+              description: When sub-classing, this defines the sub-class Extensible name
+            '@baseType':
+              type: string
+              description: When sub-classing, this defines the super-class
+            '@schemaLocation':
+              type: string
+              description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          - href:
+              type: string
+              description: Hyperlink reference
+            id:
+              type: string
+              description: unique identifier
+        - taxAmount:
+            type: object
+            description: A base / value business entity used to represent money
+            properties:
+              unit:
+                type: string
+                description: Currency (ISO4217 norm uses 3 letters to define the currency)
+              value:
+                type: number
+                format: float
+                description: A signed floating point number, the meaning of the sign is according to the context of the API that uses this Data type
+          taxCategory:
+            type: string
+            description: A categorization of the tax rate
+          taxRate:
+            type: number
+            format: float
+            description: Applied rate
+      description: The applied billing tax rate represents taxes applied billing rate it refers to. It is calculated during the billing process.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF678_CustomerBill/blob/v5.0.0/TMF678-CustomerBill-v5.0.0.oas.yaml#/components/schemas/AppliedCustomerBillingRate/properties/appliedTax
+    bill:
+      type: string
+      format: uri
+      description: Bill reference. In TMF this is a CustomerBillRef object; here the NGSI-LD id of the referenced CustomerBill entity (urn:ngsi-ld:CustomerBill:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF678_CustomerBill/blob/v5.0.0/TMF678-CustomerBill-v5.0.0.oas.yaml#/components/schemas/AppliedCustomerBillingRate/properties/bill
+    date:
+      type: string
+      format: date-time
+      description: Creation date of the applied billing rate
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF678_CustomerBill/blob/v5.0.0/TMF678-CustomerBill-v5.0.0.oas.yaml#/components/schemas/AppliedCustomerBillingRate/properties/date
+    description:
+      type: string
+      description: Additional data to be displayed on the bill for this customer applied billing rate
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF678_CustomerBill/blob/v5.0.0/TMF678-CustomerBill-v5.0.0.oas.yaml#/components/schemas/AppliedCustomerBillingRate/properties/description
+    isBilled:
+      type: boolean
+      description: Indicates if this applied billing rate has been presented on a bill or not. If isBilled = true then bill should be provided, if false then billingAccount should be provided
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF678_CustomerBill/blob/v5.0.0/TMF678-CustomerBill-v5.0.0.oas.yaml#/components/schemas/AppliedCustomerBillingRate/properties/isBilled
+    name:
+      type: string
+      description: Name of the customer applied billing rate
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF678_CustomerBill/blob/v5.0.0/TMF678-CustomerBill-v5.0.0.oas.yaml#/components/schemas/AppliedCustomerBillingRate/properties/name
+    periodCoverage:
+      type: object
+      description: A period of time, either as a deadline (endDateTime only) a startDateTime only, or both
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF678_CustomerBill/blob/v5.0.0/TMF678-CustomerBill-v5.0.0.oas.yaml#/components/schemas/AppliedCustomerBillingRate/properties/periodCoverage
+      properties:
+        startDateTime:
+          description: Start of the time period, using IETC-RFC-3339 format
+          type: string
+          format: date-time
+          examples:
+          - '1985-04-12T23:20:50.52Z'
+        endDateTime:
+          description: End of the time period, using IETC-RFC-3339 format
+          type: string
+          format: date-time
+          examples:
+          - '1985-04-12T23:20:50.52Z'
+    taxExcludedAmount:
+      type: object
+      description: A base / value business entity used to represent money
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF678_CustomerBill/blob/v5.0.0/TMF678-CustomerBill-v5.0.0.oas.yaml#/components/schemas/AppliedCustomerBillingRate/properties/taxExcludedAmount
+      properties:
+        unit:
+          type: string
+          description: Currency (ISO4217 norm uses 3 letters to define the currency)
+        value:
+          type: number
+          format: float
+          description: A signed floating point number, the meaning of the sign is according to the context of the API that uses this Data type
+    taxIncludedAmount:
+      type: object
+      description: A base / value business entity used to represent money
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF678_CustomerBill/blob/v5.0.0/TMF678-CustomerBill-v5.0.0.oas.yaml#/components/schemas/AppliedCustomerBillingRate/properties/taxIncludedAmount
+      properties:
+        unit:
+          type: string
+          description: Currency (ISO4217 norm uses 3 letters to define the currency)
+        value:
+          type: number
+          format: float
+          description: A signed floating point number, the meaning of the sign is according to the context of the API that uses this Data type
+    appliedBillingRateType:
+      type: string
+      description: 'Type of the applied billing rate : appliedBillingCharge (any kind of charge except taxation charges : recurringCharge, oneTimeCharge, usageCharge), appliedBillingCredit (any kind of credit : rebate or productAlteration) or appliedPenaltyCharge (penalty charges such as late fees, payment rejection fees,...)'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF678_CustomerBill/blob/v5.0.0/TMF678-CustomerBill-v5.0.0.oas.yaml#/components/schemas/AppliedCustomerBillingRate/properties/appliedBillingRateType
+    billingAccount:
+      type: string
+      format: uri
+      description: BillingAccount reference. A BillingAccount is a detailed description of a bill structure. In TMF this is a BillingAccountRef object; here the NGSI-LD id of the referenced BillingAccount entity (urn:ngsi-ld:BillingAccount:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF678_CustomerBill/blob/v5.0.0/TMF678-CustomerBill-v5.0.0.oas.yaml#/components/schemas/AppliedCustomerBillingRate/properties/billingAccount
+    product:
+      type: string
+      format: uri
+      description: A Product reference. In TMF this is a ProductRef object; here the NGSI-LD id of the referenced Product entity (urn:ngsi-ld:Product:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF678_CustomerBill/blob/v5.0.0/TMF678-CustomerBill-v5.0.0.oas.yaml#/components/schemas/AppliedCustomerBillingRate/properties/product
+    characteristic:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - id:
+            type: string
+            description: Unique identifier of the characteristic
+          name:
+            type: string
+            description: Name of the characteristic
+          valueType:
+            type: string
+            description: Data type of the value of the characteristic
+          characteristicRelationship:
+            type: array
+            items:
+              allOf:
+              - '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              - id:
+                  type: string
+                  description: Unique identifier of the characteristic
+                relationshipType:
+                  type: string
+                  description: The type of relationship
+      description: Describes a given characteristic of an object or entity through a name/value pair.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF678_CustomerBill/blob/v5.0.0/TMF678-CustomerBill-v5.0.0.oas.yaml#/components/schemas/AppliedCustomerBillingRate/properties/characteristic
+  type: object
+  description: A customer bill displays applied billing rates created before or during the billing process. (TM Forum TMF678 CustomerBill 5.0.0, OpenAPI component AppliedCustomerBillingRate; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - tmfType
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/AppliedCustomerBillingRate/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

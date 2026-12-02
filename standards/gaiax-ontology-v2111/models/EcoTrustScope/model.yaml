@@ -1,0 +1,59 @@
+EcoTrustScope:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - EcoTrustScope
+      description: NGSI-LD Entity type. It must be equal to 'EcoTrustScope'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    ecoTrustServiceProvider:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Trust Service Provider(s) recognized for this trust scope. Links to one or more EcoTSP entities.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'https://w3id.org/gaia-x/2.1.11#class/EcoTrustScope. A particular trust scope for an ecosystem: the explicitly recognized and named trust scope of certain trust service providers and their verifiable credentials, representing the scope of trust that ecosystem participants accept for credential verification. Subclass of GaiaXEntity per the Gaia-X ontology; inherited properties are documented on the GaiaXEntity model and not repeated here.'
+  required:
+  - id
+  - type
+  - ecoTrustServiceProvider
+  x-version: 0.0.1
+  x-model-tags: GaiaX,Ontology,Trust
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/gaiax-ontology-v2111/models/EcoTrustScope/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/gaiax-ontology-v2111
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

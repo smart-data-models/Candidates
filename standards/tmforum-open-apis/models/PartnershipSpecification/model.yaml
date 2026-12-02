@@ -1,0 +1,161 @@
+PartnershipSpecification:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:PartnershipSpecification:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - PartnershipSpecification
+      description: NGSI-LD Entity type. It must be equal to 'PartnershipSpecification'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:PartnershipSpecification:<tmfId>. The identifier of the partnership specification
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF668_PartnershipType/blob/v4.0.0/TMF668-PartnershipType-v4.0.0.swagger.json#/definitions/PartnershipSpecification/properties/id
+    href:
+      type: string
+      description: The reference url for this partnership specification
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF668_PartnershipType/blob/v4.0.0/TMF668-PartnershipType-v4.0.0.swagger.json#/definitions/PartnershipSpecification/properties/href
+    description:
+      type: string
+      description: An explanatory text regarding this partnership specification
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF668_PartnershipType/blob/v4.0.0/TMF668-PartnershipType-v4.0.0.swagger.json#/definitions/PartnershipSpecification/properties/description
+    name:
+      type: string
+      description: An identifying name for the partnership specification.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF668_PartnershipType/blob/v4.0.0/TMF668-PartnershipType-v4.0.0.swagger.json#/definitions/PartnershipSpecification/properties/name
+    roleSpecification:
+      type: array
+      items:
+        type: object
+        description: A PartnershipRoleSpecification represents a specification of a role defined in the context of a given type of partnership (PartnershipSpecification), such as Buyer, Seller.
+        required:
+        - name
+        properties:
+          description:
+            type: string
+            description: An explanatory text documenting the role specification
+          name:
+            type: string
+            description: The name of the role specification. This name uniquely identifies the role specification within the partnership
+          requiresBilling:
+            type: boolean
+            description: Indicates whether billing operations will be associated to parties playing the role
+          requiresSettlement:
+            type: boolean
+            description: Indicates whether settlement operations will be associated to parties playing the role
+          agreementSpecification:
+            type: array
+            items:
+              type: object
+              description: AgreementSpecification reference. An AgreementSpecification represents a template of an agreement that can be used when establishing partnerships.
+              properties:
+                id:
+                  type: string
+                  description: Unique identifier of a related entity.
+                href:
+                  type: string
+                  description: Reference of the related entity.
+                description:
+                  type: string
+                  description: A narrative that explains in detail what the agreement specification is about.
+                name:
+                  type: string
+                  description: Name of the agreement specification
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+                  format: uri
+                '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class entity name
+                '@referredType':
+                  type: string
+                  description: The actual type of the target instance when needed for disambiguation.
+              required:
+              - id
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+            format: uri
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class entity name
+      description: The list of roles specifications a engaged party will be able to play for this kind of partnership
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF668_PartnershipType/blob/v4.0.0/TMF668-PartnershipType-v4.0.0.swagger.json#/definitions/PartnershipSpecification/properties/roleSpecification
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF668_PartnershipType/blob/v4.0.0/TMF668-PartnershipType-v4.0.0.swagger.json#/definitions/PartnershipSpecification/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      format: uri
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF668_PartnershipType/blob/v4.0.0/TMF668-PartnershipType-v4.0.0.swagger.json#/definitions/PartnershipSpecification/properties/@schemaLocation
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''PartnershipSpecification'' or a sub-class / extension name. When sub-classing, this defines the sub-class entity name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF668_PartnershipType/blob/v4.0.0/TMF668-PartnershipType-v4.0.0.swagger.json#/definitions/PartnershipSpecification/properties/@type
+  type: object
+  description: A partnership specification contains all the information for the setup of a partnership of a given kind. This includes the list of identified role types for the partnership with the corresponding agreement specifications. (TM Forum TMF668 Partnership Management 4.0, Swagger definition PartnershipSpecification; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - name
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/PartnershipSpecification/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

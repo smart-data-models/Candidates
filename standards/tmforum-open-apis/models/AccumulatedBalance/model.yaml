@@ -1,0 +1,227 @@
+AccumulatedBalance:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:AccumulatedBalance:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - AccumulatedBalance
+      description: NGSI-LD Entity type. It must be equal to 'AccumulatedBalance'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:AccumulatedBalance:<tmfId>. Unique Identifier within the server for the recharge operation request
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF654_PrepayBalanceManagement/blob/v4.0.0/TMF654-PrepayBalance-v4.0.0.swagger.json#/definitions/AccumulatedBalance/properties/id
+    href:
+      type: string
+      description: A resource URI pointing to the resource in the OB that stores the detailed information.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF654_PrepayBalanceManagement/blob/v4.0.0/TMF654-PrepayBalance-v4.0.0.swagger.json#/definitions/AccumulatedBalance/properties/href
+    description:
+      type: string
+      description: Text describing the contents of the aggregated balance
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF654_PrepayBalanceManagement/blob/v4.0.0/TMF654-PrepayBalance-v4.0.0.swagger.json#/definitions/AccumulatedBalance/properties/description
+    name:
+      type: string
+      description: Friendly name to identify the aggregated balance
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF654_PrepayBalanceManagement/blob/v4.0.0/TMF654-PrepayBalance-v4.0.0.swagger.json#/definitions/AccumulatedBalance/properties/name
+    bucket:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: A reference to the buckets involved in the aggregation. In TMF this is an array of BucketRef objects; here the NGSI-LD ids of the referenced Bucket entities (urn:ngsi-ld:Bucket:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF654_PrepayBalanceManagement/blob/v4.0.0/TMF654-PrepayBalance-v4.0.0.swagger.json#/definitions/AccumulatedBalance/properties/bucket
+    logicalResource:
+      type: object
+      description: A reference to the logical resource that can be used to identify the bucket balance for example where product ids are not unique.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF654_PrepayBalanceManagement/blob/v4.0.0/TMF654-PrepayBalance-v4.0.0.swagger.json#/definitions/AccumulatedBalance/properties/logicalResource
+      properties:
+        id:
+          type: string
+          description: unique identifier
+        href:
+          type: string
+          description: Hyperlink reference
+        name:
+          type: string
+          description: Name of the related entity.
+        '@baseType':
+          examples:
+          - ResourceSpecification
+          type: string
+          description: When sub-classing, this defines the super-class
+        '@schemaLocation':
+          examples:
+          - https://mycsp.com:8080/tmf-api/schema/Resource/LogicalResourceSpecification.schema.json
+          type: string
+          format: uri
+          description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        '@type':
+          examples:
+          - LogicalResourceSpecification
+          type: string
+          description: When sub-classing, this defines the sub-class Extensible name
+        '@referredType':
+          type: string
+          description: The actual type of the target instance when needed for disambiguation.
+      required:
+      - id
+    partyAccount:
+      type: string
+      format: uri
+      description: A reference to the account that owns the buckets aggregated. In TMF this is a PartyAccountRef object; here the NGSI-LD id of the referenced PartyAccount entity (urn:ngsi-ld:PartyAccount:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF654_PrepayBalanceManagement/blob/v4.0.0/TMF654-PrepayBalance-v4.0.0.swagger.json#/definitions/AccumulatedBalance/properties/partyAccount
+    product:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: A reference to the product whose consumption is managed by the bucket . This is an array to allow scenarios where a buckets are shared between different products. In TMF this is an array of ProductRef objects; here the NGSI-LD ids of the referenced Product entities (urn:ngsi-ld:Product:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF654_PrepayBalanceManagement/blob/v4.0.0/TMF654-PrepayBalance-v4.0.0.swagger.json#/definitions/AccumulatedBalance/properties/product
+    relatedParty:
+      type: array
+      items:
+        type: object
+        description: Related Entity reference. A related party defines party or party role linked to a specific entity.
+        required:
+        - '@referredType'
+        - id
+        properties:
+          id:
+            type: string
+            description: unique identifier
+          href:
+            type: string
+            description: Hyperlink reference
+          name:
+            type: string
+            description: Name of the related entity.
+          role:
+            type: string
+            description: Role played by the related party
+          '@baseType':
+            examples:
+            - ResourceSpecification
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            examples:
+            - https://mycsp.com:8080/tmf-api/schema/Resource/LogicalResourceSpecification.schema.json
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            examples:
+            - LogicalResourceSpecification
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@referredType':
+            type: string
+            description: The actual type of the target instance when needed for disambiguation.
+      description: 'Used to provide information about any other entity with relation to the balance, for instance to define customer hierarchy for the balance (e.g.: customerId, userId, )'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF654_PrepayBalanceManagement/blob/v4.0.0/TMF654-PrepayBalance-v4.0.0.swagger.json#/definitions/AccumulatedBalance/properties/relatedParty
+    totalBalance:
+      type: object
+      description: Aggregated for a set of prepay balance buckets associated to the product
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF654_PrepayBalanceManagement/blob/v4.0.0/TMF654-PrepayBalance-v4.0.0.swagger.json#/definitions/AccumulatedBalance/properties/totalBalance
+      properties:
+        amount:
+          default: 1
+          type: number
+          format: float
+          description: Numeric value in a given unit
+        units:
+          type: string
+          description: Unit
+        '@baseType':
+          type: string
+          description: When sub-classing, this defines the super-class
+        '@schemaLocation':
+          type: string
+          format: uri
+          description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        '@type':
+          type: string
+          description: When sub-classing, this defines the sub-class entity name
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF654_PrepayBalanceManagement/blob/v4.0.0/TMF654-PrepayBalance-v4.0.0.swagger.json#/definitions/AccumulatedBalance/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      format: uri
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF654_PrepayBalanceManagement/blob/v4.0.0/TMF654-PrepayBalance-v4.0.0.swagger.json#/definitions/AccumulatedBalance/properties/@schemaLocation
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''AccumulatedBalance'' or a sub-class / extension name. When sub-classing, this defines the sub-class entity name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF654_PrepayBalanceManagement/blob/v4.0.0/TMF654-PrepayBalance-v4.0.0.swagger.json#/definitions/AccumulatedBalance/properties/@type
+  type: object
+  description: Represents and tracks the aggregated amount remained or owed in certain account which is owned by certain customer for a set of buckets. (TM Forum TMF654 Prepay Balance Management 4.0.0, Swagger definition AccumulatedBalance; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - bucket
+  - name
+  - totalBalance
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/AccumulatedBalance/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

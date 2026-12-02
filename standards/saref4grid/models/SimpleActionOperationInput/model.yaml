@@ -1,0 +1,56 @@
+SimpleActionOperationInput:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - SimpleActionOperationInput
+      description: NGSI-LD Entity type. It must be equal to 'SimpleActionOperationInput'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasActionValue:
+      type: string
+      description: It specifies the input of a method from the instance (COSEM object) of a class. The value of this property conforms to a simple type (not a structure); represented here as a string for interoperability across the various COSEM simple datatypes it may actually hold.
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4grid/SimpleActionOperationInput. This class indicates that the parameter needed by the action to operate is simple (i.e. integer, string, etc). Subclass of SAREF4GRID's own CosemOperationInput; inherits obtainInputFromObis (documented on the CosemOperationInput model and not repeated here).
+  required:
+  - id
+  - type
+  - hasActionValue
+  x-version: 0.0.1
+  x-model-tags: SAREF4GRID,SmartGrid,COSEM,RemoteControl
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4grid/models/SimpleActionOperationInput/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4grid
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

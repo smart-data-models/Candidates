@@ -1,0 +1,114 @@
+TrafficEventCause:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - TrafficEventCause
+      description: NGSI-LD Entity type. It must be equal to 'TrafficEventCause'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: Description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    category:
+      type: string
+      enum:
+      - TrafficCondition
+      - Accident
+      - Roadworks
+      - Impassability
+      - Aquaplaning
+      - HumanPresenceOnTheRoad
+      - WrongWayDriving
+      - RescueAndRecoveryWorkInProgress
+      - Violence
+      - SlowVehicle
+      - DangerousEndOfQueue
+      - VehicleBreakdown
+      - PostCrash
+      - HumanProblem
+      - StationaryVehicle
+      - EmergencyVehicleApproaching
+      - CollisionRisk
+      - SignalViolation
+      - DangerousSituation
+      - RailwayLevelCrossing
+      description: The top-level traffic event cause category this concept belongs to (or equals, if this is itself a top-level cause).
+      x-ngsi:
+        type: Property
+    causeCode:
+      type: string
+      description: The specific (possibly narrower) traffic event cause term, e.g. 'Accident' or 'Accident_accidentInvolvingBus'. Open vocabulary; not exhaustively enumerated here (161 named individuals in the source ontology).
+      x-ngsi:
+        type: Property
+    broaderCause:
+      type: string
+      format: uri
+      description: The broader/parent TrafficEventCause concept, if this is a narrower cause (skos:broader).
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'Class of concepts describing traffic event causes (s4auto:TrafficEventCause, subclass of skos:Concept; adapted from ETSI TS 102 894-2 CauseCodeChoice/SubCauseCode). The vocabulary is large (161 named individuals in the v2.1.1 ontology: 20 top-level causes, each with several narrower sub-causes) and open-ended, so it is modeled here as an open/enumerated string rather than as ~160 separate data models (see translation notes). The 20 top-level causes are: TrafficCondition, Accident, Roadworks, Impassability, Aquaplaning, HumanPresenceOnTheRoad, WrongWayDriving, RescueAndRecoveryWorkInProgress, Violence, SlowVehicle, DangerousEndOfQueue, VehicleBreakdown, PostCrash, HumanProblem, StationaryVehicle, EmergencyVehicleApproaching, CollisionRisk, SignalViolation, DangerousSituation, RailwayLevelCrossing. Narrower causes follow the naming pattern ''<TopLevelCause>_<narrowerCause>'', e.g. ''Accident_accidentInvolvingBus'' or ''TrafficCondition_trafficJamIncreasing''; see the full ETSI TS 103 410-7 / TS 102 894-2 specification for the exhaustive list.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4AUTO,Transportation,ConnectedAndAutomatedVehicles,ITS
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4auto/models/TrafficEventCause/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4auto
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,99 @@
+Shipment:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Shipment
+      description: NGSI-LD Entity type. It must be equal to 'Shipment'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Human-readable label.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    eftiUid:
+      type: string
+      description: simple-bs:eftiUid (SIMPLE extension, added in v0.3.1). Unique identifier (UUID) of the eFTI (electronic Freight Transport Information) dataset associated to this Shipment, used for interoperability with the EU eFTI platform / EU-Gate.
+      x-ngsi:
+        type: Property
+    earliestDeliveryTime:
+      type: string
+      format: date-time
+      description: simple-bs:earliestDeliveryTime (SIMPLE extension). Earliest time at which this shipment can be delivered to the final destination.
+      x-ngsi:
+        type: Property
+    expectedDeliveryTime:
+      type: string
+      format: date-time
+      description: simple-bs:expectedDeliveryTime (SIMPLE extension). Expected delivery time for this shipment.
+      x-ngsi:
+        type: Property
+    latestDeliveryTime:
+      type: string
+      format: date-time
+      description: simple-bs:latestDeliveryTime (SIMPLE extension). Latest time by which this shipment should be delivered to the final destination.
+      x-ngsi:
+        type: Property
+    containsBusinessTransaction:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'simple-bs:containsBusinessTransaction (SIMPLE extension). Relates this Shipment to the one or several Consignments it is divided into. Range: this candidate''s own Consignment entity.'
+      x-ngsi:
+        type: Relationship
+    hasArrivalLocation:
+      type: string
+      format: uri
+      description: 'simple-bs:hasArrivalLocation (SIMPLE extension, subPropertyOf businessService:hasLocation). Arrival location of this shipment. Range: DigitalTwin:PhysicalObject, per the SIMPLE ontology''s own asserted range (out of scope of this candidate).'
+      x-ngsi:
+        type: Relationship
+    hasDepartureLocation:
+      type: string
+      format: uri
+      description: 'simple-bs:hasDepartureLocation (SIMPLE extension, subPropertyOf businessService:hasLocation). Departure location of this shipment. Range: DigitalTwin:PhysicalObject (out of scope of this candidate).'
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'A business transaction with a carrier for the transport of goods or containers from one location to another, where all goods and containers have to arrive in a given time period (businessService:Shipment, FEDeRATED Business Service ontology). Similar to a Consignment, but always with a carrier acting as service provider. Extended by the SIMPLE project with delivery time windows, arrival/departure location, a relationship to its constituent Consignments, and an eFTI UID for EU-Gate interoperability. NOTE: unlike Consignment, the base ontology asserts Shipment as a direct subclass of owl:Thing, not of BusinessTransaction -- it therefore carries none of BusinessTransaction''s properties.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: FEDeRATED,SIMPLE,Logistics,BusinessService
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/simple-federated-businessservice/models/Shipment/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/simple-federated-businessservice
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,91 @@
+VehicleTypeAuthorisation:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - VehicleTypeAuthorisation
+      description: NGSI-LD Entity type. It must be equal to 'VehicleTypeAuthorisation'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    vehicleTypeAuthorisationHolder:
+      type: string
+      format: uri
+      description: Indicates the vehicle type authorisation holder. Target type (OrganisationRole) is published under the era-rinf standard.
+      x-ngsi:
+        type: Relationship
+    permissionStatus:
+      type: string
+      format: uri
+      description: 'the status of the Permission, from a controlled Vocabulary, expressing how it evolves from being drafted to being valid and eventually possibly revoked/withdrawn. Controlled-vocabulary value: IRI of a skos:Concept from the relevant ERA code list (see era-skos), not enumerated here as the source ontology leaves this range open.'
+      x-ngsi:
+        type: Property
+    permits:
+      type: string
+      format: uri
+      description: 'the process, activity, role or other scope which the Permission allows to the Requesting Body to execute or hold Controlled-vocabulary value: IRI of a skos:Concept from the relevant ERA code list (see era-skos), not enumerated here as the source ontology leaves this range open.'
+      x-ngsi:
+        type: Property
+    requestedIn:
+      type: string
+      format: uri
+      description: aiming to be enabled to act as covered by the Permission and its conditions, by issuing Target type (Request) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+    submittedIn:
+      type: string
+      format: uri
+      description: The submission of a permission or evidence to a case Target type (Case) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+    valid:
+      type: string
+      format: uri
+      description: valid during a certain time Target type (Interval) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: |-
+    Vehicle Type Authorisation (era:VehicleTypeAuthorisation's own definition, verbatim, in the source ontology): (16) the decision issued by the authorising entity based on reasonable assurance that the applicant and the entities involved in the design,
+    manufacture, verification and validation of the vehicle type have fulfilled their obligations and responsibilities in order to ensure conformity with the essential
+    requirements of the applicable legislation enabling that a vehicle manufactured according to this design may be placed on the market and may be used safely in the
+    area of use of the vehicle type according to the conditions for use of the vehicle and other restrictions, when applicable, specified in the vehicle type authorisation
+    and to be applied to all vehicle authorised in conformity to this type; Inherits attributes from era:Permission (inlined here rather than via schema $ref, per this repo's convention).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: ERA,ERATV,Railway,VehicleType
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/era-eratv/models/VehicleTypeAuthorisation/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/era-eratv
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

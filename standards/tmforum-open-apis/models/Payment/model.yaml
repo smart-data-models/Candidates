@@ -1,0 +1,362 @@
+Payment:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:Payment:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Payment
+      description: NGSI-LD Entity type. It must be equal to 'Payment'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:Payment:<tmfId>. Unique identifier of Payment
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF676_PaymentManagement/blob/v4.0.0/TMF676-Payment-v4.0.0.swagger.json#/definitions/Payment/properties/id
+    href:
+      type: string
+      description: Hypertext Reference of the Payment
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF676_PaymentManagement/blob/v4.0.0/TMF676-Payment-v4.0.0.swagger.json#/definitions/Payment/properties/href
+    authorizationCode:
+      type: string
+      description: Authorization code retrieved from an external payment gateway that could be used for conciliation
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF676_PaymentManagement/blob/v4.0.0/TMF676-Payment-v4.0.0.swagger.json#/definitions/Payment/properties/authorizationCode
+    correlatorId:
+      type: string
+      description: Unique identifier in the client for the payment in case it is needed to correlate
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF676_PaymentManagement/blob/v4.0.0/TMF676-Payment-v4.0.0.swagger.json#/definitions/Payment/properties/correlatorId
+    description:
+      type: string
+      description: Text describing the contents of the payment
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF676_PaymentManagement/blob/v4.0.0/TMF676-Payment-v4.0.0.swagger.json#/definitions/Payment/properties/description
+    name:
+      type: string
+      description: Screen name of the payment
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF676_PaymentManagement/blob/v4.0.0/TMF676-Payment-v4.0.0.swagger.json#/definitions/Payment/properties/name
+    paymentDate:
+      type: string
+      format: date-time
+      description: Date when the payment was performed
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF676_PaymentManagement/blob/v4.0.0/TMF676-Payment-v4.0.0.swagger.json#/definitions/Payment/properties/paymentDate
+    status:
+      type: string
+      description: Status of the payment
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF676_PaymentManagement/blob/v4.0.0/TMF676-Payment-v4.0.0.swagger.json#/definitions/Payment/properties/status
+    statusDate:
+      type: string
+      format: date-time
+      description: Date when the status was recorded
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF676_PaymentManagement/blob/v4.0.0/TMF676-Payment-v4.0.0.swagger.json#/definitions/Payment/properties/statusDate
+    account:
+      type: object
+      description: Account reference. A account may be a party account or a financial account.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF676_PaymentManagement/blob/v4.0.0/TMF676-Payment-v4.0.0.swagger.json#/definitions/Payment/properties/account
+      properties:
+        id:
+          type: string
+          description: Unique identifier of the account
+        href:
+          type: string
+          description: Reference of the account
+        description:
+          type: string
+          description: Detailed description of the account
+        name:
+          type: string
+          description: Name of the account
+        '@baseType':
+          type: string
+          description: When sub-classing, this defines the super-class
+        '@schemaLocation':
+          type: string
+          format: uri
+          description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        '@type':
+          type: string
+          description: When sub-classing, this defines the sub-class entity name
+        '@referredType':
+          type: string
+          description: The actual type of the target instance when needed for disambiguation.
+      required:
+      - id
+    amount:
+      type: object
+      description: Amount to be paid (net of taxes)
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF676_PaymentManagement/blob/v4.0.0/TMF676-Payment-v4.0.0.swagger.json#/definitions/Payment/properties/amount
+      properties:
+        unit:
+          type: string
+          description: Currency (ISO4217 norm uses 3 letters to define the currency)
+        value:
+          type: number
+          format: float
+          description: A positive floating point number
+    channel:
+      type: object
+      description: The channel to which the resource reference to. e.g. channel for selling product offerings, channel for opening a trouble ticket etc..
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF676_PaymentManagement/blob/v4.0.0/TMF676-Payment-v4.0.0.swagger.json#/definitions/Payment/properties/channel
+      properties:
+        id:
+          type: string
+          description: Unique identifier of a related entity.
+        href:
+          type: string
+          description: Reference of the related entity.
+        name:
+          type: string
+          description: Name of the channel.
+        '@baseType':
+          type: string
+          description: When sub-classing, this defines the super-class
+        '@schemaLocation':
+          type: string
+          format: uri
+          description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        '@type':
+          type: string
+          description: When sub-classing, this defines the sub-class entity name
+        '@referredType':
+          type: string
+          description: The actual type of the target instance when needed for disambiguation.
+      required:
+      - id
+    payer:
+      type: object
+      description: Related Entity reference. A related party defines party or party role linked to a specific entity.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF676_PaymentManagement/blob/v4.0.0/TMF676-Payment-v4.0.0.swagger.json#/definitions/Payment/properties/payer
+      required:
+      - '@referredType'
+      - id
+      properties:
+        id:
+          type: string
+          description: Unique identifier of a related entity.
+        href:
+          type: string
+          description: Reference of the related entity.
+        name:
+          type: string
+          description: Name of the related entity.
+        role:
+          type: string
+          description: Role played by the related party
+        '@baseType':
+          type: string
+          description: When sub-classing, this defines the super-class
+        '@schemaLocation':
+          type: string
+          format: uri
+          description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        '@type':
+          type: string
+          description: When sub-classing, this defines the sub-class entity name
+        '@referredType':
+          type: string
+          description: The actual type of the target instance when needed for disambiguation.
+    paymentItem:
+      type: array
+      items:
+        type: object
+        description: The paymentItem is the result of lettering process. It enables to assign automatically or manually part of incoming payment amount to a bill
+        required:
+        - item
+        properties:
+          id:
+            type: string
+            description: Unique identifier of the payment Item
+          amount:
+            type: object
+            description: Amount to be paid (net of taxes)
+            properties:
+              unit:
+                type: string
+                description: Currency (ISO4217 norm uses 3 letters to define the currency)
+              value:
+                type: number
+                format: float
+                description: A positive floating point number
+          item:
+            type: object
+            description: Entity reference schema to be use for all entityRef class.
+            properties:
+              id:
+                type: string
+                description: Unique identifier of a related entity.
+              href:
+                type: string
+                description: Reference of the related entity.
+              name:
+                type: string
+                description: Name of the related entity.
+              '@baseType':
+                type: string
+                description: When sub-classing, this defines the super-class
+              '@schemaLocation':
+                type: string
+                format: uri
+                description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              '@type':
+                type: string
+                description: When sub-classing, this defines the sub-class entity name
+              '@referredType':
+                type: string
+                description: The actual type of the target instance when needed for disambiguation.
+            required:
+            - id
+          taxAmount:
+            type: object
+            description: Tax applied
+            properties:
+              unit:
+                type: string
+                description: Currency (ISO4217 norm uses 3 letters to define the currency)
+              value:
+                type: number
+                format: float
+                description: A positive floating point number
+          totalAmount:
+            type: object
+            description: Amount to be paid (including taxes)
+            properties:
+              unit:
+                type: string
+                description: Currency (ISO4217 norm uses 3 letters to define the currency)
+              value:
+                type: number
+                format: float
+                description: A positive floating point number
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class entity name
+      description: The paymentItem is the result of lettering process. It enables to assign automatically or manually part of incoming payment amount to a bill
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF676_PaymentManagement/blob/v4.0.0/TMF676-Payment-v4.0.0.swagger.json#/definitions/Payment/properties/paymentItem
+    paymentMethod:
+      type: string
+      format: uri
+      description: link to the resource that holds information about the payment mean used to complete the operation. In TMF this is a PaymentMethodRefOrValue object; here the NGSI-LD id of the referenced PaymentMethod entity (urn:ngsi-ld:PaymentMethod:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF676_PaymentManagement/blob/v4.0.0/TMF676-Payment-v4.0.0.swagger.json#/definitions/Payment/properties/paymentMethod
+    taxAmount:
+      type: object
+      description: Tax applied
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF676_PaymentManagement/blob/v4.0.0/TMF676-Payment-v4.0.0.swagger.json#/definitions/Payment/properties/taxAmount
+      properties:
+        unit:
+          type: string
+          description: Currency (ISO4217 norm uses 3 letters to define the currency)
+        value:
+          type: number
+          format: float
+          description: A positive floating point number
+    totalAmount:
+      type: object
+      description: Amount to be paid (including taxes)
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF676_PaymentManagement/blob/v4.0.0/TMF676-Payment-v4.0.0.swagger.json#/definitions/Payment/properties/totalAmount
+      properties:
+        unit:
+          type: string
+          description: Currency (ISO4217 norm uses 3 letters to define the currency)
+        value:
+          type: number
+          format: float
+          description: A positive floating point number
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF676_PaymentManagement/blob/v4.0.0/TMF676-Payment-v4.0.0.swagger.json#/definitions/Payment/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      format: uri
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF676_PaymentManagement/blob/v4.0.0/TMF676-Payment-v4.0.0.swagger.json#/definitions/Payment/properties/@schemaLocation
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''Payment'' or a sub-class / extension name. When sub-classing, this defines the sub-class entity name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF676_PaymentManagement/blob/v4.0.0/TMF676-Payment-v4.0.0.swagger.json#/definitions/Payment/properties/@type
+  type: object
+  description: The Payment resource represents a performed payment. It contains both information about the payment and the payment method used to perform it. (TM Forum TMF676 Payment 4.0.0, Swagger definition Payment; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - account
+  - paymentMethod
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/Payment/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

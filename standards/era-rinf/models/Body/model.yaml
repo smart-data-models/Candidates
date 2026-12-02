@@ -1,0 +1,82 @@
+Body:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Body
+      description: NGSI-LD Entity type. It must be equal to 'Body'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    alternativeCode:
+      type: string
+      description: Alternative code resulting of the integration of RISC into SRMO for managing organisation code
+      x-ngsi:
+        type: Property
+    faxNumber:
+      type: string
+      description: Fax number of a body.
+      x-ngsi:
+        type: Property
+    organisationCode:
+      type: string
+      description: "Four alpha-numeric code allocated by ERA to a body. It represents the Infrastructure Manager (IM) code in RINF.\nInfrastructure manager means any body or firm responsible in particular for establishing, managing and maintaining railway infrastructure, including traffic management and control-command signalling; \nthe functions of the infrastructure manager on a network or part of a network may be allocated to different bodies or firms. Definition in (Article 3(2)) (RINF register parameter index: 1.1.0.0.0.1, 1.1.1.1.8.1, 1.2.1.0.0.1, 1.2.1.0.5.1, 1.2.1.0.6.1, 1.2.2.0.0.1, 1.2.2.0.5.1)"
+      x-ngsi:
+        type: Property
+    organisationSize:
+      type: string
+      format: uri
+      description: 'The size of a given organisation or body. Controlled-vocabulary value: IRI of a skos:Concept from ERA''s ''Organisation sizes'' SKOS concept scheme (http://data.europa.eu/949/concepts/org-size/OrgSizes), 4 concepts, enumerated below from era-skos.'
+      x-ngsi:
+        type: Property
+      enum:
+      - http://data.europa.eu/949/concepts/org-size/10
+      - http://data.europa.eu/949/concepts/org-size/20
+      - http://data.europa.eu/949/concepts/org-size/30
+      - http://data.europa.eu/949/concepts/org-size/40
+    role:
+      type: string
+      format: uri
+      description: Indicates the relationship of a Body to the organisation roles that it can play.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'Body (era:Body''s own definition, verbatim, in the source ontology): Is an organisation or a physical person'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: ERA,RINF,Railway,Infrastructure
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/era-rinf/models/Body/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/era-rinf
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,141 @@
+Relative_Humidity_Sensor:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Relative_Humidity_Sensor
+      description: NGSI-LD Entity type. It must be equal to 'Relative_Humidity_Sensor'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Human-readable label (rdfs:label in the source).
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    isPointOf:
+      type: string
+      format: uri
+      description: The Equipment or Location this point belongs to (brick:isPointOf). May be absent when the relationship is only asserted from the Equipment side (brick:hasPoint) and left for a reasoner to materialize the inverse -- real in the source data (see the thermostat's Zone_Air_Temperature_Sensor).
+      x-ngsi:
+        type: Relationship
+    hasUnit:
+      type: string
+      format: uri
+      description: The unit of measurement, as a QUDT unit concept URI (brick:hasUnit). Not fixed at the class level -- different deployments of the same sensor type may report in different units.
+      x-ngsi:
+        type: Relationship
+    hasQuantity:
+      type: string
+      format: uri
+      const: http://qudt.org/vocab/quantitykind/RelativeHumidity
+      description: Relative humidity (QUDT quantitykind:RelativeHumidity). Fixed for this class.
+      x-ngsi:
+        type: Relationship
+    hasSubstance:
+      type: string
+      format: uri
+      const: https://brickschema.org/schema/Brick#Air
+      description: Air (brick:Air). Fixed for this class.
+      x-ngsi:
+        type: Relationship
+    hasAssociatedTag:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'Brick''s tag-based classification for this class (brick:hasAssociatedTag). The tags declared on this class in the source ontology are: Air, Humidity, Point, Relative, Sensor.'
+      x-ngsi:
+        type: Relationship
+    aggregate:
+      type: object
+      description: How the point's raw data is reduced before storage (brick:aggregate).
+      x-ngsi:
+        type: Property
+      properties:
+        aggregationFunction:
+          type: string
+          description: E.g. 'mean' (brick:aggregationFunction), constrained to exactly these 7 values per the source ontology's bsh:AggregationShape SHACL definition.
+          x-ngsi:
+            type: Property
+          enum:
+          - max
+          - min
+          - count
+          - mean
+          - sum
+          - median
+          - mode
+        aggregationInterval:
+          type: string
+          description: ISO 8601 duration, e.g. 'PT5M' (brick:aggregationInterval).
+          x-ngsi:
+            type: Property
+    resolution:
+      type: object
+      description: The smallest change in value the point's sensor can distinguish (brick:resolution).
+      x-ngsi:
+        type: Property
+      properties:
+        value:
+          type: number
+          description: The resolution value (brick:value).
+          x-ngsi:
+            type: Property
+    hasExternalReference:
+      type: object
+      description: A pointer to where this point's actual time-series data is stored (ref:hasExternalReference).
+      x-ngsi:
+        type: Property
+      properties:
+        hasTimeseriesId:
+          type: string
+          description: Opaque identifier of the timeseries (ref:hasTimeseriesId).
+          x-ngsi:
+            type: Property
+        storedAt:
+          type: string
+          description: Connection string / location of the timeseries store (ref:storedAt).
+          x-ngsi:
+            type: Property
+  type: object
+  description: 'Measures the relative humidity of air. A dedicated schema for this specific Brick Point leaf class (brick:Relative_Humidity_Sensor, hierarchy: Humidity_Sensor -> Sensor -> Point), alongside the generic Point entity this candidate also publishes. hasQuantity and hasSubstance are fixed (const) here because they are definitional for this exact class, not a per-instance choice.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: BrickSchema,BuildingAutomation,IoT
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/brick-schema/models/Relative_Humidity_Sensor/schema.json
+  x-license-url: https://spdx.org/licenses/BSD-3-Clause.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

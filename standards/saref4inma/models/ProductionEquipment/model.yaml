@@ -1,0 +1,115 @@
+ProductionEquipment:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ProductionEquipment
+      description: NGSI-LD Entity type. It must be equal to 'ProductionEquipment'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    belongsToCategory:
+      type: string
+      format: uri
+      description: 'The category (model/brand) this individual production equipment belongs to. Target model: ''ProductionEquipmentCategory''.'
+      x-ngsi:
+        type: Relationship
+    hasIdentifier:
+      type: string
+      format: uri
+      description: 'The unique identifier of this production equipment. Target model: ''ID''.'
+      x-ngsi:
+        type: Relationship
+    hasManufacturer:
+      type: string
+      description: The manufacturer of this production equipment (at most one).
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/core/hasManufacturer (reused from SAREF core)
+    hasModel:
+      type: string
+      description: The model of this production equipment (at most one).
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/core/hasModel (reused from SAREF core)
+    consistsOf:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'Other devices (e.g. sensors, actuators) this production equipment is composed of. Reused from SAREF core''s saref:Device, which is outside SAREF4INMA''s own 21-class scope and therefore not separately modeled here. Target model: ''Device''.'
+      x-ngsi:
+        type: Relationship
+    hasFunction:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'The function(s) this production equipment can perform (at least one), e.g. a joining or welding function. Target model: ''ProductionEquipmentFunction''.'
+      x-ngsi:
+        type: Relationship
+    hasState:
+      type: string
+      description: '''running'', ''idle'', ''maintenance''). The current state of this production equipment.'
+      x-ngsi:
+        type: Property
+        model: https://saref.etsi.org/core/hasState (reused from SAREF cores saref:State, simplified here to a free-text state label, e.g
+    observes:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'The properties (e.g. welding temperature) that this production equipment, or the devices composing it, can measure. Reused from SAREF core''s saref:Property, outside SAREF4INMA''s own 21-class scope. Target model: ''Property''.'
+      x-ngsi:
+        type: Relationship
+    madeExecution:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'The observations made by this production equipment or the devices composing it. Reused from SAREF core''s saref:Observation, outside SAREF4INMA''s own 21-class scope. Target model: ''Observation''.'
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: https://saref.etsi.org/saref4inma/ProductionEquipment . A specialization of the external saref:Device and s4bldg:PhysicalObject classes that can produce items in a manufacturing process. Represents an individual production equipment machine and its specification in terms of functions, states and services. Concrete machine types (e.g. LaserCuttingMachine, MillingMachine, MouldingMachine, WeldingMachine) can be defined as needed as subclasses of this class; s4inma:WorkCenter is the one subclass already defined in SAREF4INMA itself (documented on its own model, which does not repeat the properties below).
+  required:
+  - id
+  - type
+  - hasFunction
+  - observes
+  - madeExecution
+  x-version: 0.0.1
+  x-model-tags: SAREF4INMA,Manufacturing,ProductionEquipment
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4inma/models/ProductionEquipment/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4inma
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

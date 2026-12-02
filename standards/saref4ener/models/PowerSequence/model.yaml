@@ -1,0 +1,262 @@
+PowerSequence:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - PowerSequence
+      description: NGSI-LD Entity type. It must be equal to 'PowerSequence'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    belongsTo:
+      type: string
+      format: uri
+      description: A relationship identifying the ownership of an entity. In particular, a slot belongs to a power sequence, a power sequence belongs to an alternative, an alternative belongs to a power profile, a power profile belongs to a device. Relationship to AlternativesGroup.
+      x-ngsi:
+        type: Relationship
+    hasState:
+      type: string
+      enum:
+      - Completed
+      - Inactive
+      - Invalid
+      - Paused
+      - Pending
+      - Running
+      - Scheduled
+      - ScheduledPaused
+      description: Controlled vocabulary (PowerSequenceState).
+      x-ngsi:
+        type: Property
+    hasResumeCostEstimated:
+      type: object
+      properties:
+        value:
+          type: number
+          description: Numeric value.
+        unitCode:
+          type: string
+          description: Unit of measure code (UN/CEFACT common code where applicable).
+      description: 'In a power sequence the additional costs for the resumption of a device to its normal operation (after a pause). Models saref:PropertyValue (core SAREF, not itself translated in this candidate): a value with its unit of measure.'
+      x-ngsi:
+        type: Property
+    hasResumeEnergyEstimated:
+      type: object
+      properties:
+        value:
+          type: number
+          description: Numeric value.
+        unitCode:
+          type: string
+          description: Unit of measure code (UN/CEFACT common code where applicable).
+      description: 'In a power sequence the additional energy for the resumption of a device to its normal operation (after a pause). Models saref:PropertyValue (core SAREF, not itself translated in this candidate): a value with its unit of measure.'
+      x-ngsi:
+        type: Property
+    consistsOf:
+      type: string
+      format: uri
+      description: Relationship to Slot.
+      x-ngsi:
+        type: Relationship
+    hasIdentifier:
+      type: string
+      description: A unique identifier for this power sequence.
+      x-ngsi:
+        type: Property
+    sequenceRemoteControllable:
+      type: boolean
+      description: Denotes whether a power sequence is modifiable (if value is TRUE) or not (if value is FALSE). Modifiability is required to configure power sequences and slots. It is also required to change a power sequence state.
+      x-ngsi:
+        type: Property
+    activeRepetitionNumber:
+      type: integer
+      description: Indicates the current repetition of the sequence of slots. SHALL be present if a power sequence can repeat its sequence of slots (i.e., if s4ee:repetitionTotal is present and has a value > 1). Otherwise, it SHALL be absent.
+      x-ngsi:
+        type: Property
+    activeSlotNumber:
+      type: integer
+      description: Indicates the currently active slot number, if the power sequence state is set to 'running' or 'paused'. Otherwise it SHALL be omitted.
+      x-ngsi:
+        type: Property
+    cheapest:
+      type: boolean
+      description: Indicates whether a power sequence applies a configuration that minimises the user's energy bill (if set to TRUE). MAY be present. Absence of this element is equal to the presence with value FALSE.
+      x-ngsi:
+        type: Property
+    greenest:
+      type: boolean
+      description: Indicates whether a power sequence optimises the configuration towards the maximum availability of renewable energy (if set to TRUE). MAY be present. Absence of this element is equal to the presence with value FALSE.
+      x-ngsi:
+        type: Property
+    isPausable:
+      type: boolean
+      description: Specifies if the power sequence is pausable.
+      x-ngsi:
+        type: Property
+    isStoppable:
+      type: boolean
+      description: Specifies if the power sequence is stoppable.
+      x-ngsi:
+        type: Property
+    maxCyclesPerDay:
+      type: integer
+      description: States the maximum amount of starts a power sequence (of a device) allows per day.
+      x-ngsi:
+        type: Property
+    repetitionsTotal:
+      type: integer
+      description: Contains the total number of repetitions, if a power sequence repeats its sequence of slots. Absence of the element is equal to a presence with a value of 0 (zero). SHALL be absent if the value is 1.
+      x-ngsi:
+        type: Property
+    hasActiveDurationMax:
+      type: string
+      description: The active maximum duration a power sequence can run without interruption. This property is suggested to be added to SAREF4Ener_v2 to replace the time:TemporalEntity and/or time:DurationDescription. ISO 8601 duration (e.g. 'PT30M').
+      x-ngsi:
+        type: Property
+    hasActiveDurationMin:
+      type: string
+      description: The active mininum duration a power sequence can run without interruption. This property is suggested to be added to SAREF4Ener_v2 to replace the time:TemporalEntity and/or time:DurationDescription. ISO 8601 duration (e.g. 'PT30M').
+      x-ngsi:
+        type: Property
+    hasActiveDurationSumMax:
+      type: string
+      description: The active maximum duration a power sequence can run in total (summation of all active times). This property is suggested to be added to SAREF4Ener_v2 to replace the time:TemporalEntity and/or time:DurationDescription. ISO 8601 duration (e.g. 'PT30M').
+      x-ngsi:
+        type: Property
+    hasActiveDurationSumMin:
+      type: string
+      description: The active minimum duration a power sequence must run in total (summation of all active times). This property is suggested to be added to SAREF4Ener_v2 to replace the time:TemporalEntity and/or time:DurationDescription. ISO 8601 duration (e.g. 'PT30M').
+      x-ngsi:
+        type: Property
+    hasEarliestStartTime:
+      type: string
+      format: date-time
+      description: 'The earliest possible start time for a power sequence or a slot. Only ''xs:duration'' value types SHALL be used to denote a relative time which relates to ''now'' as time 0. Note: This element applies to the first repetition of the slot number only. This property is suggested to be added to SAREF4Ener_v2 to replace the time:TemporalEntity and/or time:DurationDescription.'
+      x-ngsi:
+        type: Property
+    hasElapsedSlotTime:
+      type: string
+      description: If state is set to 'running' or 'paused' AND the slot is determined, this property CAN contain the time the slot has already been in 'running' state (this also means the value remains constant during a 'paused' state). Otherwise it SHALL be omitted.
+      x-ngsi:
+        type: Property
+    hasEndTime:
+      type: string
+      description: 'The endTime of a power sequence. If the value is available, it SHALL be denoted here. Otherwise the element SHALL be omitted. The end time of a slot MAY be stated in this element. The following equation SHALL apply: endTime - startTime = defaultDuration. ISO 8601 duration (e.g. ''PT30M'').'
+      x-ngsi:
+        type: Property
+    hasLatestEndTime:
+      type: string
+      description: 'The latest possible end time for a power sequence or a slot. Only ''xs:duration'' value types SHALL be used to denote a relative time which relates to ''now'' as time 0. Note: This element applies to the first repetition of the slot number only. This property is suggested to be added to SAREF4Ener_v2 to replace the time:TemporalEntity and/or time:DurationDescription.'
+      x-ngsi:
+        type: Property
+    hasPauseDurationMax:
+      type: string
+      description: The maximum duration a power sequence can pause after the end of an activity. ISO 8601 duration (e.g. 'PT30M').
+      x-ngsi:
+        type: Property
+    hasPauseDurationMin:
+      type: string
+      description: The minimum duration a power sequence can pause after the end of an activity. ISO 8601 duration (e.g. 'PT30M').
+      x-ngsi:
+        type: Property
+    hasRemainingSlotTime:
+      type: string
+      description: If state is set to 'running' or 'paused' AND the slot is determined, this element SHALL contain the time the slot still needs to be in 'running' state (this also means the value remains constant during a 'paused' state). Otherwise it SHALL be omitted. ISO 8601 duration (e.g. 'PT30M').
+      x-ngsi:
+        type: Property
+    hasValueSource:
+      type: string
+      enum:
+      - Calculated
+      - Empirical
+      - Measured
+      description: 'Indicates the source (origin/foundation) of the observation forecasted values for a power sequence. If absent, the source is undefined. Remark: This element shall express the reliability of the forecast. Controlled vocabulary (ValueSource).'
+      x-ngsi:
+        type: Property
+    hasStartTime:
+      type: string
+      format: date-time
+      description: The startTime of a power sequence or slot. SHALL be present
+      x-ngsi:
+        type: Property
+    hasPowerSequenceElement:
+      type: string
+      format: uri
+      description: A connection between the Power Sequence and the elements (or Slots) describing the exact contents. Relationship to PowerSequenceElement.
+      x-ngsi:
+        type: Relationship
+    hasTaskIdentifier:
+      type: string
+      description: Used by a device that wants to uniquely identify reoccurring types of power sequences. For example, specific types of washing cycles with specific parameters SHOULD have the same s4ener:taskIdentifier value every time they are offered using power sequences.
+      x-ngsi:
+        type: Property
+    hasMaxDuration:
+      type: string
+      description: 'If a slot has a configurable duration, it SHALL be present and denote the maximum supported configuration. Note: This element applies to the first repetition of the slot number only ISO 8601 duration (e.g. ''PT30M'').'
+      x-ngsi:
+        type: Property
+    hasMinDuration:
+      type: string
+      description: 'If a slot has a configurable duration, it SHALL be present and denote the minimum supported configuration. Note: This element applies to the first repetition of the slot number only. ISO 8601 duration (e.g. ''PT30M'').'
+      x-ngsi:
+        type: Property
+    hasMaxPauseBefore:
+      type: string
+      description: The maximum duration for which a device can be paused between the end of the previous running sequence and the start of this one ISO 8601 duration (e.g. 'PT30M').
+      x-ngsi:
+        type: Property
+    isInterruptible:
+      type: boolean
+      description: This property indicates whether the PowerSequence is interruptible.
+      x-ngsi:
+        type: Property
+    abnormalConditionOnly:
+      type: boolean
+      description: Indicates if this element can only be used during an abnormal condition.
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4ener/PowerSequence. A Power Sequence following S2 is a container containing one or more PowerSequenceElements among which the EMS can choose the Element with the best fit to the current energy demands. Subclass of Thing (http://www.w3.org/2002/07/owl#Thing, not itself translated in this candidate).
+  required:
+  - id
+  - type
+  - hasIdentifier
+  - sequenceRemoteControllable
+  - hasActiveDurationMax
+  - hasActiveDurationMin
+  - hasStartTime
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENER,PowerSequenceStructure
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4ener/models/PowerSequence/schema.json
+  x-license-url: https://spdx.org/licenses/BSD-3-Clause.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

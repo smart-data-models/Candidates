@@ -1,0 +1,404 @@
+CheckServiceQualification:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:CheckServiceQualification:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - CheckServiceQualification
+      description: NGSI-LD Entity type. It must be equal to 'CheckServiceQualification'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''CheckServiceQualification'' or a sub-class / extension name. When sub-classing, this defines the sub-class Extensible name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF645_ServiceQualification/blob/v5.0.0/TMF645-Service_Qualification_Management-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@type
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF645_ServiceQualification/blob/v5.0.0/TMF645-Service_Qualification_Management-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF645_ServiceQualification/blob/v5.0.0/TMF645-Service_Qualification_Management-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@schemaLocation
+    href:
+      type: string
+      description: Hyperlink reference
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF645_ServiceQualification/blob/v5.0.0/TMF645-Service_Qualification_Management-v5.0.0.oas.yaml#/components/schemas/Addressable/properties/href
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:CheckServiceQualification:<tmfId>. unique identifier
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF645_ServiceQualification/blob/v5.0.0/TMF645-Service_Qualification_Management-v5.0.0.oas.yaml#/components/schemas/Addressable/properties/id
+    description:
+      type: string
+      description: Description of the serviceQualification
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF645_ServiceQualification/blob/v5.0.0/TMF645-Service_Qualification_Management-v5.0.0.oas.yaml#/components/schemas/ServiceQualification/properties/description
+    effectiveQualificationDate:
+      type: string
+      format: date-time
+      description: Effective date to serviceQualification completion
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF645_ServiceQualification/blob/v5.0.0/TMF645-Service_Qualification_Management-v5.0.0.oas.yaml#/components/schemas/ServiceQualification/properties/effectiveQualificationDate
+    estimatedResponseDate:
+      type: string
+      format: date-time
+      description: A Date by when the provider estimates supplying a response to the qualification request.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF645_ServiceQualification/blob/v5.0.0/TMF645-Service_Qualification_Management-v5.0.0.oas.yaml#/components/schemas/ServiceQualification/properties/estimatedResponseDate
+    expectedQualificationDate:
+      type: string
+      format: date-time
+      description: A date (DateTime). Deadline date when the requester expected a qualification answer.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF645_ServiceQualification/blob/v5.0.0/TMF645-Service_Qualification_Management-v5.0.0.oas.yaml#/components/schemas/ServiceQualification/properties/expectedQualificationDate
+    expirationDate:
+      type: string
+      format: date-time
+      description: Date when the qualification response expires
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF645_ServiceQualification/blob/v5.0.0/TMF645-Service_Qualification_Management-v5.0.0.oas.yaml#/components/schemas/ServiceQualification/properties/expirationDate
+    state:
+      enum:
+      - acknowledged
+      - rejected
+      - inProgress
+      - cancelled
+      - done
+      - terminatedWithError
+      type: string
+      description: Possible values for the state of a task
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF645_ServiceQualification/blob/v5.0.0/TMF645-Service_Qualification_Management-v5.0.0.oas.yaml#/components/schemas/ServiceQualification/properties/state
+    relatedParty:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - role:
+            description: Role played by the related party or party role in the context of the specific entity it is linked to. Such as 'initiator', 'customer', 'salesAgent', 'user'
+            type: string
+          partyOrPartyRole:
+            type: object
+            description: ''
+            anyOf:
+            - allOf:
+              - $ref: '#/$defs/EntityRef'
+              - '@type':
+                  type: string
+                  enum:
+                  - PartyRef
+            - allOf:
+              - $ref: '#/$defs/EntityRef'
+              - '@type':
+                  type: string
+                  enum:
+                  - PartyRoleRef
+                partyId:
+                  type: string
+                  description: The identifier of the engaged party that is linked to the PartyRole object.
+                partyName:
+                  type: string
+                  description: The name of the engaged party that is linked to the PartyRole object.
+      description: A list of related party references, defines party or party role linked to this request.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF645_ServiceQualification/blob/v5.0.0/TMF645-Service_Qualification_Management-v5.0.0.oas.yaml#/components/schemas/ServiceQualification/properties/relatedParty
+    externalIdentifier:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - owner:
+            type: string
+            description: Name of the external system that owns the entity.
+            examples:
+            - MagentoCommerce
+          externalIdentifierType:
+            type: string
+            description: Type of the identification, typically would be the type of the entity within the external system
+            examples:
+            - ProductOrder
+          id:
+            type: string
+            description: identification of the entity within the external system.
+      description: A list of external identifiers associated with this resource
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF645_ServiceQualification/blob/v5.0.0/TMF645-Service_Qualification_Management-v5.0.0.oas.yaml#/components/schemas/ServiceQualification/properties/externalIdentifier
+    errorMessage:
+      type: array
+      items:
+        allOf:
+        - '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        - code:
+            type: string
+            description: error code
+          reason:
+            type: string
+            description: Explanation of the reason for the error
+          message:
+            type: string
+            description: More details and corrective actions related to the error
+          status:
+            type: string
+            description: error code extension like sys-ABC-2001
+          referenceError:
+            type: string
+            description: URI of documentation describing the error
+      description: A list of error message contains the error that caused the termination of ServiceQualification task.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF645_ServiceQualification/blob/v5.0.0/TMF645-Service_Qualification_Management-v5.0.0.oas.yaml#/components/schemas/ServiceQualification/properties/errorMessage
+    serviceQualificationItem:
+      type: array
+      items:
+        allOf:
+        - allOf:
+          - '@type':
+              type: string
+              description: When sub-classing, this defines the sub-class Extensible name
+            '@baseType':
+              type: string
+              description: When sub-classing, this defines the super-class
+            '@schemaLocation':
+              type: string
+              description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          - expectedActivationDate:
+              type: string
+              description: The date when the service is expected to be activated
+              format: date-time
+            id:
+              type: string
+              description: Id of the Service Qualification Item
+            service:
+              type: object
+              description: The polymorphic attributes @type, @schemaLocation & @referredType are related to the Service entity and not the ServiceRefOrValue class itself
+              anyOf:
+              - $ref: '#/$defs/Service'
+              - $ref: '#/$defs/ServiceRef'
+            expectedServiceAvailabilityDate:
+              description: Date when the requester looks for service availability
+              type: string
+              format: date-time
+            expirationDate:
+              description: Date when the qualification item response expires
+              type: string
+              format: date-time
+            category:
+              allOf:
+              - $ref: '#/$defs/EntityRef'
+              - type: object
+                description: The (service) category resource is used to group service candidates in logical containers. Categories can contain other categories.
+                properties:
+                  version:
+                    type: string
+                    description: Category version
+            appointmentRequired:
+              type: boolean
+              description: Indicates whether an appointment is required or not
+              default: false
+        - qualificationResult:
+            type: string
+            description: 'Qualification result for serviceQualification item. It could be: - qualified (request service are available), - unqualified (requested not available and not alternate available), - alternate (requested not available but proposal available)'
+          state:
+            type: string
+            description: 'State of the CheckServiceQualificationItem: described in the state machine diagram'
+          eligibilityResultReason:
+            type: array
+            description: A list of eligibility result reasons (EligibilityResultReason [*]). Reason for eligibility result, whatever the result is (availability or unavailability).
+            items:
+              allOf:
+              - '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              - code:
+                  type: string
+                  description: Result reason code
+                label:
+                  type: string
+                  description: Human readable result reason label
+          qualificationItemRelationship:
+            type: array
+            description: A list of qualification item relationships used to describe relationship between serviceQualification item from the same serviceQualification.
+            items:
+              allOf:
+              - '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              - id:
+                  type: string
+                  description: Id of the serviceQualificationItem (from the same serviceQualificationItem).
+                relationshipType:
+                  type: string
+                  description: 'Type of relationship (ex: reliesOn, connectedTo, etc...)'
+          terminationError:
+            type: array
+            description: If qualificationItem has not been done properly this lists the error(s) that caused termination of the qualification.
+            items:
+              allOf:
+              - '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              - id:
+                  type: string
+                  description: Unique identifier of the termination error
+                value:
+                  type: string
+                  description: 'Text to describe the termination error - for example: Unable to proceed to qualification because incomplete information provided'
+          alternateServiceProposal:
+            type: array
+            description: Alternate service proposal is used when the requested service is not available with characteristic and date asked for. An alternate proposal could be a distinct service Spec close to requested one or same as requested but with a different availability date.
+            items:
+              allOf:
+              - '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              - id:
+                  description: Identifier of a alternate service proposal
+                  type: string
+                alternateServiceAvailabilityDate:
+                  description: Alternate availability date in case seller is not able to meet requested expected availability date for the service
+                  type: string
+                  format: date-time
+                alternateService:
+                  type: object
+                  description: The polymorphic attributes @type, @schemaLocation & @referredType are related to the Service entity and not the ServiceRefOrValue class itself
+                  anyOf:
+                  - {}
+                  - {}
+      description: A list of service qualification items.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF645_ServiceQualification/blob/v5.0.0/TMF645-Service_Qualification_Management-v5.0.0.oas.yaml#/components/schemas/CheckServiceQualification/properties/serviceQualificationItem
+    provideAlternative:
+      type: boolean
+      default: false
+      description: When the value is TRUE means that alternative solutions should be provided
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF645_ServiceQualification/blob/v5.0.0/TMF645-Service_Qualification_Management-v5.0.0.oas.yaml#/components/schemas/CheckServiceQualification/properties/provideAlternative
+    provideResultReason:
+      type: boolean
+      default: false
+      description: When the value is TRUE means that result reason are expected for available or not of product offering.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF645_ServiceQualification/blob/v5.0.0/TMF645-Service_Qualification_Management-v5.0.0.oas.yaml#/components/schemas/CheckServiceQualification/properties/provideResultReason
+    qualificationResult:
+      type: string
+      description: 'Qualification result for this serviceQualification. It could be: qualified (all qualification item are qualified), alternate (At least one item alternate and no item with unqualified), unqualified (At least one item unqualified)'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF645_ServiceQualification/blob/v5.0.0/TMF645-Service_Qualification_Management-v5.0.0.oas.yaml#/components/schemas/CheckServiceQualification/properties/qualificationResult
+    checkServiceQualificationDate:
+      type: string
+      format: date-time
+      description: Date when the serviceQualification was submitted
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF645_ServiceQualification/blob/v5.0.0/TMF645-Service_Qualification_Management-v5.0.0.oas.yaml#/components/schemas/CheckServiceQualification/properties/checkServiceQualificationDate
+  type: object
+  description: CheckServiceQualification is used to perform a technical eligibility on service configuration(s). It allows to retrieve services that are technically available in the context of the interaction (place, party, service characteristics, ...). (TM Forum TMF645 Service Qualification Management 5.0.0, OpenAPI component CheckServiceQualification; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - tmfType
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/CheckServiceQualification/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

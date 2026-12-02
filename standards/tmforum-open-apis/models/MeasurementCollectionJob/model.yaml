@@ -1,0 +1,538 @@
+MeasurementCollectionJob:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:MeasurementCollectionJob:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - MeasurementCollectionJob
+      description: NGSI-LD Entity type. It must be equal to 'MeasurementCollectionJob'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:MeasurementCollectionJob:<tmfId>. unique identifier
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/id
+    href:
+      type: string
+      format: uri
+      description: Hyperlink reference
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/href
+    consumingApplicationId:
+      type: string
+      description: The identifier of the application that consumes performance indicators.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/consumingApplicationId
+    creationTime:
+      type: string
+      format: date-time
+      description: The measurement job creation time.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/creationTime
+    jobId:
+      type: string
+      description: The ID of the management job.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/jobId
+    jobPriority:
+      default: 5
+      type: integer
+      description: The priority of the management job. The way the management application will use the JobPriority to schedule job execution is application specific and outside the scope. Integer, limited to a range of 1 to 10.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/jobPriority
+    lastModifiedTime:
+      type: string
+      format: date-time
+      description: The last time that a measurement job was modified.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/lastModifiedTime
+    outputFormat:
+      type: string
+      description: ''
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/outputFormat.
+    producingApplicationId:
+      type: string
+      description: The identifier of the application that produces performance indicators.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/producingApplicationId
+    adminState:
+      type: string
+      enum:
+      - locked
+      - unlocked
+      description: This is enumeration for Administrative state
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/adminState
+    executionState:
+      type: string
+      enum:
+      - acknowledged
+      - rejected
+      - pending
+      - inProgress
+      - cancelled
+      - completed
+      - failed
+      description: Possible values for the state of the execution
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/executionState
+    fileTransferData:
+      type: array
+      items:
+        type: object
+        properties:
+          fileFormat:
+            type: string
+          fileLocation:
+            type: string
+            format: uri
+          transportProtocol:
+            type: string
+          compressionType:
+            type: object
+            description: File compression type.
+            properties:
+              compressionEnumType:
+                type: string
+                description: Enumeration of supported compressions. All extensions allowed.
+                enum:
+                - no_compression
+                - gzip
+                - vendor_ext
+                - minor_ext
+          packingType:
+            type: object
+            description: Specify if the output file(s) are to be packed.
+            properties:
+              packingEnumType:
+                type: string
+                description: Enumeration of supported packing/packaging. All extensions allowed.
+                enum:
+                - NO_PACKING
+                - GZIP
+                - TAR
+                - VENDOR_EXT
+                - MINOR_EXT
+          retentionPeriod:
+            type: object
+            description: A time interval in a given unit of time
+            properties:
+              amount:
+                type: integer
+                description: Time interval (number of seconds, minutes, hours, etc.)
+              units:
+                type: string
+                description: Unit of time (seconds, minutes, hours, etc.)
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+      minItems: 1
+      description: ''
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/fileTransferData.
+    granularity:
+      type: string
+      enum:
+      - g_1mn
+      - g_5mn
+      - g_15mn
+      - g_30mn
+      - g_1h
+      - g_24h
+      - g_1m
+      - g_1y
+      - na
+      description: Sampling rate of the collection or production of performance indicators.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/granularity
+    monitoredClassCriteria:
+      type: object
+      description: Specifies a monitored object class (a string) in conjunction with a filter object.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/monitoredClassCriteria
+      properties:
+        monitoredObjectClass:
+          type: string
+          description: A monitored object class for specifying the set of instances that are referenced by a PM query.
+        objectInstanceFilter:
+          type: string
+          description: A filter that can be used in conjunction with the monitored object class for specifying the set of instances that are referenced by a PM query.
+        '@baseType':
+          type: string
+          description: When sub-classing, this defines the super-class
+        '@schemaLocation':
+          type: string
+          format: uri
+          description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        '@type':
+          type: string
+          description: When sub-classing, this defines the sub-class Extensible name
+    monitoredInstancesCriteria:
+      type: object
+      description: List of monitored instances
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/monitoredInstancesCriteria
+      properties:
+        '@baseType':
+          type: string
+          description: When sub-classing, this defines the super-class
+        '@schemaLocation':
+          type: string
+          format: uri
+          description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        '@type':
+          type: string
+          description: When sub-classing, this defines the sub-class Extensible name
+    performanceIndicatorGroupSpecification:
+      type: array
+      items:
+        type: object
+        required:
+        - name
+        - performanceIndicatorSpecification
+        properties:
+          id:
+            type: string
+            description: unique identifier
+          href:
+            type: string
+            format: uri
+            description: Hyperlink reference
+          name:
+            type: string
+            description: Name of Group specification
+          performanceIndicatorSpecification:
+            type: array
+            items:
+              type: object
+              description: 'PerformanceIndicatorSpecification reference: A PerformanceIndicatorSpecification is a detailed description of a tangible or intangible object made available externally in the form of a PerformanceIndicatorSpecification to customers or other parties playing a party role.'
+              properties:
+                id:
+                  type: string
+                  description: unique identifier
+                href:
+                  type: string
+                  format: uri
+                  description: Hyperlink reference
+                name:
+                  type: string
+                  description: Name of the related entity.
+                version:
+                  type: string
+                  description: Version of the performance indicator specification
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  format: uri
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+                '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+                '@referredType':
+                  type: string
+                  description: The actual type of the target instance when needed for disambiguation.
+              required:
+              - id
+            minItems: 1
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+      description: ''
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/performanceIndicatorGroupSpecification.
+    performanceIndicatorSpecification:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: A product to be created defined by value or existing defined by reference. The polymorphic attributes @type, @schemaLocation & @referredType are related to the product entity and not the RelatedProductRefOrValue class itself. In TMF this is an array of PerformanceIndicatorSpecificationRefOrValue objects; here the NGSI-LD ids of the referenced PerformanceIndicatorSpecification entities (urn:ngsi-ld:PerformanceIndicatorSpecification:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/performanceIndicatorSpecification
+    reportingPeriod:
+      type: string
+      enum:
+      - r_1mn
+      - r_5mn
+      - r_15mn
+      - r_30mn
+      - r_1h
+      - r_24h
+      - na
+      description: Possible values for the reporting period
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/reportingPeriod
+    scheduleDefinition:
+      type: object
+      description: The schedule definition for running jobs.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/scheduleDefinition
+      properties:
+        recurringFrequency:
+          type: string
+          description: 'A recurring frequency to run a job within day that is included in schedule definition, for example: every 5 minutes, 15 minute, 30 minutes, 1 hour'
+        scheduleDefinitionEndTime:
+          type: string
+          format: date-time
+          description: The Endtime of the Schedule Definition. If the attribute is empty the Schedule run forever, not having a time constraint.
+        scheduleDefinitionHourRange:
+          type: string
+          description: A list of time ranges within a specific day that the schedule will be active on, for example 08:00-12:00, 16:00-19:00.
+        scheduleDefinitionStartTime:
+          type: string
+          format: date-time
+          description: The Start time of the Schedule Definition
+        MonthlyScheduleDayOfWeekDefinition:
+          type: object
+          properties:
+            recurringDaySequence:
+              type: string
+            dayOfMonthRecurrence:
+              type: array
+              items:
+                type: object
+                properties:
+                  dates:
+                    type: string
+                    format: date-time
+                  '@baseType':
+                    type: string
+                    description: When sub-classing, this defines the super-class
+                  '@schemaLocation':
+                    type: string
+                    format: uri
+                    description: A URI to a JSON-Schema file that defines additional attributes and relationships
+                  '@type':
+                    type: string
+                    description: When sub-classing, this defines the sub-class Extensible name
+            '@baseType':
+              type: string
+              description: When sub-classing, this defines the super-class
+            '@schemaLocation':
+              type: string
+              format: uri
+              description: A URI to a JSON-Schema file that defines additional attributes and relationships
+            '@type':
+              type: string
+              description: When sub-classing, this defines the sub-class Extensible name
+        WeeklyScheduledDefinition:
+          type: array
+          items:
+            type: object
+            properties:
+              dates:
+                type: string
+                format: date-time
+              '@baseType':
+                type: string
+                description: When sub-classing, this defines the super-class
+              '@schemaLocation':
+                type: string
+                format: uri
+                description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              '@type':
+                type: string
+                description: When sub-classing, this defines the sub-class Extensible name
+          description: The weekly schedule is used to define a schedule that is based on the days of the week, e.g. a schedule that will be active only on Monday and Tuesday.
+        '@baseType':
+          type: string
+          description: When sub-classing, this defines the super-class
+        '@schemaLocation':
+          type: string
+          format: uri
+          description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        '@type':
+          type: string
+          description: When sub-classing, this defines the sub-class Extensible name
+    trackingRecord:
+      type: array
+      items:
+        type: object
+        description: Tracking records allow the tracking of modifications on the problem. The tracking records should not be embedded in the problem to allow retrieving the problem without the tracking records
+        properties:
+          id:
+            type: string
+            description: Identifier of the TrackingRecord
+          description:
+            examples:
+            - - acknowledge
+              - clear
+            type: string
+            description: 'Describes the action being done, such as: ack, clear'
+          systemId:
+            type: string
+            description: Describes the system Id from which the action was done
+          time:
+            type: string
+            format: date-time
+            description: Describes the time at which the action was done
+          user:
+            type: string
+            description: Describes the user doing the action
+          characteristic:
+            type: array
+            items:
+              type: object
+              description: Describes a given characteristic of an object or entity through a name/value pair.
+              required:
+              - name
+              - value
+              properties:
+                id:
+                  type: string
+                  description: Unique identifier of the characteristic
+                name:
+                  type: string
+                  description: Name of the characteristic
+                valueType:
+                  type: string
+                  description: Data type of the value of the characteristic
+                characteristicRelationship:
+                  type: array
+                  items:
+                    type: object
+                    description: Another Characteristic that is related to the current Characteristic;
+                    properties:
+                      id:
+                        type: string
+                        description: Unique identifier of the characteristic
+                      href:
+                        type: string
+                        format: uri
+                        description: Hyperlink reference
+                      relationshipType:
+                        type: string
+                        description: The type of relationship
+                      '@baseType':
+                        type: string
+                        description: When sub-classing, this defines the super-class
+                      '@schemaLocation':
+                        type: string
+                        format: uri
+                        description: A URI to a JSON-Schema file that defines additional attributes and relationships
+                      '@type':
+                        type: string
+                        description: When sub-classing, this defines the sub-class Extensible name
+                value:
+                  description: The value of the characteristic
+                '@baseType':
+                  type: string
+                  description: When sub-classing, this defines the super-class
+                '@schemaLocation':
+                  type: string
+                  format: uri
+                  description: A URI to a JSON-Schema file that defines additional attributes and relationships
+                '@type':
+                  type: string
+                  description: When sub-classing, this defines the sub-class Extensible name
+            description: A generic list of any type of elements. Used for vendor Extensions or loose element encapsulation from other namespaces
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+      description: Tracking records allow the tracking of modifications on the problem. The tracking records should not be embedded in the problem to allow retrieving the problem without the tracking records
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/trackingRecord
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      format: uri
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/@schemaLocation
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''MeasurementCollectionJob'' or a sub-class / extension name. When sub-classing, this defines the sub-class Extensible name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF628_Performance/blob/f958e5c2831aa61286e9356282cf451b16e7a5d2/TMF628-Performance-v4.0.0.swagger.json#/definitions/MeasurementCollectionJob/properties/@type
+  type: object
+  description: Used to control the periodic collection of performance indicators, implemented as a sub-entity of the PM Measurement Job. (TM Forum TMF628 Performance 4.0.0, Swagger definition MeasurementCollectionJob; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - fileTransferData
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/MeasurementCollectionJob/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

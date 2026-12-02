@@ -1,0 +1,115 @@
+Route:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Route
+      description: NGSI-LD Entity type. It must be equal to 'Route'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: Description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    originDock:
+      type: string
+      format: uri
+      description: The dock in a station from where the vehicle departed (edintvc:originDock).
+      x-ngsi:
+        type: Relationship
+    destinationDock:
+      type: string
+      format: uri
+      description: The dock in a station where the vehicle's route ends (edintvc:destinationDock).
+      x-ngsi:
+        type: Relationship
+    originSpot:
+      type: string
+      format: uri
+      description: The parking spot from where the vehicle's route starts (edintvc:originSpot), edint-aparcamiento's ParkingSpot.
+      x-ngsi:
+        type: Relationship
+    destinationSpot:
+      type: string
+      format: uri
+      description: The parking spot where the vehicle's route ends (edintvc:destinationSpot), edint-aparcamiento's ParkingSpot.
+      x-ngsi:
+        type: Relationship
+    hasWaypoint:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: The Waypoint(s) of this route, e.g. reported by a vehicle with GPS (edintvc:hasWaypoint).
+      x-ngsi:
+        type: Relationship
+    madeByVehicle:
+      type: string
+      format: uri
+      description: The SharedVehicle that made this route (edintvc:madeByVehicle).
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: The path traveled to get from an origin to a destination, for a shared vehicle trip (edintvc:Route).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: EDINT,Transportation
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/edint-vehiculos-compartidos/models/Route/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

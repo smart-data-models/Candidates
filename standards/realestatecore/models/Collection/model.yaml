@@ -1,0 +1,116 @@
+Collection:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Collection
+      description: NGSI-LD Entity type. It must be equal to 'Collection'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    name:
+      type: string
+      description: Human-readable name (REC 'name' in DTDL, rdfs:label in the SHACL source).
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    description:
+      type: string
+      description: A description of this item. Not a REC term.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    identifiers:
+      type: object
+      additionalProperties:
+        type: string
+      description: Map of external identifiers for this entity, keyed by the namespace/system that issued them (REC 'identifiers', DTDL Map<string,string>).
+      x-ngsi:
+        type: Property
+    customTags:
+      type: object
+      additionalProperties:
+        type: boolean
+      description: Map of free-form boolean tags (REC 'customTags', DTDL Map<string,boolean>).
+      x-ngsi:
+        type: Property
+    customProperties:
+      type: object
+      additionalProperties:
+        type: object
+        additionalProperties:
+          type: string
+      description: 'Namespaced extension properties: a map from namespace to a map of property name to string value (REC ''customProperties'', DTDL Map<string,Map<string,string>>).'
+      x-ngsi:
+        type: Property
+    recClass:
+      type: string
+      format: uri
+      enum:
+      - https://w3id.org/rec#Apartment
+      - https://w3id.org/rec#Campus
+      - https://w3id.org/rec#Collection
+      - https://w3id.org/rec#EquipmentCollection
+      - https://w3id.org/rec#FurnitureCollection
+      - https://w3id.org/rec#Portfolio
+      - https://w3id.org/rec#Premises
+      - https://w3id.org/rec#RealEstate
+      description: 'The specific RealEstateCore class of this entity (rdf:type), as the class IRI. REC 4.1 declares 8 non-deprecated classes in the rec:Collection hierarchy (this class and all its subclasses), all allowed here: Apartment; Campus; Collection; EquipmentCollection; FurnitureCollection; Portfolio; Premises; RealEstate.'
+      x-ngsi:
+        type: Relationship
+    includes:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: 'Members of this collection (rec:includes). REC constrains the target per subclass: Apartment includes Rooms; Campus, Premises and RealEstate include Architecture (Site/Building/Level/Room/Zone); EquipmentCollection includes Equipment; FurnitureCollection includes Furniture; Portfolio includes anything.'
+      x-ngsi:
+        type: Relationship
+    documentation:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Documents describing this entity (rec:Document, e.g. manuals, drawings, contracts), as URIs.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: An administrative grouping of entities that are addressed and treated as a unit for some purpose (rec:Collection, RealEstateCore 4.1). The specific collection (Apartment, Campus, Portfolio, Premises, RealEstate, EquipmentCollection, FurnitureCollection) is carried in recClass. Brick collection classes that REC places under Collection are covered by the brick-schema candidate's Collection model.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: RealEstateCore,REC,SmartBuildings,RealEstate
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/realestatecore/models/Collection/schema.json
+  x-license-url: https://spdx.org/licenses/BSD-3-Clause.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

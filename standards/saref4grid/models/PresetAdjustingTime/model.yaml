@@ -1,0 +1,71 @@
+PresetAdjustingTime:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - PresetAdjustingTime
+      description: NGSI-LD Entity type. It must be equal to 'PresetAdjustingTime'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    hasPresetTime:
+      type: string
+      format: date-time
+      description: It pre-sets the clock time to a new value.
+      x-ngsi:
+        type: Property
+    hasValidityIntervalStart:
+      type: string
+      format: date-time
+      description: It defines the start of a validity interval within which the new time can be activated.
+      x-ngsi:
+        type: Property
+    hasValidityIntervalEnd:
+      type: string
+      format: date-time
+      description: It defines the end of a validity interval within which the new time can be activated.
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4grid/PresetAdjustingTime. This class represents the parameters that are needed by a clock to modify its time. Subclass of SAREF4GRID's own ComplexActionOperationInput; inherits obtainInputFromObis (documented on the CosemOperationInput model and not repeated here).
+  required:
+  - id
+  - type
+  - hasPresetTime
+  - hasValidityIntervalStart
+  - hasValidityIntervalEnd
+  x-version: 0.0.1
+  x-model-tags: SAREF4GRID,SmartGrid,COSEM,RemoteControl
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4grid/models/PresetAdjustingTime/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4grid
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

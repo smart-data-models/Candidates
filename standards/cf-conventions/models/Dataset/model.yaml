@@ -1,0 +1,107 @@
+Dataset:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity.
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Dataset
+      description: NGSI-LD Entity type. It must be equal to 'Dataset'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    comment:
+      description: 'Miscellaneous information about the data or methods used to produce it. (CF 1.13 Appendix A: type string; used on global attribute, coordinate variables, data variables; defined in Section 2.6.2, Description of file contents.)'
+      x-ngsi:
+        type: Property
+        model: https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#attribute-appendix/comment
+      type: string
+    Conventions:
+      description: 'Name of the conventions followed by the dataset. Section 2.6.1: files following CF 1.13 must set it to a string containing CF-1.13; several conventions may be listed, separated by blanks or commas. (CF 1.13 Appendix A: type string; used on global attribute; defined in NUG Appendix A, Attribute Conventions.)'
+      x-ngsi:
+        type: Property
+        model: https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#attribute-appendix/Conventions
+      type: string
+      pattern: CF-1\.[0-9]+
+    external_variables:
+      description: 'Identifies variables which are named by cell_measures attributes in the file but which are not present in the file. (CF 1.13 Appendix A: type string; used on global attribute; defined in Section 2.6.3, External variables, Section 7.2, Cell Measures.)'
+      x-ngsi:
+        type: Property
+        model: https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#attribute-appendix/external_variables
+      type: string
+    featureType:
+      description: 'Specifies the type of discrete sampling geometry to which the data in the scope of this attribute belongs, and implies that all data variables in the scope of this attribute contain collections of features of that type. Section 9.4 / Table 9.1: one of point, timeSeries, trajectory, profile, timeSeriesProfile, trajectoryProfile (case-insensitive). (CF 1.13 Appendix A: type string; used on global attribute; defined in Section 9.4, The featureType attribute.)'
+      x-ngsi:
+        type: Property
+        model: https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#attribute-appendix/featureType
+      type: string
+      pattern: ^([pP][oO][iI][nN][tT]|[tT][iI][mM][eE][sS][eE][rR][iI][eE][sS]|[tT][rR][aA][jJ][eE][cC][tT][oO][rR][yY]|[pP][rR][oO][fF][iI][lL][eE]|[tT][iI][mM][eE][sS][eE][rR][iI][eE][sS][pP][rR][oO][fF][iI][lL][eE]|[tT][rR][aA][jJ][eE][cC][tT][oO][rR][yY][pP][rR][oO][fF][iI][lL][eE])$
+    history:
+      description: 'List of the applications that have modified the original data. (CF 1.13 Appendix A: type string; used on global attribute, group attribute; defined in NUG Appendix A, Attribute Conventions.)'
+      x-ngsi:
+        type: Property
+        model: https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#attribute-appendix/history
+      type: string
+    institution:
+      description: 'Where the original data was produced. (CF 1.13 Appendix A: type string; used on global attribute, data variables; defined in Section 2.6.2, Description of file contents.)'
+      x-ngsi:
+        type: Property
+        model: https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#attribute-appendix/institution
+      type: string
+    references:
+      description: 'References that describe the data or methods used to produce it. (CF 1.13 Appendix A: type string; used on global attribute, data variables; defined in Section 2.6.2, Description of file contents.)'
+      x-ngsi:
+        type: Property
+        model: https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#attribute-appendix/references
+      type: string
+    cfSource:
+      description: 'Method of production of the original data. (CF 1.13 Appendix A: type string; used on global attribute, data variables; defined in Section 2.6.2, Description of file contents.) CF attribute ''source'', renamed because ''source'' is the Smart Data Models common source property.'
+      x-ngsi:
+        type: Property
+        model: https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#attribute-appendix/source
+      type: string
+    title:
+      description: 'Short description of the file contents. (CF 1.13 Appendix A: type string; used on global attribute, group attribute; defined in NUG Appendix A, Attribute Conventions.)'
+      x-ngsi:
+        type: Property
+        model: https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#attribute-appendix/title
+      type: string
+  type: object
+  description: A CF-netCDF dataset (one netCDF file or aggregation), described by its CF global attributes (CF Metadata Conventions 1.13, Section 2.6 and Appendix A, attributes with use G/Gr). Attribute names are kept verbatim except 'source' -> 'cfSource' and 'location' -> 'cfLocation'.
+  required:
+  - id
+  - type
+  - Conventions
+  x-version: 0.0.1
+  x-model-tags: CF,CFConventions,netCDF,Climate,Forecast,Earth observation,Environment
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/cf-conventions/models/Dataset/schema.json
+  x-license-url: https://spdx.org/licenses/CC0-1.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,439 @@
+ProductStock:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:ProductStock:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ProductStock
+      description: NGSI-LD Entity type. It must be equal to 'ProductStock'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:ProductStock:<tmfId>. Unique identifier of the ProductStock
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/id
+    href:
+      type: string
+      description: Reference of the ProductStock
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/href
+    creationDate:
+      type: string
+      format: date-time
+      description: Date when the ProductStock was created (whatever its status).
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/creationDate
+    description:
+      type: string
+      description: Free-text description of the ProductStock
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/description
+    lastInventoryDate:
+      type: string
+      format: date-time
+      description: Last inventory count date for this ProductStock.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/lastInventoryDate
+    lastUpdate:
+      type: string
+      format: date-time
+      description: Last date when the ProductStock record was updated.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/lastUpdate
+    name:
+      type: string
+      description: Name of the ProductStock
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/name
+    replenishmentDate:
+      type: string
+      format: date-time
+      description: Planned date for future replenishment for this ProductStock.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/replenishmentDate
+    stockLevelCategory:
+      type: string
+      description: Category of the ProductStock
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/stockLevelCategory
+    channel:
+      type: array
+      items:
+        type: object
+        description: The channel to which the resource reference to. e.g. channel for selling product offerings, channel for opening a trouble ticket etc..
+        properties:
+          id:
+            type: string
+            description: unique identifier
+          href:
+            type: string
+            format: uri
+            description: Hyperlink reference
+          name:
+            type: string
+            description: Name of the channel.
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@referredType':
+            type: string
+            description: The actual type of the target instance when needed for disambiguation.
+        required:
+        - id
+      description: The channel to which the resource reference to. e.g. channel for selling product offerings, channel for opening a trouble ticket etc..
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/channel
+    marketSegment:
+      type: array
+      items:
+        type: object
+        description: provides references to the corresponding market segment as target of product offerings. A market segment is grouping of Parties, GeographicAreas, SalesChannels, and so forth.
+        properties:
+          id:
+            type: string
+            description: Unique identifier of the market segment
+          href:
+            type: string
+            description: Reference of the market segment
+          name:
+            type: string
+            description: Name of the market segment
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@referredType':
+            type: string
+            description: (Class) type of the referred market segment
+        required:
+        - id
+      description: provides references to the corresponding market segment as target of a product stock. A market segment is grouping of Parties, GeographicAreas, SalesChannels, and so forth.
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/marketSegment
+    maxStockLevel:
+      type: object
+      description: An amount in a given unit
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/maxStockLevel
+      properties:
+        amount:
+          default: 1
+          type: number
+          format: float
+          description: Numeric value in a given unit
+        units:
+          type: string
+          description: Unit
+    minStockLevel:
+      type: object
+      description: An amount in a given unit
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/minStockLevel
+      properties:
+        amount:
+          default: 1
+          type: number
+          format: float
+          description: Numeric value in a given unit
+        units:
+          type: string
+          description: Unit
+    place:
+      type: object
+      description: Used to define a place useful for the ProductStock for example a geographical place where the Product Stock is located
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/place
+      required:
+      - role
+      properties:
+        id:
+          type: string
+          description: Unique identifier of the place
+        href:
+          type: string
+          description: Unique reference of the place
+        name:
+          type: string
+          description: A user-friendly name for the place, such as [Paris Store], [London Store], [Main Home]
+        role:
+          type: string
+        '@baseType':
+          type: string
+          description: When sub-classing, this defines the super-class
+        '@schemaLocation':
+          type: string
+          format: uri
+          description: A URI to a JSON-Schema file that defines additional attributes and relationships
+        '@type':
+          type: string
+          description: When sub-classing, this defines the sub-class Extensible name
+        '@referredType':
+          type: string
+          description: The actual type of the target instance when needed for disambiguation.
+    productStockLevel:
+      type: object
+      description: An amount in a given unit
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/productStockLevel
+      properties:
+        amount:
+          default: 1
+          type: number
+          format: float
+          description: Numeric value in a given unit
+        units:
+          type: string
+          description: Unit
+    productStockRelationship:
+      type: array
+      items:
+        type: object
+        description: Linked product stock with a type relationship.
+        required:
+        - relationshipType
+        properties:
+          relationshipType:
+            type: string
+            description: The type of relationship between product stock
+          stockLevel:
+            type: object
+            description: A product stock in relationship with this product stock
+            properties:
+              id:
+                type: string
+                description: unique identifier
+              href:
+                type: string
+                format: uri
+                description: Hyperlink reference
+              name:
+                type: string
+                description: Name of the ProductStockRef
+              '@baseType':
+                type: string
+                description: When sub-classing, this defines the super-class
+              '@schemaLocation':
+                type: string
+                format: uri
+                description: A URI to a JSON-Schema file that defines additional attributes and relationships
+              '@type':
+                type: string
+                description: When sub-classing, this defines the sub-class Extensible name
+              '@referredType':
+                type: string
+                description: The actual type of the target instance when needed for disambiguation.
+            required:
+            - id
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+      description: relationship to other product stock
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/productStockRelationship
+    productStockStatusType:
+      type: string
+      enum:
+      - reserved
+      - available
+      - unavailable
+      - unknown
+      description: The status of the ProductStock, such as available, unavailable, reserved, unknown
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/productStockStatusType
+    productStockUsageType:
+      type: string
+      enum:
+      - inTransit
+      - onDisplay
+      - damaged
+      - returned
+      - replenishmentInProgress
+      - inShop
+      description: The usage type of the ProductStock, such as inTransit, damaged, onDisplay, etc..
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/productStockUsageType
+    relatedParty:
+      type: array
+      items:
+        type: object
+        description: Related Entity reference. A related party defines party or party role linked to a specific entity.
+        required:
+        - '@referredType'
+        - id
+        properties:
+          id:
+            type: string
+            description: unique identifier
+          href:
+            type: string
+            format: uri
+            description: Hyperlink reference
+          name:
+            type: string
+            description: Name of the related entity.
+          role:
+            type: string
+            description: Role played by the related party
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            format: uri
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@referredType':
+            type: string
+            description: The actual type of the target instance when needed for disambiguation.
+      description: A list of related party references (RelatedParty [*]). A related party defines party or party role linked to a specific entity
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/relatedParty
+    reorderQuantity:
+      type: object
+      description: An amount in a given unit
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/reorderQuantity
+      properties:
+        amount:
+          default: 1
+          type: number
+          format: float
+          description: Numeric value in a given unit
+        units:
+          type: string
+          description: Unit
+    resource:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: The Resource managed through this ProductStock is used. In TMF this is an array of ResourceRef objects; here the NGSI-LD ids of the referenced Resource entities (urn:ngsi-ld:Resource:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/resource
+    stockLevelAlert:
+      type: object
+      description: An amount in a given unit
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/stockLevelAlert
+      properties:
+        amount:
+          default: 1
+          type: number
+          format: float
+          description: Numeric value in a given unit
+        units:
+          type: string
+          description: Unit
+    stockedProduct:
+      type: string
+      format: uri
+      description: Product stocked in this product stock - could be via a productSpecification, a ProductSpecification + valued characteristic, etc. In TMF this is a ProductRefOrValue object; here the NGSI-LD id of the referenced Product entity (urn:ngsi-ld:Product:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/stockedProduct
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      format: uri
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/@schemaLocation
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''ProductStock'' or a sub-class / extension name. When sub-classing, this defines the sub-class Extensible name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF687_StockManagement/blob/v4.0.0/TMF687-Stock-v4.0.0.swagger.json#/definitions/ProductStock/properties/@type
+  type: object
+  description: ProductStock is a base class for defining a product (or configured product with values characteristic) stock level. (TM Forum TMF687 Stock Management 4.0.0, Swagger definition ProductStock; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - productStockLevel
+  - stockedProduct
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/ProductStock/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

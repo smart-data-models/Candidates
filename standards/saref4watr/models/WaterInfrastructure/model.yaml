@@ -1,0 +1,87 @@
+WaterInfrastructure:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - WaterInfrastructure
+      description: NGSI-LD Entity type. It must be equal to 'WaterInfrastructure'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    location:
+      type: object
+      description: Geoproperty. Geojson reference to the item. Maps to geo:hasGeometry in the SAREF4WATR/GeoSPARQL ontology.
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+        coordinates:
+          type: array
+          items:
+            type: number
+    isDesignedFor:
+      type: array
+      items:
+        type: string
+        enum:
+        - DrinkingWater
+        - RawWater
+        - Stormwater
+        - Wastewater
+      description: The kind(s) of water this infrastructure is designed for, drawn from the SAREF4WATR WaterKind taxonomy. Maps to s4watr:isDesignedFor.
+      x-ngsi:
+        type: Property
+    isIntendedFor:
+      type: array
+      items:
+        type: string
+        enum:
+        - Agriculture
+        - Aquaculture
+        - Domestic
+        - Industry
+        - Recreation
+      description: The intended use(s) of this infrastructure, drawn from the SAREF4WATR WaterUse taxonomy. Maps to s4watr:isIntendedFor.
+      x-ngsi:
+        type: Property
+  type: object
+  description: 'https://saref.etsi.org/saref4watr/WaterInfrastructure. A water infrastructure is the set of facilities, services, and installations needed for water management. Subclass of geo:Feature, saref:FeatureOfInterest and s4syst:System per the SAREF4WATR ontology (imported classes, not separately modeled). This is the root of the SAREF4WATR infrastructure hierarchy: DistributionSystem, StorageInfrastructure, MonitoringInfrastructure (and its own subclass GaugingStation), TreatmentPlant and HydroelectricPowerPlant all subclass this class and inherit, without repeating, its base properties (id/type/dateCreated/dateModified/source/dataProvider/location) plus isDesignedFor and isIntendedFor. Own properties: isDesignedFor, isIntendedFor.'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4WATR,Water,Infrastructure
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4watr/models/WaterInfrastructure/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/saref4watr
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

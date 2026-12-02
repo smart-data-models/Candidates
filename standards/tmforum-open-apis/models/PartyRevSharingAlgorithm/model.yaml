@@ -1,0 +1,297 @@
+PartyRevSharingAlgorithm:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:PartyRevSharingAlgorithm:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - PartyRevSharingAlgorithm
+      description: NGSI-LD Entity type. It must be equal to 'PartyRevSharingAlgorithm'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''PartyRevSharingAlgorithm'' or a sub-class / extension name. When sub-classing, this defines the sub-class Extensible name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF736_RevenueSharingAlgorithmManagement/blob/v5.0.0/TMF736-Revenue_Sharing_Algorithm_Management-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@type
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF736_RevenueSharingAlgorithmManagement/blob/v5.0.0/TMF736-Revenue_Sharing_Algorithm_Management-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF736_RevenueSharingAlgorithmManagement/blob/v5.0.0/TMF736-Revenue_Sharing_Algorithm_Management-v5.0.0.oas.yaml#/components/schemas/Extensible/properties/@schemaLocation
+    href:
+      type: string
+      description: Hyperlink reference
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF736_RevenueSharingAlgorithmManagement/blob/v5.0.0/TMF736-Revenue_Sharing_Algorithm_Management-v5.0.0.oas.yaml#/components/schemas/Addressable/properties/href
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:PartyRevSharingAlgorithm:<tmfId>. unique identifier
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF736_RevenueSharingAlgorithmManagement/blob/v5.0.0/TMF736-Revenue_Sharing_Algorithm_Management-v5.0.0.oas.yaml#/components/schemas/Addressable/properties/id
+    name:
+      type: string
+      description: The name of party revenue sharing algorithm
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF736_RevenueSharingAlgorithmManagement/blob/v5.0.0/TMF736-Revenue_Sharing_Algorithm_Management-v5.0.0.oas.yaml#/components/schemas/PartyRevSharingAlgorithm/properties/name
+    description:
+      type: string
+      description: The description of party revenue sharing algorithm
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF736_RevenueSharingAlgorithmManagement/blob/v5.0.0/TMF736-Revenue_Sharing_Algorithm_Management-v5.0.0.oas.yaml#/components/schemas/PartyRevSharingAlgorithm/properties/description
+    policy:
+      type: array
+      items:
+        allOf:
+        - allOf:
+          - '@type':
+              type: string
+              description: When sub-classing, this defines the sub-class Extensible name
+            '@baseType':
+              type: string
+              description: When sub-classing, this defines the super-class
+            '@schemaLocation':
+              type: string
+              description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          - href:
+              type: string
+              description: Hyperlink reference
+            id:
+              type: string
+              description: unique identifier
+          - id:
+              type: string
+              description: The identifier of the referred entity.
+            href:
+              type: string
+              description: The URI of the referred entity.
+            name:
+              type: string
+              description: Name of the referred entity.
+            '@referredType':
+              type: string
+              description: The actual type of the target instance when needed for disambiguation.
+        - id:
+            type: string
+            description: unique identifier
+          href:
+            type: string
+            description: Hyperlink reference
+          version:
+            type: string
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class Extensible name
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+      minItems: 1
+      description: The policy type algorithm to calculate revenue share
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF736_RevenueSharingAlgorithmManagement/blob/v5.0.0/TMF736-Revenue_Sharing_Algorithm_Management-v5.0.0.oas.yaml#/components/schemas/PartyRevSharingAlgorithm/properties/policy
+    conditionVariable:
+      type: array
+      items:
+        allOf:
+        - type: object
+          description: Base entity schema for use in TMForum Open-APIs
+          x-ngsi:
+            type: Property
+          allOf:
+          - '@type':
+              type: string
+              description: When sub-classing, this defines the sub-class Extensible name
+            '@baseType':
+              type: string
+              description: When sub-classing, this defines the super-class
+            '@schemaLocation':
+              type: string
+              description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          - href:
+              type: string
+              description: Hyperlink reference
+            id:
+              type: string
+              description: unique identifier
+        - value:
+            description: The value of variable
+            type: string
+          policyCondition:
+            allOf:
+            - allOf:
+              - $ref: '#/$defs/Extensible'
+              - $ref: '#/$defs/Addressable'
+              - id:
+                  type: string
+                  description: The identifier of the referred entity.
+                href:
+                  type: string
+                  description: The URI of the referred entity.
+                name:
+                  type: string
+                  description: Name of the referred entity.
+                '@referredType':
+                  type: string
+                  description: The actual type of the target instance when needed for disambiguation.
+            - type: object
+              description: Reference to managed PolicyCondition object
+              properties:
+                '@type':
+                  type: string
+          policyConditionVariable:
+            allOf:
+            - allOf:
+              - $ref: '#/$defs/Extensible'
+              - $ref: '#/$defs/Addressable'
+              - id:
+                  type: string
+                  description: The identifier of the referred entity.
+                href:
+                  type: string
+                  description: The URI of the referred entity.
+                name:
+                  type: string
+                  description: Name of the referred entity.
+                '@referredType':
+                  type: string
+                  description: The actual type of the target instance when needed for disambiguation.
+            - type: object
+              description: Reference to PolicyVariable object
+              properties:
+                '@type':
+                  type: string
+      description: The policy condition variables of the policy to calculate revenue share
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF736_RevenueSharingAlgorithmManagement/blob/v5.0.0/TMF736-Revenue_Sharing_Algorithm_Management-v5.0.0.oas.yaml#/components/schemas/PartyRevSharingAlgorithm/properties/conditionVariable
+    actionVariable:
+      type: array
+      items:
+        allOf:
+        - type: object
+          description: Base entity schema for use in TMForum Open-APIs
+          x-ngsi:
+            type: Property
+          allOf:
+          - '@type':
+              type: string
+              description: When sub-classing, this defines the sub-class Extensible name
+            '@baseType':
+              type: string
+              description: When sub-classing, this defines the super-class
+            '@schemaLocation':
+              type: string
+              description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          - href:
+              type: string
+              description: Hyperlink reference
+            id:
+              type: string
+              description: unique identifier
+        - value:
+            description: The value of variable
+            type: string
+          policyAction:
+            allOf:
+            - allOf:
+              - $ref: '#/$defs/Extensible'
+              - $ref: '#/$defs/Addressable'
+              - id:
+                  type: string
+                  description: The identifier of the referred entity.
+                href:
+                  type: string
+                  description: The URI of the referred entity.
+                name:
+                  type: string
+                  description: Name of the referred entity.
+                '@referredType':
+                  type: string
+                  description: The actual type of the target instance when needed for disambiguation.
+            - type: object
+              description: Reference to PolicyAction object
+              properties:
+                '@type':
+                  type: string
+          policyActionVariable:
+            allOf:
+            - allOf:
+              - $ref: '#/$defs/Extensible'
+              - $ref: '#/$defs/Addressable'
+              - id:
+                  type: string
+                  description: The identifier of the referred entity.
+                href:
+                  type: string
+                  description: The URI of the referred entity.
+                name:
+                  type: string
+                  description: Name of the referred entity.
+                '@referredType':
+                  type: string
+                  description: The actual type of the target instance when needed for disambiguation.
+            - type: object
+              description: Reference to PolicyVariable object
+              properties:
+                '@type':
+                  type: string
+      description: The policy action variables of the policy to calculate revenue share
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF736_RevenueSharingAlgorithmManagement/blob/v5.0.0/TMF736-Revenue_Sharing_Algorithm_Management-v5.0.0.oas.yaml#/components/schemas/PartyRevSharingAlgorithm/properties/actionVariable
+  type: object
+  description: The PartyRevSharingAlgorithm resource is policy type of algorithm to calculate revenue share (TM Forum TMF736 Revenue Sharing Algorithm Management 5.0.0, OpenAPI component PartyRevSharingAlgorithm; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  - tmfType
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/PartyRevSharingAlgorithm/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

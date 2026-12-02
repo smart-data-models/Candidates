@@ -1,0 +1,170 @@
+ServiceCatalog:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:ServiceCatalog:<tmfId>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - ServiceCatalog
+      description: NGSI-LD Entity type. It must be equal to 'ServiceCatalog'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    tmfId:
+      type: string
+      description: Renamed from TMF 'id' (NGSI-LD reserved term); the NGSI-LD id is urn:ngsi-ld:ServiceCatalog:<tmfId>. Unique identifier of the ServiceCatalog
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCatalog/properties/id
+    href:
+      type: string
+      description: Unique reference of the service catalog
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCatalog/properties/href
+    description:
+      type: string
+      description: Description of this catalog
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCatalog/properties/description
+    lastUpdate:
+      type: string
+      format: date-time
+      description: Date and time of the last update
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCatalog/properties/lastUpdate
+    lifecycleStatus:
+      type: string
+      description: Used to indicate the current lifecycle status
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCatalog/properties/lifecycleStatus
+    name:
+      type: string
+      description: Name of the service catalog
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCatalog/properties/name
+    version:
+      type: string
+      description: ServiceCatalog version
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCatalog/properties/version
+    category:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: List of service categories associated with this catalog. In TMF this is an array of ServiceCategoryRef objects; here the NGSI-LD ids of the referenced ServiceCategory entities (urn:ngsi-ld:ServiceCategory:<tmf id>). Inline values and reference metadata (href, name, @referredType) are not kept.
+      x-ngsi:
+        type: Relationship
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCatalog/properties/category
+    relatedParty:
+      type: array
+      items:
+        type: object
+        description: RelatedParty reference. A related party defines party or party role linked to a specific entity.
+        properties:
+          id:
+            type: string
+            description: Unique identifier of a related party
+          href:
+            type: string
+            description: Reference of the related party, could be a party reference or a party role reference
+          name:
+            type: string
+            description: Name of the related party
+          role:
+            type: string
+            description: Role of the related party.
+          '@baseType':
+            type: string
+            description: When sub-classing, this defines the super-class
+          '@schemaLocation':
+            type: string
+            description: A URI to a JSON-Schema file that defines additional attributes and relationships
+          '@type':
+            type: string
+            description: When sub-classing, this defines the sub-class entity name
+          '@referredType':
+            type: string
+            description: The actual type of the target instance when needed for disambiguation.
+      description: List of parties or party roles related to this category
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCatalog/properties/relatedParty
+    validFor:
+      type: object
+      description: The period for which the service catalog is valid
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCatalog/properties/validFor
+      properties:
+        endDateTime:
+          type: string
+          format: date-time
+          description: End of the time period, using IETC-RFC-3339 format
+        startDateTime:
+          type: string
+          format: date-time
+          description: Start of the time period, using IETC-RFC-3339 format. If you define a start, you must also define an end
+    tmfBaseType:
+      type: string
+      description: Renamed from TMF '@baseType' (JSON-LD keyword). When sub-classing, this defines the super-class
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCatalog/properties/@baseType
+    tmfSchemaLocation:
+      type: string
+      format: uri
+      description: Renamed from TMF '@schemaLocation' (JSON-LD keyword). A URI to a JSON-Schema file that defines additional attributes and relationships
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCatalog/properties/@schemaLocation
+    tmfType:
+      type: string
+      description: 'Renamed from TMF ''@type'' (JSON-LD keyword). TMF class name of the instance: ''ServiceCatalog'' or a sub-class / extension name. When sub-classing, this defines the sub-class entity name'
+      x-ngsi:
+        type: Property
+        model: https://github.com/tmforum-apis/TMF633_ServiceCatalog/blob/v4.0.0/TMF633-ServiceCatalog-4.0.0.swagger.json#/definitions/ServiceCatalog/properties/@type
+  type: object
+  description: The root entity for service catalog management. A service catalog is a group of service specifications made available through service candidates that an organization provides to the consumers (internal consumers like its employees or B2B customers or B2C customers). A service catalog typically includes name, description and time period that is valid for. It will have a list of ServiceCandidate catalog items. A ServiceCandidate is an entity that makes a ServiceSpecification available to a catalog. A ServiceCandidate and its associated ServiceSpecification may be published - made visible -in any number of ServiceCatalogs, or in none. (TM Forum TMF633 Service Catalog Management 4.0.0, Swagger definition ServiceCatalog; attribute names kept verbatim except the NGSI-LD reserved terms / JSON-LD keywords renamed with a tmf prefix (id, @type, @baseType, @schemaLocation, ...); deprecated attributes left out.)
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: TMForum,OpenAPI,ODA,Telecom
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/tmforum-open-apis/models/ServiceCatalog/schema.json
+  x-license-url: https://spdx.org/licenses/Apache-2.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

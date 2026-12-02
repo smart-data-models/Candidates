@@ -1,0 +1,74 @@
+NumberRange:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - NumberRange
+      description: NGSI-LD Entity type. It must be equal to 'NumberRange'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    endOfRange:
+      type: object
+      properties:
+        value:
+          type: number
+          description: Numeric value.
+        unitCode:
+          type: string
+          description: Unit of measure code (UN/CEFACT common code where applicable).
+      description: 'This property indicates the end of a number range. Models saref:PropertyValue (core SAREF, not itself translated in this candidate): a value with its unit of measure.'
+      x-ngsi:
+        type: Property
+    startOfRange:
+      type: object
+      properties:
+        value:
+          type: number
+          description: Numeric value.
+        unitCode:
+          type: string
+          description: Unit of measure code (UN/CEFACT common code where applicable).
+      description: 'This property indicates the start of a number range. Models saref:PropertyValue (core SAREF, not itself translated in this candidate): a value with its unit of measure.'
+      x-ngsi:
+        type: Property
+  type: object
+  description: https://saref.etsi.org/saref4ener/NumberRange. This class describes a range via a datatype property indicating the start of the range and another datatype property indicating the end of the range. Subclass of Thing (http://www.w3.org/2002/07/owl#Thing, not itself translated in this candidate).
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: SAREF4ENER,DataPointsTimeSeries
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/saref4ener/models/NumberRange/schema.json
+  x-license-url: https://spdx.org/licenses/BSD-3-Clause.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

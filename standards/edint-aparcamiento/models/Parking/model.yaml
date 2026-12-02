@@ -1,0 +1,241 @@
+Parking:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - Parking
+      description: NGSI-LD Entity type. It must be equal to 'Parking'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification of the entity. This will usually be allocated by the storage platform.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    name:
+      type: string
+      description: Name of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/name
+    alternateName:
+      type: string
+      description: An alternative name for this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/alternateName
+    description:
+      type: string
+      description: Description of this item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/description
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    seeAlso:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: list of uri pointing to additional resources about the item.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/URL
+    location:
+      type: object
+      description: Geojson reference to the item. Point providing the geographical position of the entity.
+      x-ngsi:
+        type: GeoProperty
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+        coordinates:
+          type: array
+          minItems: 2
+          items:
+            type: number
+          description: Coordinates of the Point, in WGS84 [longitude, latitude] order.
+          x-ngsi:
+            type: Property
+      required:
+      - type
+      - coordinates
+    address:
+      type: object
+      description: The mailing address.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/address
+      properties:
+        streetAddress:
+          type: string
+          description: ''
+          x-ngsi:
+            type: Property
+            model: https://schema.org/streetAddress.
+        addressLocality:
+          type: string
+          description: ''
+          x-ngsi:
+            type: Property
+            model: https://schema.org/addressLocality.
+        postalCode:
+          type: string
+          description: ''
+          x-ngsi:
+            type: Property
+            model: https://schema.org/postalCode.
+        addressRegion:
+          type: string
+          description: ''
+          x-ngsi:
+            type: Property
+            model: https://schema.org/addressRegion.
+        addressCountry:
+          type: string
+          description: ''
+          x-ngsi:
+            type: Property
+            model: https://schema.org/addressCountry.
+    infrastructureType:
+      type: string
+      format: uri
+      description: Reference to a concept of edint-infraestructura's InfrastructureType controlled vocabulary. Inherited from Facility.
+      x-ngsi:
+        type: Relationship
+    belongsTo:
+      type: string
+      format: uri
+      description: Territorial unit (e.g. city district / 'Barrio') the parking belongs to. Inherited from Facility.
+      x-ngsi:
+        type: Relationship
+    containsFacility:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Other Facility entities physically contained within this one. Inherited from Facility.
+      x-ngsi:
+        type: Relationship
+    hasObservationPoint:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: The ObservationPoint(s) associated with this parking, where access sensors are deployed (edint-infraestructura's ObservationPoint). Inherited from Facility; this is the ontology's own stated link between Parking and the Infrastructure ontology's sensor representation.
+      x-ngsi:
+        type: Relationship
+    hasRegisteredOwner:
+      type: string
+      format: uri
+      description: The Organization that is the registered owner of this parking (edint-infraestructura's Organization). Inherited from Facility.
+      x-ngsi:
+        type: Relationship
+    openingHours:
+      type: string
+      description: The general opening hours, e.g. 'Mo-Fr 09:00-21:00; Sa 09:00-15:00'. Inherited from Facility.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/openingHours
+    accessibility:
+      type: string
+      description: Accessibility of the parking. Inherited from Facility (added there in source ontology v0.2.1).
+      x-ngsi:
+        type: Property
+    isCadastralProperty:
+      type: string
+      format: uri
+      description: Reference to the corresponding CadastralProperty entity in the city registry. Inherited from Facility (added there in source ontology v0.2.1).
+      x-ngsi:
+        type: Relationship
+    locatedInZone:
+      type: string
+      format: uri
+      description: Reference to the RegulatedZone the parking is located in (edint-zona-regulatoria's RegulatedZone). Inherited from Facility (added there in source ontology v0.2.1).
+      x-ngsi:
+        type: Relationship
+    parkingType:
+      type: string
+      enum:
+      - OnStreet
+      - OffStreet
+      description: Whether this is on-street parking (edintapar:OnStreetParking) or off-street parking (edintapar:OffStreetParking) -- the source ontology's only two concrete subclasses of Parking, collapsed into a single entity since bare 'Parking' is never directly instantiated in the source's own real example data. 'isPartOfZone' below only applies when this is 'OnStreet'.
+      x-ngsi:
+        type: Property
+    isPartOfZone:
+      type: string
+      format: uri
+      description: The RegulatedParkingZone this (on-street) parking belongs to (edintapar:isPartOfZone, edint-zona-regulatoria's RegulatedZone with zoneType=RegulatedParkingZone). Only declared on OnStreetParking in the source ontology; only meaningful when parkingType is 'OnStreet'.
+      x-ngsi:
+        type: Relationship
+    hasParkingFee:
+      type: string
+      format: uri
+      description: The ParkingFee that applies to this parking (edintapar:hasParkingFee).
+      x-ngsi:
+        type: Relationship
+    hasParkingSpot:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: The individual ParkingSpot(s) this parking contains (edintapar:hasParkingSpot).
+      x-ngsi:
+        type: Relationship
+    hasSpotsByParkingPermitType:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Group(s) of parking spots by permit type, e.g. resident, rotation (edintapar:hasSpotsByParkingPermitType, ParkingSpotsByPermitType).
+      x-ngsi:
+        type: Relationship
+    hasSpotsByVehicleType:
+      type: array
+      items:
+        type: string
+        format: uri
+      description: Group(s) of parking spots by vehicle type, e.g. cars, motorcycles (edintapar:hasSpotsByVehicleType, ParkingSpotsByVehicleType).
+      x-ngsi:
+        type: Relationship
+    numberOfParkingSpots:
+      type: integer
+      description: Total number of parking spots in this parking (edintapar:numberOfParkingSpots).
+      x-ngsi:
+        type: Property
+  type: object
+  description: Parking for different types of vehicles, on-street or off-street, public or private (edintapar:Parking, subclass of edintinf:Facility). Collapses the source ontology's two concrete subclasses (OnStreetParking, OffStreetParking) into a single entity with a parkingType discriminator, since the source's own real example data never instantiates bare Parking directly and OnStreetParking's only distinguishing property (isPartOfZone) is small enough to keep as an always-optional field rather than a second entity type.
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: EDINT,UrbanInfrastructure,Transportation
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/edint-aparcamiento/models/Parking/schema.json
+  x-license-url: https://spdx.org/licenses/CC-BY-4.0.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

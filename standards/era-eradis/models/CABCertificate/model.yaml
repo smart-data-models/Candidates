@@ -1,0 +1,103 @@
+CABCertificate:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: Unique identifier of the entity
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - CABCertificate
+      description: NGSI-LD Entity type. It must be equal to 'CABCertificate'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    checkedCompliance:
+      type: string
+      format: uri
+      description: The Compliance checks having been documented by the Appropriate Body in the EvidenceDocument. Target type (Compliance) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+    closes:
+      type: string
+      format: uri
+      description: within the accredited competencies of the issuer of the EvidenceDocument, confirms that the evidence shown in the context of the Requirement was (not, partially or fully) fulfilled, where needed in presence of a Restriction. Target type (Requirement) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+    documentCase:
+      type: string
+      format: uri
+      description: as an Evidence Document, documenting/supporting the Case specifically Target type (Case) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+    documentRequest:
+      type: string
+      format: uri
+      description: as an Evidence Document, documenting/supporting the Request as a whole Target type (Request) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+    documentScope:
+      type: string
+      format: uri
+      description: as an Evidence Document, documenting/supporting the Scope explicitly Target type (Scope) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+    documentStatus:
+      type: string
+      format: uri
+      description: 'the status of the Evidence Document, from a controlled Vocabulary, expressing how it evolves from being drafted to being valid and eventually possibly revoked/withdrawn. Controlled-vocabulary value: IRI of a skos:Concept from the relevant ERA code list (see era-skos), not enumerated here as the source ontology leaves this range open.'
+      x-ngsi:
+        type: Property
+    valid:
+      type: string
+      format: uri
+      description: valid during a certain time Target type (Interval) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+    versionNumber:
+      type: integer
+      description: An integer representing any sequence number of a version of an EvidenceDocument. Subsequent EvidenceDocuments SHOULD use `dcterms:isReplacedBy` and `dcterms:replaces` to indicate their relation.
+      x-ngsi:
+        type: Property
+    withRestriction:
+      type: string
+      format: uri
+      description: when taken into account in the final act to be permitted, can be accepted if the conditions of the Restriction are fully answered to Target type (Restriction) is not published as its own SDM model yet.
+      x-ngsi:
+        type: Relationship
+  type: object
+  description: 'Certificate from a CAB (era:CABCertificate''s own definition, verbatim, in the source ontology): A `vpa:EvidenceDocument` from a Conformity Assessment Body examining any other reference than a TSI or its annexes. Inherits attributes from era:EvidenceDocument (inlined here rather than via schema $ref, per this repo''s convention).'
+  required:
+  - id
+  - type
+  x-version: 0.0.1
+  x-model-tags: ERA,ERADIS,Railway,Certification,Compliance
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/era-eradis/models/CABCertificate/schema.json
+  x-license-url: https://github.com/smart-data-models/Candidates/tree/master/standards/era-eradis
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''

@@ -1,0 +1,2437 @@
+<!-- 10-Header -->
+[![Smart Data Models](https://smartdatamodels.org/wp-content/uploads/2022/01/SmartDataModels_logo.png "Logo")](https://smartdatamodels.org)
+
+Entity: RunwayDirection
+=======================
+<!-- /10-Header -->
+
+<!-- 15-License -->
+[Open License](https://spdx.org/licenses/BSD-3-Clause.html)
+
+[document generated automatically](https://docs.google.com/presentation/d/e/2PACX-1vTs-Ng5dIAwkg91oTTUdt8ua7woBXhPnwavZ0FxgR8BsAI_Ek3C5q97Nd94HS8KhP-r_quD4H0fgyt3/pub?start=false&loop=false&delayms=3000#slide=id.gb715ace035_0_60)
+<!-- /15-License -->
+
+<!-- 20-Description -->
+Global description: **One of the two landing and take-off directions of a runway or a Final Approach and Takeoff Area (FATO). (AIXM 5.2 feature RunwayDirection. One NGSI-LD entity per AIXM feature; its attributes are the properties of one TimeSlice, normally the current BASELINE, flattened at entity level, with validTime and the other TimeSlice properties kept as attributes. Property names kept verbatim; nested AIXM &lt;&lt;object&gt;&gt; types keep their structure.)**
+
+version: 0.0.1
+<!-- /20-Description -->
+
+<!-- 30-PropertiesList -->
+## List of properties
+
+<sup><sub>[*] If there is not a type in an attribute is because it could have several types or different formats/patterns</sub></sup>
+
+- `id[uri]`: Unique identifier of the entity: urn:ngsi-ld:RunwayDirection:&lt;gml:identifier UUID&gt;.
+- `type[string]`: NGSI-LD Entity type. It must be equal to 'RunwayDirection'
+- `dateCreated[date-time]`: Entity creation timestamp. Model: [https://schema.org/DateTime](https://schema.org/DateTime)
+- `dateModified[date-time]`: Timestamp of the last modification. Model: [https://schema.org/DateTime](https://schema.org/DateTime)
+- `source[string]`: A sequence of characters giving the original source of the entity data.
+- `dataProvider[string]`: A sequence of characters identifying the provider of the harmonised data entity.
+- `identifier[uuid]`: gml:identifier of the AIXM feature (codeSpace urn:uuid:): a UUID that stays the same in every TimeSlice of the feature. The NGSI-LD id is urn:ngsi-ld:&lt;feature&gt;:&lt;identifier&gt;. Model: [https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Other_AIXMFeature.html#identifier](https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Other_AIXMFeature.html#identifier)
+- `validTime[object]`: gml:validTime of the TimeSlice whose properties are carried by this entity: the period during which these values are effective. The efffectivity of the TimeSlice. Model: [https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Other_AIXMFeatureTimeSlice.html#validTime](https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Other_AIXMFeatureTimeSlice.html#validTime)
+  - `beginPosition[date-time]`: gml:beginPosition of the gml:TimePeriod.
+  - `endPosition[date-time]`: gml:endPosition of the gml:TimePeriod. Absent when the end is indeterminate (indeterminatePosition='unknown'), i.e. until further notice.
+- `interpretation[string]`: Property indicating how the timeslice is to be interpreted. See the AIXM Temporality model for details. Normally BASELINE (or SNAPSHOT) for an NGSI-LD entity, which carries the full state of the feature. Model: [https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Other_AIXMFeatureTimeSlice.html#interpretation](https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Other_AIXMFeatureTimeSlice.html#interpretation)
+- `sequenceNumber[integer]`: Used for the identification of the Time Slice concerned. See the AIXM Temporality model for details. Model: [https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Other_AIXMFeatureTimeSlice.html#sequenceNumber](https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Other_AIXMFeatureTimeSlice.html#sequenceNumber)
+- `correctionNumber[integer]`: Used for indicating the order of the corrections of a Time Slice. See the AIXM Temporality model for details. Model: [https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Other_AIXMFeatureTimeSlice.html#correctionNumber](https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Other_AIXMFeatureTimeSlice.html#correctionNumber)
+- `featureLifetime[object]`: The start and end of life of the feature. See the AIXM Temporality model for details. Model: [https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Other_AIXMFeatureTimeSlice.html#featureLifetime](https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Other_AIXMFeatureTimeSlice.html#featureLifetime)
+  - `beginPosition[date-time]`: gml:beginPosition of the gml:TimePeriod.
+  - `endPosition[date-time]`: gml:endPosition of the gml:TimePeriod. Absent when the end is indeterminate (indeterminatePosition='unknown'), i.e. until further notice.
+- `designator[string]`: A designator for one of the two possible landing and/or take-off directions of a runway or Final Approach and Take-off Area (FATO). Model: [https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#designator](https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#designator)
+- `trueBearing[object]`: The measured angle between the runway direction and True North at a given position. Model: [https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#trueBearing](https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#trueBearing)
+  - `value[number]`
+  - `accuracy[number]`: XML attribute accuracy: The degree of conformance (expressed as a maximum difference) between the estimated or measured value and the true value, based on the confidence level specified for the corresponding property in the ICAO PANS-AIM.
+- `magneticBearing[object]`: The measured angle between the runway direction and Magnetic North at a given position. Model: [https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#magneticBearing](https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#magneticBearing)
+  - `value[number]`
+  - `accuracy[number]`: XML attribute accuracy: The degree of conformance (expressed as a maximum difference) between the estimated or measured value and the true value, based on the confidence level specified for the corresponding property in the ICAO PANS-AIM.
+- `patternVFR[string]`: The direction, i.e. left or right, of the Visual Flight Rules (VFR) flight pattern at an airport/heliport for a runway direction. Code list value, or OTHER[:free text] for values not in the list (AIXM rule). Model: [https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#patternVFR](https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#patternVFR)
+- `slopeTDZ[object]`: Touchdown zone longitudinal slope (slope of 1/3 of the runway length from threshold or first 3000 feet for runways longer than 9000 feet) for a runway direction. Model: [https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#slopeTDZ](https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#slopeTDZ)
+  - `value[number]`
+  - `accuracy[number]`: XML attribute accuracy: The degree of conformance (expressed as a maximum difference) between the estimated or measured value and the true value, based on the confidence level specified for the corresponding property in the ICAO PANS-AIM.
+- `elevationTDZ[object]`: The highest elevation of the runway Touch Down Zone (TDZ) for a runway direction. Model: [https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#elevationTDZ](https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#elevationTDZ)
+  - `value[*]`
+  - `uom[string]`: XML attribute uom: Unit of measurement A unit of measurement for a vertical distance. For example, Flight Level, metres, feet.
+  - `accuracy[number]`: XML attribute accuracy: The degree of conformance (expressed as a maximum difference) between the estimated or measured value and the true value, based on the confidence level specified for the corresponding property in the ICAO PANS-AIM.
+- `approachMarkingType[string]`: The type of runway direction marking related to landing categories such as precision, non-precision and basic. Code list value, or OTHER[:free text] for values not in the list (AIXM rule). Model: [https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#approachMarkingType](https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#approachMarkingType)
+- `approachMarkingCondition[string]`: The quality of the runway direction marking such as good, fair, poor and other. Code list value, or OTHER[:free text] for values not in the list (AIXM rule). Model: [https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#approachMarkingCondition](https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#approachMarkingCondition)
+- `classLightingJAR[string]`: A classification of the approach lighting system for a runway direction using as criteria Joint Aviation Requirements JAR-OPS 1 - Subpart E, Appendix 1 to 1.430. Code list value, or OTHER[:free text] for values not in the list (AIXM rule). Model: [https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#classLightingJAR](https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#classLightingJAR)
+- `usedRunway[uri]`: (DO272/ED99) Each FinalApproachAndTakeOff feature?s attribute idthr shall provide the idrwy object identifier value of the corresponding HelipadThreshold (Rule 15). Reference to the AIXM feature Runway: urn:ngsi-ld:&lt;feature type&gt;:&lt;gml:identifier UUID&gt;. Model: [https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#usedRunway](https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#usedRunway)
+- `startingElement[uri]`: The runway element is the start of the runway direction. Typically used to indicate the location of a displaced area. Reference to the AIXM feature RunwayElement: urn:ngsi-ld:&lt;feature type&gt;:&lt;gml:identifier UUID&gt;. Model: [https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#startingElement](https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#startingElement)
+- `annotation[array]`: . Model: [https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#annotation.](https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#annotation.)
+- `availability[array]`: The operational status of the RunwayDirection. Model: [https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#availability](https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#availability)
+- `slope[object]`: The average slope of the physical runway from approach end to departure end. Model: [https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#slope](https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#slope)
+  - `value[number]`
+  - `accuracy[number]`: XML attribute accuracy: The degree of conformance (expressed as a maximum difference) between the estimated or measured value and the true value, based on the confidence level specified for the corresponding property in the ICAO PANS-AIM.
+- `approachGuidance[string]`: Classification of the runway based on the availability of visual and non-visual aids intended for landing operations. Code list value, or OTHER[:free text] for values not in the list (AIXM rule). Model: [https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#approachGuidance](https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#approachGuidance)
+<!-- /30-PropertiesList -->
+
+<!-- 35-RequiredProperties -->
+Required properties
+
+- `id`
+- `identifier`
+- `interpretation`
+- `type`
+- `validTime`
+<!-- /35-RequiredProperties -->
+
+<!-- 40-NotesYaml -->
+<!-- /40-NotesYaml -->
+
+<!-- 50-DataModelHeader -->
+## Data Model description of properties
+
+Sorted alphabetically (click for details)
+<!-- /50-DataModelHeader -->
+
+<!-- 60-ModelYaml -->
+<details><summary><strong>full yaml details</strong></summary>
+
+```yaml
+RunwayDirection:
+  properties:
+    id:
+      type: string
+      format: uri
+      description: 'Unique identifier of the entity: urn:ngsi-ld:RunwayDirection:<gml:identifier UUID>.'
+      x-ngsi:
+        type: Property
+    type:
+      type: string
+      enum:
+      - RunwayDirection
+      description: NGSI-LD Entity type. It must be equal to 'RunwayDirection'
+      x-ngsi:
+        type: Property
+    dateCreated:
+      type: string
+      format: date-time
+      description: Entity creation timestamp.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    dateModified:
+      type: string
+      format: date-time
+      description: Timestamp of the last modification.
+      x-ngsi:
+        type: Property
+        model: https://schema.org/DateTime
+    source:
+      type: string
+      description: A sequence of characters giving the original source of the entity data.
+      x-ngsi:
+        type: Property
+    dataProvider:
+      type: string
+      description: A sequence of characters identifying the provider of the harmonised data entity.
+      x-ngsi:
+        type: Property
+    identifier:
+      type: string
+      format: uuid
+      description: 'gml:identifier of the AIXM feature (codeSpace urn:uuid:): a UUID that stays the same in every TimeSlice of the feature. The NGSI-LD id is urn:ngsi-ld:<feature>:<identifier>.'
+      x-ngsi:
+        type: Property
+        model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Other_AIXMFeature.html#identifier
+    validTime:
+      type: object
+      properties:
+        beginPosition:
+          type: string
+          format: date-time
+          description: gml:beginPosition of the gml:TimePeriod.
+        endPosition:
+          type: string
+          format: date-time
+          description: gml:endPosition of the gml:TimePeriod. Absent when the end is indeterminate (indeterminatePosition='unknown'), i.e. until further notice.
+      required:
+      - beginPosition
+      additionalProperties: false
+      description: 'gml:validTime of the TimeSlice whose properties are carried by this entity: the period during which these values are effective. The efffectivity of the TimeSlice.'
+      x-ngsi:
+        type: Property
+        model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Other_AIXMFeatureTimeSlice.html#validTime
+    interpretation:
+      type: string
+      enum:
+      - BASELINE
+      - SNAPSHOT
+      - TEMPDELTA
+      - PERMDELTA
+      description: Property indicating how the timeslice is to be interpreted. See the AIXM Temporality model for details. Normally BASELINE (or SNAPSHOT) for an NGSI-LD entity, which carries the full state of the feature.
+      x-ngsi:
+        type: Property
+        model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Other_AIXMFeatureTimeSlice.html#interpretation
+    sequenceNumber:
+      type: integer
+      minimum: 0
+      description: Used for the identification of the Time Slice concerned. See the AIXM Temporality model for details.
+      x-ngsi:
+        type: Property
+        model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Other_AIXMFeatureTimeSlice.html#sequenceNumber
+    correctionNumber:
+      type: integer
+      minimum: 0
+      description: Used for indicating the order of the corrections of a Time Slice. See the AIXM Temporality model for details.
+      x-ngsi:
+        type: Property
+        model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Other_AIXMFeatureTimeSlice.html#correctionNumber
+    featureLifetime:
+      type: object
+      properties:
+        beginPosition:
+          type: string
+          format: date-time
+          description: gml:beginPosition of the gml:TimePeriod.
+        endPosition:
+          type: string
+          format: date-time
+          description: gml:endPosition of the gml:TimePeriod. Absent when the end is indeterminate (indeterminatePosition='unknown'), i.e. until further notice.
+      required:
+      - beginPosition
+      additionalProperties: false
+      description: The start and end of life of the feature. See the AIXM Temporality model for details.
+      x-ngsi:
+        type: Property
+        model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Other_AIXMFeatureTimeSlice.html#featureLifetime
+    designator:
+      type: string
+      pattern: ^(?:([A-Z]|[0-9]|[, !"&#$%'\(\)\*\+\-\./:;<=>\?@\[\\\]\^_\|\{\}])*)$
+      minLength: 1
+      maxLength: 16
+      description: A designator for one of the two possible landing and/or take-off directions of a runway or Final Approach and Take-off Area (FATO).
+      x-ngsi:
+        type: Property
+        model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#designator
+    trueBearing:
+      type: object
+      properties:
+        value:
+          type: number
+          minimum: 0
+          maximum: 360
+        accuracy:
+          type: number
+          minimum: 0
+          description: 'XML attribute accuracy: The degree of conformance (expressed as a maximum difference) between the estimated or measured value and the true value, based on the confidence level specified for the corresponding property in the ICAO PANS-AIM.'
+      required:
+      - value
+      additionalProperties: false
+      description: The measured angle between the runway direction and True North at a given position.
+      x-ngsi:
+        type: Property
+        model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#trueBearing
+    magneticBearing:
+      type: object
+      properties:
+        value:
+          type: number
+          minimum: 0
+          maximum: 360
+        accuracy:
+          type: number
+          minimum: 0
+          description: 'XML attribute accuracy: The degree of conformance (expressed as a maximum difference) between the estimated or measured value and the true value, based on the confidence level specified for the corresponding property in the ICAO PANS-AIM.'
+      required:
+      - value
+      additionalProperties: false
+      description: The measured angle between the runway direction and Magnetic North at a given position.
+      x-ngsi:
+        type: Property
+        model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#magneticBearing
+    patternVFR:
+      type: string
+      anyOf:
+      - enum:
+        - LEFT
+        - RIGHT
+        - EITHER
+      - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+      description: The direction, i.e. left or right, of the Visual Flight Rules (VFR) flight pattern at an airport/heliport for a runway direction. Code list value, or OTHER[:free text] for values not in the list (AIXM rule).
+      x-ngsi:
+        type: Property
+        model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#patternVFR
+    slopeTDZ:
+      type: object
+      properties:
+        value:
+          type: number
+          minimum: -100
+          maximum: 100
+        accuracy:
+          type: number
+          minimum: 0
+          description: 'XML attribute accuracy: The degree of conformance (expressed as a maximum difference) between the estimated or measured value and the true value, based on the confidence level specified for the corresponding property in the ICAO PANS-AIM.'
+      required:
+      - value
+      additionalProperties: false
+      description: Touchdown zone longitudinal slope (slope of 1/3 of the runway length from threshold or first 3000 feet for runways longer than 9000 feet) for a runway direction.
+      x-ngsi:
+        type: Property
+        model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#slopeTDZ
+    elevationTDZ:
+      type: object
+      properties:
+        value:
+          anyOf:
+          - type: number
+          - type: string
+            enum:
+            - UNL
+            - GND
+            - FLOOR
+            - CEILING
+        uom:
+          type: string
+          anyOf:
+          - enum:
+            - FT
+            - M
+            - FL
+            - SM
+          - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+          description: 'XML attribute uom: Unit of measurement A unit of measurement for a vertical distance. For example, Flight Level, metres, feet.'
+        accuracy:
+          type: number
+          minimum: 0
+          description: 'XML attribute accuracy: The degree of conformance (expressed as a maximum difference) between the estimated or measured value and the true value, based on the confidence level specified for the corresponding property in the ICAO PANS-AIM.'
+      required:
+      - value
+      additionalProperties: false
+      description: The highest elevation of the runway Touch Down Zone (TDZ) for a runway direction
+      x-ngsi:
+        type: Property
+        model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#elevationTDZ
+        units: given by uom.
+    approachMarkingType:
+      type: string
+      anyOf:
+      - enum:
+        - PRECISION
+        - NONPRECISION
+        - BASIC
+        - NONE
+        - RUNWAY_NUMBERS
+        - NON_STANDARD
+        - HELIPORT
+        - BUOY
+      - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+      description: The type of runway direction marking related to landing categories such as precision, non-precision and basic. Code list value, or OTHER[:free text] for values not in the list (AIXM rule).
+      x-ngsi:
+        type: Property
+        model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#approachMarkingType
+    approachMarkingCondition:
+      type: string
+      anyOf:
+      - enum:
+        - GOOD
+        - FAIR
+        - POOR
+        - EXCELLENT
+      - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+      description: The quality of the runway direction marking such as good, fair, poor and other. Code list value, or OTHER[:free text] for values not in the list (AIXM rule).
+      x-ngsi:
+        type: Property
+        model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#approachMarkingCondition
+    classLightingJAR:
+      type: string
+      anyOf:
+      - enum:
+        - FALS
+        - IALS
+        - BALS
+        - NALS
+      - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+      description: A classification of the approach lighting system for a runway direction using as criteria Joint Aviation Requirements JAR-OPS 1 - Subpart E, Appendix 1 to 1.430. Code list value, or OTHER[:free text] for values not in the list (AIXM rule).
+      x-ngsi:
+        type: Property
+        model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#classLightingJAR
+    usedRunway:
+      type: string
+      format: uri
+      description: '(DO272/ED99) Each FinalApproachAndTakeOff feature?s attribute idthr shall provide the idrwy object identifier value of the corresponding HelipadThreshold (Rule 15). Reference to the AIXM feature Runway: urn:ngsi-ld:<feature type>:<gml:identifier UUID>.'
+      x-ngsi:
+        type: Relationship
+        model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#usedRunway
+    startingElement:
+      type: string
+      format: uri
+      description: 'The runway element is the start of the runway direction. Typically used to indicate the location of a displaced area. Reference to the AIXM feature RunwayElement: urn:ngsi-ld:<feature type>:<gml:identifier UUID>.'
+      x-ngsi:
+        type: Relationship
+        model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#startingElement
+    annotation:
+      type: array
+      items:
+        type: object
+        description: AIXM <<object>> Note. A general text note for a feature or for one of its properties.
+        x-ngsi:
+          model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_Note.html
+        properties:
+          propertyName:
+            type: string
+            pattern: ^(?:[A-Za-z\-_]*)$
+            minLength: 1
+            maxLength: 60
+            description: The name of the feature property for which this note is relevant, if applicable. If no propertyName is specified, then the Note is relevant for the feature as a whole.
+          purpose:
+            type: string
+            anyOf:
+            - enum:
+              - DESCRIPTION
+              - REMARK
+              - WARNING
+              - DISCLAIMER
+            - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+            description: An indication of the goal which led to the provision of the free text note. Code list value, or OTHER[:free text] for values not in the list (AIXM rule).
+          translatedNote:
+            type: array
+            items:
+              type: object
+              description: AIXM <<object>> LinguisticNote. The note content expressed in a specific language. As a minimum, all Notes shall be expressed in English.
+              x-ngsi:
+                model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_LinguisticNote.html
+              properties:
+                note:
+                  type: object
+                  properties:
+                    value:
+                      type: string
+                      minLength: 1
+                      maxLength: 10000
+                    lang:
+                      type: string
+                      description: XML attribute lang
+                  required:
+                  - value
+                  additionalProperties: false
+                  description: The text of the Note, in a specific language.
+              additionalProperties: false
+            description: The Note written linguistically.
+        additionalProperties: false
+      description: ''
+      x-ngsi:
+        type: Property
+        model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#annotation.
+    availability:
+      type: array
+      items:
+        type: object
+        description: AIXM <<object>> ManoeuvringAreaAvailability. Information about the operational status of the manoeuvring area elements (runway, taxiway, TLOF, etc.)
+        x-ngsi:
+          model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_ManoeuvringAreaAvailability.html
+        properties:
+          timeInterval:
+            type: array
+            items:
+              type: object
+              description: AIXM <<object>> Timesheet. The definition of a single time interval, that occurs repeatedly as part of a schedule.
+              x-ngsi:
+                model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_Timesheet.html
+              properties:
+                timeReference:
+                  type: string
+                  anyOf:
+                  - enum:
+                    - UTC
+                    - UTC-12
+                    - UTC-11
+                    - UTC-10
+                    - UTC-9
+                    - UTC-8
+                    - UTC-7
+                    - UTC-6
+                    - UTC-5
+                    - UTC-4
+                    - UTC-3
+                    - UTC-2
+                    - UTC-1
+                    - UTC+1
+                    - UTC+2
+                    - UTC+3
+                    - UTC+4
+                    - UTC+5
+                    - UTC+6
+                    - UTC+7
+                    - UTC+8
+                    - UTC+9
+                    - UTC+10
+                    - UTC+11
+                    - UTC+12
+                    - UTC+13
+                    - UTC+14
+                    - UTC-9:30
+                    - UTC-3:30
+                    - UTC-2:30
+                    - UTC+4:30
+                    - UTC+5:30
+                    - UTC+5:45
+                    - UTC+6:30
+                    - UTC+8:45
+                    - UTC:+9:30
+                    - UTC+10:30
+                    - UTC+12:45
+                  - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+                  description: An indicator of the time reference system or reference system offset (for example, Coordinated Universal Time (UTC), or UTC minus 7 hours), applied to the time, day and date values specified in the timesheet. Code list value, or OTHER[:free text] for values not in the list (AIXM rule).
+                startDate:
+                  type: string
+                  pattern: ^(?:(((0[1-9])|(1[0-9])|(2[0-9]))\-((0[1-9])|10|11|12))|(30\-(01|03|04|05|06|07|08|09|10|11|12))|(31\-(01|03|05|07|08|10|12))|SDLST|EDLST)$
+                  description: The start date of the validity of a timesheet. Used together with a timesheet's 'EndDate' to express repetitive time periods like 15 May to 15 November.
+                endDate:
+                  type: string
+                  pattern: ^(?:(((0[1-9])|(1[0-9])|(2[0-9]))\-((0[1-9])|10|11|12))|(30\-(01|03|04|05|06|07|08|09|10|11|12))|(31\-(01|03|05|07|08|10|12))|SDLST|EDLST)$
+                  description: The end date of the validity of a timesheet. Used together with a timesheet's 'StartDate' to express repetitive time periods like 15 May to 15 November.
+                day:
+                  type: string
+                  anyOf:
+                  - enum:
+                    - MON
+                    - TUE
+                    - WED
+                    - THU
+                    - FRI
+                    - SAT
+                    - SUN
+                    - WORK_DAY
+                    - BEF_WORK_DAY
+                    - AFT_WORK_DAY
+                    - HOL
+                    - BEF_HOL
+                    - AFT_HOL
+                    - ANY
+                    - BUSY_FRI
+                    - MON_FRI
+                    - SUN_THU
+                    - SAT_WED
+                    - SAT_THU
+                  - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+                  description: An indicator of the day the timesheet is referring to. Code list value, or OTHER[:free text] for values not in the list (AIXM rule).
+                dayTil:
+                  type: string
+                  anyOf:
+                  - enum:
+                    - MON
+                    - TUE
+                    - WED
+                    - THU
+                    - FRI
+                    - SAT
+                    - SUN
+                    - WORK_DAY
+                    - BEF_WORK_DAY
+                    - AFT_WORK_DAY
+                    - HOL
+                    - BEF_HOL
+                    - AFT_HOL
+                    - ANY
+                    - BUSY_FRI
+                    - MON_FRI
+                    - SUN_THU
+                    - SAT_WED
+                    - SAT_THU
+                  - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+                  description: 'An indicator of the days affected by a timesheet, as follows: if the value of this attribute is left blank, the ''EndTime'', ''EndEvent'', ''EndTimeRelativeEvent'' and ''endEventInterpretation'' values of a timesheet must be considered as occurring on the day specified. Code list value, or OTHER[:free text] for values not in the list (AIXM rule).'
+                startTime:
+                  type: string
+                  pattern: ^(?:(([0-1][0-9]|2[0-3]):[0-5][0-9])|(24:00))$
+                  description: The time of the day (specified in the timesheet's 'day' attribute) when the period described in the timesheet starts.
+                startEvent:
+                  type: string
+                  anyOf:
+                  - enum:
+                    - SR
+                    - SS
+                    - BMCT
+                    - EECT
+                  - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+                  description: A reference to an event (like sunset or sunrise), the occurrence of which indicates when the period described in a timesheet starts. Code list value, or OTHER[:free text] for values not in the list (AIXM rule).
+                startTimeRelativeEvent:
+                  type: object
+                  properties:
+                    value:
+                      type: number
+                    uom:
+                      type: string
+                      anyOf:
+                      - {}
+                      - {}
+                      description: 'XML attribute uom: Unit of measurement A unit of measurement for time. For example, seconds, minutes, hours'
+                  required:
+                  - value
+                  additionalProperties: false
+                  description: The number of minutes before or after the event referred to by the timesheet's 'StartEvent' when the period described in the timesheet starts
+                  x-ngsi:
+                    units: given by uom.
+                startEventInterpretation:
+                  type: string
+                  anyOf:
+                  - enum:
+                    - EARLIEST
+                    - LATEST
+                  - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+                  description: When both the 'StartTime' and 'StartEvent' values of a timesheet are not blank, this explains how the combination of the two values should be interpreted, i.e. which of the two moments in time is the beginning of the period described by the timesheet. Code list value, or OTHER[:free text] for values not in the list (AIXM rule).
+                endTime:
+                  type: string
+                  pattern: ^(?:(([0-1][0-9]|2[0-3]):[0-5][0-9])|(24:00))$
+                  description: The time of the day when the period described in the timesheet ends.
+                endEvent:
+                  type: string
+                  anyOf:
+                  - enum:
+                    - SR
+                    - SS
+                    - BMCT
+                    - EECT
+                  - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+                  description: A reference to an event (like sunset or sunrise), the occurrence of which indicates when the period described in a timesheet ends. Code list value, or OTHER[:free text] for values not in the list (AIXM rule).
+                endTimeRelativeEvent:
+                  type: object
+                  properties:
+                    value:
+                      type: number
+                    uom:
+                      type: string
+                      anyOf:
+                      - {}
+                      - {}
+                      description: 'XML attribute uom: Unit of measurement A unit of measurement for time. For example, seconds, minutes, hours'
+                  required:
+                  - value
+                  additionalProperties: false
+                  description: The number of minutes before or after an event, referred to by the timesheet's 'EndEvent', when the period described in the timesheet ends
+                  x-ngsi:
+                    units: given by uom.
+                endEventInterpretation:
+                  type: string
+                  anyOf:
+                  - enum:
+                    - EARLIEST
+                    - LATEST
+                  - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+                  description: When both the 'EndTime' and 'EndEvent' values of a timesheet are not blank, this attribute explains how the combination of the two attributes should be interpreted, i.e. which of the two moments in time is the end of the period described by the timesheet. Code list value, or OTHER[:free text] for values not in the list (AIXM rule).
+                daylightSavingAdjust:
+                  type: string
+                  anyOf:
+                  - enum:
+                    - 'YES'
+                    - 'NO'
+                  - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+                  description: Indicates that the 'StartTime' and 'EndTime' values of a timesheet have to be decreased by one hour when Daylight Saving is in force (summer time). Code list value, or OTHER[:free text] for values not in the list (AIXM rule).
+                excluded:
+                  type: string
+                  anyOf:
+                  - enum:
+                    - 'YES'
+                    - 'NO'
+                  - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+                  description: An indicator that the time block indicated by a timesheet is excluded (subtracted) from the total time interval(s) defined by one or more additional timesheet(s). Code list value, or OTHER[:free text] for values not in the list (AIXM rule).
+                annotation:
+                  type: array
+                  items:
+                    type: object
+                    description: AIXM <<object>> Note. A general text note for a feature or for one of its properties.
+                    x-ngsi:
+                      model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_Note.html
+                    properties:
+                      propertyName:
+                        type: string
+                        pattern: ^(?:[A-Za-z\-_]*)$
+                        minLength: 1
+                        maxLength: 60
+                        description: The name of the feature property for which this note is relevant, if applicable. If no propertyName is specified, then the Note is relevant for the feature as a whole.
+                      purpose:
+                        type: string
+                        anyOf:
+                        - enum:
+                          - DESCRIPTION
+                          - REMARK
+                          - WARNING
+                          - DISCLAIMER
+                        - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+                        description: An indication of the goal which led to the provision of the free text note. Code list value, or OTHER[:free text] for values not in the list (AIXM rule).
+                      translatedNote:
+                        type: array
+                        items:
+                          $ref: '#/$defs/LinguisticNote'
+                        description: The Note written linguistically.
+                    additionalProperties: false
+                  description: annotation
+              additionalProperties: false
+            description: A component of the schedule.
+          annotation:
+            type: array
+            items:
+              type: object
+              description: AIXM <<object>> Note. A general text note for a feature or for one of its properties.
+              x-ngsi:
+                model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_Note.html
+              properties:
+                propertyName:
+                  type: string
+                  pattern: ^(?:[A-Za-z\-_]*)$
+                  minLength: 1
+                  maxLength: 60
+                  description: The name of the feature property for which this note is relevant, if applicable. If no propertyName is specified, then the Note is relevant for the feature as a whole.
+                purpose:
+                  type: string
+                  anyOf:
+                  - enum:
+                    - DESCRIPTION
+                    - REMARK
+                    - WARNING
+                    - DISCLAIMER
+                  - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+                  description: An indication of the goal which led to the provision of the free text note. Code list value, or OTHER[:free text] for values not in the list (AIXM rule).
+                translatedNote:
+                  type: array
+                  items:
+                    type: object
+                    description: AIXM <<object>> LinguisticNote. The note content expressed in a specific language. As a minimum, all Notes shall be expressed in English.
+                    x-ngsi:
+                      model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_LinguisticNote.html
+                    properties:
+                      note:
+                        type: object
+                        properties:
+                          value: {}
+                          lang: {}
+                        required:
+                        - value
+                        additionalProperties: false
+                        description: The text of the Note, in a specific language.
+                    additionalProperties: false
+                  description: The Note written linguistically.
+              additionalProperties: false
+            description: annotation
+          specialDateAuthority:
+            type: array
+            items:
+              type: string
+              format: uri
+            description: 'Indicates that the SpecialDates associated with the related OrganisationAuthority are applicable to the schedule definition. Reference to the AIXM feature OrganisationAuthority: urn:ngsi-ld:<feature type>:<gml:identifier UUID>.'
+          operationalStatus:
+            type: string
+            anyOf:
+            - enum:
+              - NORMAL
+              - LIMITED
+              - CLOSED
+              - EXTENDED
+            - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+            description: An indicator of the availability of the facility for specific flight operations. Code list value, or OTHER[:free text] for values not in the list (AIXM rule).
+          warning:
+            type: string
+            anyOf:
+            - enum:
+              - WIP
+              - EQUIP
+              - BIRD
+              - ANIMAL
+              - RUBBER_REMOVAL
+              - PARKED_ACFT
+              - RESURFACING
+              - PAVING
+              - PAINTING
+              - INSPECTION
+              - GRASS_CUTTING
+              - CALIBRATION
+            - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+            description: A reason for caution when operating at the facility. Code list value, or OTHER[:free text] for values not in the list (AIXM rule).
+          usage:
+            type: array
+            items:
+              type: object
+              description: AIXM <<object>> ManoeuvringAreaUsage. A rule governing the usage of the manoeuvring area element.
+              x-ngsi:
+                model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_ManoeuvringAreaUsage.html
+              properties:
+                type:
+                  type: string
+                  anyOf:
+                  - enum:
+                    - PERMIT
+                    - CONDITIONAL
+                    - FORBID
+                    - RESERV
+                  - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+                  description: The nature of the limitation (such as a permission or an interdiction) which determine rules for usage of an airport/heliport or one of its surfaces. Code list value, or OTHER[:free text] for values not in the list (AIXM rule).
+                priorPermission:
+                  type: object
+                  properties:
+                    value:
+                      type: number
+                    uom:
+                      type: string
+                      anyOf:
+                      - {}
+                      - {}
+                      description: 'XML attribute uom: Unit of measurement A unit of measurement for time. For example, seconds, minutes, hours'
+                  required:
+                  - value
+                  additionalProperties: false
+                  description: 'For a Conditional Permission, this indicates that a prior permission is required. Positive values indicate prior permission required before using the airport movement area. Note: this can only be specified for limitations of type ''conditional permission'''
+                  x-ngsi:
+                    units: given by uom.
+                contact:
+                  type: array
+                  items:
+                    type: object
+                    description: AIXM <<object>> ContactInformation. Information required to enable contact with the responsible person and/or organisation.
+                    x-ngsi:
+                      model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_ContactInformation.html
+                    properties:
+                      name:
+                        type: string
+                        pattern: ^(?:([A-Z]|[a-z]|[0-9]|[, !"&#$%'\(\)\*\+\-\./:;<=>\?@\[\\\]\^_\|\{\}])*)$
+                        minLength: 1
+                        maxLength: 60
+                        description: The official name of the contact.
+                      title:
+                        type: string
+                        pattern: ^(?:([A-Z]|[a-z]|[0-9]|[, !"&#$%'\(\)\*\+\-\./:;<=>\?@\[\\\]\^_\|\{\}])*)$
+                        minLength: 1
+                        maxLength: 60
+                        description: The official title of the contact.
+                      address:
+                        type: array
+                        items:
+                          $ref: '#/$defs/PostalAddress'
+                        description: A postal address for the contact.
+                      networkNode:
+                        type: array
+                        items:
+                          $ref: '#/$defs/OnlineContact'
+                        description: A direct link for the contact, over a data communication network.
+                      phoneFax:
+                        type: array
+                        items:
+                          $ref: '#/$defs/TelephoneContact'
+                        description: A phone or fax number for the contact.
+                      annotation:
+                        type: array
+                        items:
+                          $ref: '#/$defs/Note'
+                        description: annotation
+                    additionalProperties: false
+                  description: The contact information for a person or group.
+                selection:
+                  type: object
+                  description: The selection of flights, environmental conditions and times for which the usage is specified.
+                  properties:
+                    timeInterval:
+                      type: array
+                      items: {}
+                      description: A component of the schedule.
+                    annotation:
+                      type: array
+                      items: {}
+                      description: annotation
+                    specialDateAuthority:
+                      type: array
+                      items: {}
+                      description: 'Indicates that the SpecialDates associated with the related OrganisationAuthority are applicable to the schedule definition. Reference to the AIXM feature OrganisationAuthority: urn:ngsi-ld:<feature type>:<gml:identifier UUID>.'
+                    logicalOperator:
+                      type: string
+                      anyOf:
+                      - {}
+                      - {}
+                      description: The type of operation combining an elementary condition or a previously defined combination with other elementary conditions or previously defined combinations. Code list value, or OTHER[:free text] for values not in the list (AIXM rule).
+                    weather:
+                      type: array
+                      items: {}
+                      description: Weather conditions for which the usage is specified.
+                    aircraft:
+                      type: array
+                      items: {}
+                      description: A type of aircraft for which the usage is specified.
+                    flight:
+                      type: array
+                      items: {}
+                      description: A type of flight for which the usage is specified.
+                    subCondition:
+                      type: array
+                      items: {}
+                      description: A preceding combination of conditions.
+                  additionalProperties: false
+                annotation:
+                  type: array
+                  items:
+                    type: object
+                    description: AIXM <<object>> Note. A general text note for a feature or for one of its properties.
+                    x-ngsi:
+                      model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_Note.html
+                    properties:
+                      propertyName:
+                        type: string
+                        pattern: ^(?:[A-Za-z\-_]*)$
+                        minLength: 1
+                        maxLength: 60
+                        description: The name of the feature property for which this note is relevant, if applicable. If no propertyName is specified, then the Note is relevant for the feature as a whole.
+                      purpose:
+                        type: string
+                        anyOf:
+                        - enum:
+                          - DESCRIPTION
+                          - REMARK
+                          - WARNING
+                          - DISCLAIMER
+                        - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+                        description: An indication of the goal which led to the provision of the free text note. Code list value, or OTHER[:free text] for values not in the list (AIXM rule).
+                      translatedNote:
+                        type: array
+                        items:
+                          $ref: '#/$defs/LinguisticNote'
+                        description: The Note written linguistically.
+                    additionalProperties: false
+                  description: annotation
+                operation:
+                  type: string
+                  anyOf:
+                  - enum:
+                    - LANDING
+                    - TAKEOFF
+                    - TOUCHGO
+                    - TRAIN_APPROACH
+                    - TAXIING
+                    - CROSSING
+                    - AIRSHOW
+                    - ALL
+                  - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+                  description: The type of activity for which an area under Air Traffic Control is specified. Code list value, or OTHER[:free text] for values not in the list (AIXM rule).
+              additionalProperties: false
+            description: Rule which regulates the usage of the ManoeuvringArea.
+        additionalProperties: false
+      description: The operational status of the RunwayDirection.
+      x-ngsi:
+        type: Property
+        model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#availability
+    slope:
+      type: object
+      properties:
+        value:
+          type: number
+          minimum: -100
+          maximum: 100
+        accuracy:
+          type: number
+          minimum: 0
+          description: 'XML attribute accuracy: The degree of conformance (expressed as a maximum difference) between the estimated or measured value and the true value, based on the confidence level specified for the corresponding property in the ICAO PANS-AIM.'
+      required:
+      - value
+      additionalProperties: false
+      description: The average slope of the physical runway from approach end to departure end.
+      x-ngsi:
+        type: Property
+        model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#slope
+    approachGuidance:
+      type: string
+      anyOf:
+      - enum:
+        - NON_INSTRUMENT
+        - NON_PRECISION
+        - PRECISION_CAT_I
+        - PRECISION_CAT_II
+        - PRECISION_CAT_III
+        - PRECISION_CAT_IIIA
+        - PRECISION_CAT_IIIB
+        - PRECISION_CAT_IIIC
+      - pattern: ^(?:OTHER(:(\w|_){1,58})?)$
+      description: Classification of the runway based on the availability of visual and non-visual aids intended for landing operations. Code list value, or OTHER[:free text] for values not in the list (AIXM rule).
+      x-ngsi:
+        type: Property
+        model: https://aixm.aero/sites/default/files/imce/AIXM52HTML/AIXM/Class_RunwayDirection.html#approachGuidance
+  type: object
+  description: One of the two landing and take-off directions of a runway or a Final Approach and Takeoff Area (FATO). (AIXM 5.2 feature RunwayDirection. One NGSI-LD entity per AIXM feature; its attributes are the properties of one TimeSlice, normally the current BASELINE, flattened at entity level, with validTime and the other TimeSlice properties kept as attributes. Property names kept verbatim; nested AIXM <<object>> types keep their structure.)
+  required:
+  - id
+  - type
+  - identifier
+  - validTime
+  - interpretation
+  x-version: 0.0.1
+  x-model-tags: AIXM,Aviation,AeronauticalInformation,Aerodrome
+  x-model-schema: https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/aixm/models/RunwayDirection/schema.json
+  x-license-url: https://spdx.org/licenses/BSD-3-Clause.html
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
+  x-derived-from: ''
+```
+
+</details>
+<!-- /60-ModelYaml -->
+
+<!-- 70-MiddleNotes -->
+<!-- /70-MiddleNotes -->
+
+<!-- 80-Examples -->
+## Example payloads
+
+#### RunwayDirection NGSI-v2 key-values Example
+
+Here is an example of a RunwayDirection in JSON format as key-values. This is compatible with NGSI-v2 when using `options=keyValues` and returns the context data of an individual entity.
+
+<details><summary><strong>show/hide example</strong></summary>
+
+```json
+{
+  "id": "urn:ngsi-ld:RunwayDirection:c8455a6b-9319-4bb7-b797-08e644342d64",
+  "type": "RunwayDirection",
+  "identifier": "c8455a6b-9319-4bb7-b797-08e644342d64",
+  "validTime": {
+    "beginPosition": "2025-11-01T00:00:00Z"
+  },
+  "interpretation": "BASELINE",
+  "sequenceNumber": 1,
+  "correctionNumber": 0,
+  "featureLifetime": {
+    "beginPosition": "2009-01-01T00:00:00Z"
+  },
+  "designator": "09L",
+  "trueBearing": {
+    "value": 84.28,
+    "accuracy": 0.01
+  },
+  "magneticBearing": {
+    "value": 86.23
+  },
+  "patternVFR": "LEFT",
+  "slopeTDZ": {
+    "value": -0.5
+  },
+  "elevationTDZ": {
+    "value": 29.25,
+    "uom": "M",
+    "accuracy": 0.25
+  },
+  "approachMarkingType": "PRECISION",
+  "approachMarkingCondition": "GOOD",
+  "classLightingJAR": "FALS",
+  "approachGuidance": "PRECISION_CAT_II",
+  "usedRunway": "urn:ngsi-ld:Runway:9e51668f-bf8a-4f5b-ba6e-27087972b9b8",
+  "startingElement": "urn:ngsi-ld:RunwayElement:861e2544-30ad-40c0-80e7-d596fd0dc9aa",
+  "annotation": [
+    {
+      "propertyName": "magneticBearing",
+      "purpose": "REMARK",
+      "translatedNote": [
+        {
+          "note": {
+            "value": "Magnetic bearing value calculated for year 2025",
+            "lang": "ENG"
+          }
+        }
+      ]
+    }
+  ],
+  "availability": [
+    {
+      "operationalStatus": "NORMAL",
+      "usage": [
+        {
+          "type": "PERMIT",
+          "selection": {
+            "timeInterval": [
+              {
+                "timeReference": "UTC",
+                "day": "ANY",
+                "dayTil": "ANY",
+                "startTime": "00:00",
+                "endTime": "00:00",
+                "daylightSavingAdjust": "YES",
+                "excluded": "NO"
+              }
+            ],
+            "logicalOperator": "AND",
+            "subCondition": [
+              {
+                "logicalOperator": "OR",
+                "weather": [
+                  {
+                    "flightConditions": "VMC"
+                  },
+                  {
+                    "flightConditions": "IMC",
+                    "runwayVisualRange": {
+                      "value": 350,
+                      "uom": "M"
+                    },
+                    "runwayVisualRangeInterpretation": "AT_OR_ABOVE"
+                  }
+                ]
+              },
+              {
+                "logicalOperator": "OR",
+                "aircraft": [
+                  {
+                    "aircraftLandingCategory": "A"
+                  },
+                  {
+                    "aircraftLandingCategory": "B"
+                  },
+                  {
+                    "aircraftLandingCategory": "C"
+                  },
+                  {
+                    "aircraftLandingCategory": "D"
+                  }
+                ]
+              },
+              {
+                "logicalOperator": "OR",
+                "flight": [
+                  {
+                    "purpose": "SCHEDULED"
+                  },
+                  {
+                    "purpose": "NON_SCHEDULED"
+                  },
+                  {
+                    "purpose": "PRIVATE"
+                  }
+                ]
+              }
+            ]
+          },
+          "operation": "ALL"
+        },
+        {
+          "type": "FORBID",
+          "selection": {
+            "timeInterval": [
+              {
+                "timeReference": "UTC",
+                "day": "ANY",
+                "dayTil": "ANY",
+                "startTime": "18:00",
+                "endTime": "06:00",
+                "daylightSavingAdjust": "YES",
+                "excluded": "NO"
+              },
+              {
+                "timeReference": "UTC",
+                "day": "SUN",
+                "dayTil": "MON",
+                "startTime": "00:00",
+                "endTime": "00:00",
+                "daylightSavingAdjust": "NO",
+                "excluded": "NO"
+              },
+              {
+                "timeReference": "UTC",
+                "day": "HOL",
+                "dayTil": "AFT_HOL",
+                "startTime": "00:00",
+                "endTime": "00:00",
+                "daylightSavingAdjust": "NO",
+                "excluded": "NO"
+              }
+            ],
+            "specialDateAuthority": [
+              "urn:ngsi-ld:OrganisationAuthority:709c64da-44e4-47c7-9d57-326a04cbdd3c"
+            ],
+            "logicalOperator": "NONE",
+            "flight": [
+              {
+                "purpose": "AIR_TRAINING"
+              }
+            ]
+          },
+          "annotation": [
+            {
+              "propertyName": "priorPermission",
+              "purpose": "DESCRIPTION",
+              "translatedNote": [
+                {
+                  "note": {
+                    "value": "Permission will not be granted for school and training flights within the these periods: 1800–0600 (1700–0500) and on Sundays and legal holidays",
+                    "lang": "ENG"
+                  }
+                }
+              ]
+            }
+          ],
+          "operation": "TAKEOFF"
+        },
+        {
+          "type": "CONDITIONAL",
+          "selection": {
+            "timeInterval": [
+              {
+                "timeReference": "UTC",
+                "day": "ANY",
+                "startTime": "06:00",
+                "endTime": "18:00",
+                "daylightSavingAdjust": "YES",
+                "excluded": "NO"
+              }
+            ],
+            "specialDateAuthority": [
+              "urn:ngsi-ld:OrganisationAuthority:709c64da-44e4-47c7-9d57-326a04cbdd3c"
+            ],
+            "logicalOperator": "NONE",
+            "flight": [
+              {
+                "purpose": "AIR_TRAINING"
+              }
+            ]
+          },
+          "annotation": [
+            {
+              "propertyName": "priorPermission",
+              "purpose": "DESCRIPTION",
+              "translatedNote": [
+                {
+                  "note": {
+                    "value": "School and training flights must only be made after permission has been obtained from ATS",
+                    "lang": "ENG"
+                  }
+                }
+              ]
+            }
+          ],
+          "operation": "TAKEOFF"
+        },
+        {
+          "type": "FORBID",
+          "selection": {
+            "timeInterval": [
+              {
+                "timeReference": "UTC",
+                "day": "ANY",
+                "dayTil": "ANY",
+                "startTime": "18:00",
+                "endTime": "06:00",
+                "daylightSavingAdjust": "YES",
+                "excluded": "NO"
+              },
+              {
+                "timeReference": "UTC",
+                "day": "SUN",
+                "dayTil": "MON",
+                "startTime": "00:00",
+                "endTime": "00:00",
+                "daylightSavingAdjust": "NO",
+                "excluded": "NO"
+              },
+              {
+                "timeReference": "UTC",
+                "day": "HOL",
+                "dayTil": "AFT_HOL",
+                "startTime": "00:00",
+                "endTime": "00:00",
+                "daylightSavingAdjust": "NO",
+                "excluded": "NO"
+              }
+            ],
+            "specialDateAuthority": [
+              "urn:ngsi-ld:OrganisationAuthority:709c64da-44e4-47c7-9d57-326a04cbdd3c"
+            ],
+            "logicalOperator": "NONE",
+            "flight": [
+              {
+                "purpose": "AIR_TRAINING"
+              }
+            ]
+          },
+          "annotation": [
+            {
+              "propertyName": "priorPermission",
+              "purpose": "DESCRIPTION",
+              "translatedNote": [
+                {
+                  "note": {
+                    "value": "Permission will not be granted for school and training flights within the these periods: 1800–0600 (1700–0500) and on Sundays and legal holidays",
+                    "lang": "ENG"
+                  }
+                }
+              ]
+            }
+          ],
+          "operation": "LANDING"
+        },
+        {
+          "type": "CONDITIONAL",
+          "selection": {
+            "timeInterval": [
+              {
+                "timeReference": "UTC",
+                "day": "ANY",
+                "startTime": "06:00",
+                "endTime": "18:00",
+                "daylightSavingAdjust": "YES",
+                "excluded": "NO"
+              }
+            ],
+            "specialDateAuthority": [
+              "urn:ngsi-ld:OrganisationAuthority:709c64da-44e4-47c7-9d57-326a04cbdd3c"
+            ],
+            "logicalOperator": "NONE",
+            "flight": [
+              {
+                "purpose": "AIR_TRAINING"
+              }
+            ]
+          },
+          "annotation": [
+            {
+              "propertyName": "priorPermission",
+              "purpose": "DESCRIPTION",
+              "translatedNote": [
+                {
+                  "note": {
+                    "value": "School and training flights must only be made after permission has been obtained from ATS",
+                    "lang": "ENG"
+                  }
+                }
+              ]
+            }
+          ],
+          "operation": "LANDING"
+        }
+      ]
+    }
+  ],
+  "source": "EUROCONTROL Donlon 2025 sample data set (https://github.com/aixm/Donlon_2025, file 'DONLON original files/Donlon_ALL_Baseline.xml', RunwayDirection c8455a6b-9319-4bb7-b797-08e644342d64, BASELINE TimeSlice), BSD licence, Copyright (c) 2025 EUROCONTROL & FAA. Fictitious data (the State of Donlon does not exist): NOT FOR OPERATIONAL USE. Converted from AIXM 5.1.1 to AIXM 5.2 and to JSON by the Smart Data Models translator."
+}
+```
+
+</details>
+
+#### RunwayDirection NGSI-v2 normalized Example
+
+Here is an example of a RunwayDirection in JSON format as normalized. This is compatible with NGSI-v2 when not using options and returns the context data of an individual entity.
+
+<details><summary><strong>show/hide example</strong></summary>
+
+```json
+{
+  "id": "urn:ngsi-ld:RunwayDirection:c8455a6b-9319-4bb7-b797-08e644342d64",
+  "type": "RunwayDirection",
+  "identifier": {
+    "type": "Text",
+    "value": "c8455a6b-9319-4bb7-b797-08e644342d64"
+  },
+  "validTime": {
+    "type": "StructuredValue",
+    "value": {
+      "beginPosition": "2025-11-01T00:00:00Z"
+    }
+  },
+  "interpretation": {
+    "type": "Text",
+    "value": "BASELINE"
+  },
+  "sequenceNumber": {
+    "type": "Number",
+    "value": 1
+  },
+  "correctionNumber": {
+    "type": "Number",
+    "value": 0
+  },
+  "featureLifetime": {
+    "type": "StructuredValue",
+    "value": {
+      "beginPosition": "2009-01-01T00:00:00Z"
+    }
+  },
+  "designator": {
+    "type": "Text",
+    "value": "09L"
+  },
+  "trueBearing": {
+    "type": "StructuredValue",
+    "value": {
+      "value": 84.28,
+      "accuracy": 0.01
+    }
+  },
+  "magneticBearing": {
+    "type": "StructuredValue",
+    "value": {
+      "value": 86.23
+    }
+  },
+  "patternVFR": {
+    "type": "Text",
+    "value": "LEFT"
+  },
+  "slopeTDZ": {
+    "type": "StructuredValue",
+    "value": {
+      "value": -0.5
+    }
+  },
+  "elevationTDZ": {
+    "type": "StructuredValue",
+    "value": {
+      "value": 29.25,
+      "uom": "M",
+      "accuracy": 0.25
+    }
+  },
+  "approachMarkingType": {
+    "type": "Text",
+    "value": "PRECISION"
+  },
+  "approachMarkingCondition": {
+    "type": "Text",
+    "value": "GOOD"
+  },
+  "classLightingJAR": {
+    "type": "Text",
+    "value": "FALS"
+  },
+  "approachGuidance": {
+    "type": "Text",
+    "value": "PRECISION_CAT_II"
+  },
+  "usedRunway": {
+    "type": "URL",
+    "value": "urn:ngsi-ld:Runway:9e51668f-bf8a-4f5b-ba6e-27087972b9b8"
+  },
+  "startingElement": {
+    "type": "URL",
+    "value": "urn:ngsi-ld:RunwayElement:861e2544-30ad-40c0-80e7-d596fd0dc9aa"
+  },
+  "annotation": {
+    "type": "StructuredValue",
+    "value": [
+      {
+        "propertyName": "magneticBearing",
+        "purpose": "REMARK",
+        "translatedNote": [
+          {
+            "note": {
+              "value": "Magnetic bearing value calculated for year 2025",
+              "lang": "ENG"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "availability": {
+    "type": "StructuredValue",
+    "value": [
+      {
+        "operationalStatus": "NORMAL",
+        "usage": [
+          {
+            "type": "PERMIT",
+            "selection": {
+              "timeInterval": [
+                {
+                  "timeReference": "UTC",
+                  "day": "ANY",
+                  "dayTil": "ANY",
+                  "startTime": "00:00",
+                  "endTime": "00:00",
+                  "daylightSavingAdjust": "YES",
+                  "excluded": "NO"
+                }
+              ],
+              "logicalOperator": "AND",
+              "subCondition": [
+                {
+                  "logicalOperator": "OR",
+                  "weather": [
+                    {
+                      "flightConditions": "VMC"
+                    },
+                    {
+                      "flightConditions": "IMC",
+                      "runwayVisualRange": {
+                        "value": 350,
+                        "uom": "M"
+                      },
+                      "runwayVisualRangeInterpretation": "AT_OR_ABOVE"
+                    }
+                  ]
+                },
+                {
+                  "logicalOperator": "OR",
+                  "aircraft": [
+                    {
+                      "aircraftLandingCategory": "A"
+                    },
+                    {
+                      "aircraftLandingCategory": "B"
+                    },
+                    {
+                      "aircraftLandingCategory": "C"
+                    },
+                    {
+                      "aircraftLandingCategory": "D"
+                    }
+                  ]
+                },
+                {
+                  "logicalOperator": "OR",
+                  "flight": [
+                    {
+                      "purpose": "SCHEDULED"
+                    },
+                    {
+                      "purpose": "NON_SCHEDULED"
+                    },
+                    {
+                      "purpose": "PRIVATE"
+                    }
+                  ]
+                }
+              ]
+            },
+            "operation": "ALL"
+          },
+          {
+            "type": "FORBID",
+            "selection": {
+              "timeInterval": [
+                {
+                  "timeReference": "UTC",
+                  "day": "ANY",
+                  "dayTil": "ANY",
+                  "startTime": "18:00",
+                  "endTime": "06:00",
+                  "daylightSavingAdjust": "YES",
+                  "excluded": "NO"
+                },
+                {
+                  "timeReference": "UTC",
+                  "day": "SUN",
+                  "dayTil": "MON",
+                  "startTime": "00:00",
+                  "endTime": "00:00",
+                  "daylightSavingAdjust": "NO",
+                  "excluded": "NO"
+                },
+                {
+                  "timeReference": "UTC",
+                  "day": "HOL",
+                  "dayTil": "AFT_HOL",
+                  "startTime": "00:00",
+                  "endTime": "00:00",
+                  "daylightSavingAdjust": "NO",
+                  "excluded": "NO"
+                }
+              ],
+              "specialDateAuthority": [
+                "urn:ngsi-ld:OrganisationAuthority:709c64da-44e4-47c7-9d57-326a04cbdd3c"
+              ],
+              "logicalOperator": "NONE",
+              "flight": [
+                {
+                  "purpose": "AIR_TRAINING"
+                }
+              ]
+            },
+            "annotation": [
+              {
+                "propertyName": "priorPermission",
+                "purpose": "DESCRIPTION",
+                "translatedNote": [
+                  {
+                    "note": {
+                      "value": "Permission will not be granted for school and training flights within the these periods: 1800–0600 (1700–0500) and on Sundays and legal holidays",
+                      "lang": "ENG"
+                    }
+                  }
+                ]
+              }
+            ],
+            "operation": "TAKEOFF"
+          },
+          {
+            "type": "CONDITIONAL",
+            "selection": {
+              "timeInterval": [
+                {
+                  "timeReference": "UTC",
+                  "day": "ANY",
+                  "startTime": "06:00",
+                  "endTime": "18:00",
+                  "daylightSavingAdjust": "YES",
+                  "excluded": "NO"
+                }
+              ],
+              "specialDateAuthority": [
+                "urn:ngsi-ld:OrganisationAuthority:709c64da-44e4-47c7-9d57-326a04cbdd3c"
+              ],
+              "logicalOperator": "NONE",
+              "flight": [
+                {
+                  "purpose": "AIR_TRAINING"
+                }
+              ]
+            },
+            "annotation": [
+              {
+                "propertyName": "priorPermission",
+                "purpose": "DESCRIPTION",
+                "translatedNote": [
+                  {
+                    "note": {
+                      "value": "School and training flights must only be made after permission has been obtained from ATS",
+                      "lang": "ENG"
+                    }
+                  }
+                ]
+              }
+            ],
+            "operation": "TAKEOFF"
+          },
+          {
+            "type": "FORBID",
+            "selection": {
+              "timeInterval": [
+                {
+                  "timeReference": "UTC",
+                  "day": "ANY",
+                  "dayTil": "ANY",
+                  "startTime": "18:00",
+                  "endTime": "06:00",
+                  "daylightSavingAdjust": "YES",
+                  "excluded": "NO"
+                },
+                {
+                  "timeReference": "UTC",
+                  "day": "SUN",
+                  "dayTil": "MON",
+                  "startTime": "00:00",
+                  "endTime": "00:00",
+                  "daylightSavingAdjust": "NO",
+                  "excluded": "NO"
+                },
+                {
+                  "timeReference": "UTC",
+                  "day": "HOL",
+                  "dayTil": "AFT_HOL",
+                  "startTime": "00:00",
+                  "endTime": "00:00",
+                  "daylightSavingAdjust": "NO",
+                  "excluded": "NO"
+                }
+              ],
+              "specialDateAuthority": [
+                "urn:ngsi-ld:OrganisationAuthority:709c64da-44e4-47c7-9d57-326a04cbdd3c"
+              ],
+              "logicalOperator": "NONE",
+              "flight": [
+                {
+                  "purpose": "AIR_TRAINING"
+                }
+              ]
+            },
+            "annotation": [
+              {
+                "propertyName": "priorPermission",
+                "purpose": "DESCRIPTION",
+                "translatedNote": [
+                  {
+                    "note": {
+                      "value": "Permission will not be granted for school and training flights within the these periods: 1800–0600 (1700–0500) and on Sundays and legal holidays",
+                      "lang": "ENG"
+                    }
+                  }
+                ]
+              }
+            ],
+            "operation": "LANDING"
+          },
+          {
+            "type": "CONDITIONAL",
+            "selection": {
+              "timeInterval": [
+                {
+                  "timeReference": "UTC",
+                  "day": "ANY",
+                  "startTime": "06:00",
+                  "endTime": "18:00",
+                  "daylightSavingAdjust": "YES",
+                  "excluded": "NO"
+                }
+              ],
+              "specialDateAuthority": [
+                "urn:ngsi-ld:OrganisationAuthority:709c64da-44e4-47c7-9d57-326a04cbdd3c"
+              ],
+              "logicalOperator": "NONE",
+              "flight": [
+                {
+                  "purpose": "AIR_TRAINING"
+                }
+              ]
+            },
+            "annotation": [
+              {
+                "propertyName": "priorPermission",
+                "purpose": "DESCRIPTION",
+                "translatedNote": [
+                  {
+                    "note": {
+                      "value": "School and training flights must only be made after permission has been obtained from ATS",
+                      "lang": "ENG"
+                    }
+                  }
+                ]
+              }
+            ],
+            "operation": "LANDING"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "type": "Text",
+    "value": "EUROCONTROL Donlon 2025 sample data set (https://github.com/aixm/Donlon_2025, file 'DONLON original files/Donlon_ALL_Baseline.xml', RunwayDirection c8455a6b-9319-4bb7-b797-08e644342d64, BASELINE TimeSlice), BSD licence, Copyright (c) 2025 EUROCONTROL & FAA. Fictitious data (the State of Donlon does not exist): NOT FOR OPERATIONAL USE. Converted from AIXM 5.1.1 to AIXM 5.2 and to JSON by the Smart Data Models translator."
+  }
+}
+```
+
+</details>
+
+#### RunwayDirection NGSI-LD key-values Example
+
+Here is an example of a RunwayDirection in JSON-LD format as key-values. This is compatible with NGSI-LD when using `options=keyValues` and returns the context data of an individual entity.
+
+<details><summary><strong>show/hide example</strong></summary>
+
+```json
+{
+  "id": "urn:ngsi-ld:RunwayDirection:c8455a6b-9319-4bb7-b797-08e644342d64",
+  "type": "RunwayDirection",
+  "identifier": "c8455a6b-9319-4bb7-b797-08e644342d64",
+  "validTime": {
+    "beginPosition": "2025-11-01T00:00:00Z"
+  },
+  "interpretation": "BASELINE",
+  "sequenceNumber": 1,
+  "correctionNumber": 0,
+  "featureLifetime": {
+    "beginPosition": "2009-01-01T00:00:00Z"
+  },
+  "designator": "09L",
+  "trueBearing": {
+    "value": 84.28,
+    "accuracy": 0.01
+  },
+  "magneticBearing": {
+    "value": 86.23
+  },
+  "patternVFR": "LEFT",
+  "slopeTDZ": {
+    "value": -0.5
+  },
+  "elevationTDZ": {
+    "value": 29.25,
+    "uom": "M",
+    "accuracy": 0.25
+  },
+  "approachMarkingType": "PRECISION",
+  "approachMarkingCondition": "GOOD",
+  "classLightingJAR": "FALS",
+  "approachGuidance": "PRECISION_CAT_II",
+  "usedRunway": "urn:ngsi-ld:Runway:9e51668f-bf8a-4f5b-ba6e-27087972b9b8",
+  "startingElement": "urn:ngsi-ld:RunwayElement:861e2544-30ad-40c0-80e7-d596fd0dc9aa",
+  "annotation": [
+    {
+      "propertyName": "magneticBearing",
+      "purpose": "REMARK",
+      "translatedNote": [
+        {
+          "note": {
+            "value": "Magnetic bearing value calculated for year 2025",
+            "lang": "ENG"
+          }
+        }
+      ]
+    }
+  ],
+  "availability": [
+    {
+      "operationalStatus": "NORMAL",
+      "usage": [
+        {
+          "type": "PERMIT",
+          "selection": {
+            "timeInterval": [
+              {
+                "timeReference": "UTC",
+                "day": "ANY",
+                "dayTil": "ANY",
+                "startTime": "00:00",
+                "endTime": "00:00",
+                "daylightSavingAdjust": "YES",
+                "excluded": "NO"
+              }
+            ],
+            "logicalOperator": "AND",
+            "subCondition": [
+              {
+                "logicalOperator": "OR",
+                "weather": [
+                  {
+                    "flightConditions": "VMC"
+                  },
+                  {
+                    "flightConditions": "IMC",
+                    "runwayVisualRange": {
+                      "value": 350,
+                      "uom": "M"
+                    },
+                    "runwayVisualRangeInterpretation": "AT_OR_ABOVE"
+                  }
+                ]
+              },
+              {
+                "logicalOperator": "OR",
+                "aircraft": [
+                  {
+                    "aircraftLandingCategory": "A"
+                  },
+                  {
+                    "aircraftLandingCategory": "B"
+                  },
+                  {
+                    "aircraftLandingCategory": "C"
+                  },
+                  {
+                    "aircraftLandingCategory": "D"
+                  }
+                ]
+              },
+              {
+                "logicalOperator": "OR",
+                "flight": [
+                  {
+                    "purpose": "SCHEDULED"
+                  },
+                  {
+                    "purpose": "NON_SCHEDULED"
+                  },
+                  {
+                    "purpose": "PRIVATE"
+                  }
+                ]
+              }
+            ]
+          },
+          "operation": "ALL"
+        },
+        {
+          "type": "FORBID",
+          "selection": {
+            "timeInterval": [
+              {
+                "timeReference": "UTC",
+                "day": "ANY",
+                "dayTil": "ANY",
+                "startTime": "18:00",
+                "endTime": "06:00",
+                "daylightSavingAdjust": "YES",
+                "excluded": "NO"
+              },
+              {
+                "timeReference": "UTC",
+                "day": "SUN",
+                "dayTil": "MON",
+                "startTime": "00:00",
+                "endTime": "00:00",
+                "daylightSavingAdjust": "NO",
+                "excluded": "NO"
+              },
+              {
+                "timeReference": "UTC",
+                "day": "HOL",
+                "dayTil": "AFT_HOL",
+                "startTime": "00:00",
+                "endTime": "00:00",
+                "daylightSavingAdjust": "NO",
+                "excluded": "NO"
+              }
+            ],
+            "specialDateAuthority": [
+              "urn:ngsi-ld:OrganisationAuthority:709c64da-44e4-47c7-9d57-326a04cbdd3c"
+            ],
+            "logicalOperator": "NONE",
+            "flight": [
+              {
+                "purpose": "AIR_TRAINING"
+              }
+            ]
+          },
+          "annotation": [
+            {
+              "propertyName": "priorPermission",
+              "purpose": "DESCRIPTION",
+              "translatedNote": [
+                {
+                  "note": {
+                    "value": "Permission will not be granted for school and training flights within the these periods: 1800–0600 (1700–0500) and on Sundays and legal holidays",
+                    "lang": "ENG"
+                  }
+                }
+              ]
+            }
+          ],
+          "operation": "TAKEOFF"
+        },
+        {
+          "type": "CONDITIONAL",
+          "selection": {
+            "timeInterval": [
+              {
+                "timeReference": "UTC",
+                "day": "ANY",
+                "startTime": "06:00",
+                "endTime": "18:00",
+                "daylightSavingAdjust": "YES",
+                "excluded": "NO"
+              }
+            ],
+            "specialDateAuthority": [
+              "urn:ngsi-ld:OrganisationAuthority:709c64da-44e4-47c7-9d57-326a04cbdd3c"
+            ],
+            "logicalOperator": "NONE",
+            "flight": [
+              {
+                "purpose": "AIR_TRAINING"
+              }
+            ]
+          },
+          "annotation": [
+            {
+              "propertyName": "priorPermission",
+              "purpose": "DESCRIPTION",
+              "translatedNote": [
+                {
+                  "note": {
+                    "value": "School and training flights must only be made after permission has been obtained from ATS",
+                    "lang": "ENG"
+                  }
+                }
+              ]
+            }
+          ],
+          "operation": "TAKEOFF"
+        },
+        {
+          "type": "FORBID",
+          "selection": {
+            "timeInterval": [
+              {
+                "timeReference": "UTC",
+                "day": "ANY",
+                "dayTil": "ANY",
+                "startTime": "18:00",
+                "endTime": "06:00",
+                "daylightSavingAdjust": "YES",
+                "excluded": "NO"
+              },
+              {
+                "timeReference": "UTC",
+                "day": "SUN",
+                "dayTil": "MON",
+                "startTime": "00:00",
+                "endTime": "00:00",
+                "daylightSavingAdjust": "NO",
+                "excluded": "NO"
+              },
+              {
+                "timeReference": "UTC",
+                "day": "HOL",
+                "dayTil": "AFT_HOL",
+                "startTime": "00:00",
+                "endTime": "00:00",
+                "daylightSavingAdjust": "NO",
+                "excluded": "NO"
+              }
+            ],
+            "specialDateAuthority": [
+              "urn:ngsi-ld:OrganisationAuthority:709c64da-44e4-47c7-9d57-326a04cbdd3c"
+            ],
+            "logicalOperator": "NONE",
+            "flight": [
+              {
+                "purpose": "AIR_TRAINING"
+              }
+            ]
+          },
+          "annotation": [
+            {
+              "propertyName": "priorPermission",
+              "purpose": "DESCRIPTION",
+              "translatedNote": [
+                {
+                  "note": {
+                    "value": "Permission will not be granted for school and training flights within the these periods: 1800–0600 (1700–0500) and on Sundays and legal holidays",
+                    "lang": "ENG"
+                  }
+                }
+              ]
+            }
+          ],
+          "operation": "LANDING"
+        },
+        {
+          "type": "CONDITIONAL",
+          "selection": {
+            "timeInterval": [
+              {
+                "timeReference": "UTC",
+                "day": "ANY",
+                "startTime": "06:00",
+                "endTime": "18:00",
+                "daylightSavingAdjust": "YES",
+                "excluded": "NO"
+              }
+            ],
+            "specialDateAuthority": [
+              "urn:ngsi-ld:OrganisationAuthority:709c64da-44e4-47c7-9d57-326a04cbdd3c"
+            ],
+            "logicalOperator": "NONE",
+            "flight": [
+              {
+                "purpose": "AIR_TRAINING"
+              }
+            ]
+          },
+          "annotation": [
+            {
+              "propertyName": "priorPermission",
+              "purpose": "DESCRIPTION",
+              "translatedNote": [
+                {
+                  "note": {
+                    "value": "School and training flights must only be made after permission has been obtained from ATS",
+                    "lang": "ENG"
+                  }
+                }
+              ]
+            }
+          ],
+          "operation": "LANDING"
+        }
+      ]
+    }
+  ],
+  "source": "EUROCONTROL Donlon 2025 sample data set (https://github.com/aixm/Donlon_2025, file 'DONLON original files/Donlon_ALL_Baseline.xml', RunwayDirection c8455a6b-9319-4bb7-b797-08e644342d64, BASELINE TimeSlice), BSD licence, Copyright (c) 2025 EUROCONTROL & FAA. Fictitious data (the State of Donlon does not exist): NOT FOR OPERATIONAL USE. Converted from AIXM 5.1.1 to AIXM 5.2 and to JSON by the Smart Data Models translator.",
+  "@context": [
+    "https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/aixm/models/RunwayDirection/context.jsonld"
+  ]
+}
+```
+
+</details>
+
+#### RunwayDirection NGSI-LD normalized Example
+
+Here is an example of a RunwayDirection in JSON-LD format as normalized. This is compatible with NGSI-LD when not using options and returns the context data of an individual entity.
+
+<details><summary><strong>show/hide example</strong></summary>
+
+```json
+{
+  "id": "urn:ngsi-ld:RunwayDirection:c8455a6b-9319-4bb7-b797-08e644342d64",
+  "type": "RunwayDirection",
+  "identifier": {
+    "type": "Property",
+    "value": "c8455a6b-9319-4bb7-b797-08e644342d64"
+  },
+  "validTime": {
+    "type": "Property",
+    "value": {
+      "beginPosition": "2025-11-01T00:00:00Z"
+    }
+  },
+  "interpretation": {
+    "type": "Property",
+    "value": "BASELINE"
+  },
+  "sequenceNumber": {
+    "type": "Property",
+    "value": 1
+  },
+  "correctionNumber": {
+    "type": "Property",
+    "value": 0
+  },
+  "featureLifetime": {
+    "type": "Property",
+    "value": {
+      "beginPosition": "2009-01-01T00:00:00Z"
+    }
+  },
+  "designator": {
+    "type": "Property",
+    "value": "09L"
+  },
+  "trueBearing": {
+    "type": "Property",
+    "value": {
+      "value": 84.28,
+      "accuracy": 0.01
+    }
+  },
+  "magneticBearing": {
+    "type": "Property",
+    "value": {
+      "value": 86.23
+    }
+  },
+  "patternVFR": {
+    "type": "Property",
+    "value": "LEFT"
+  },
+  "slopeTDZ": {
+    "type": "Property",
+    "value": {
+      "value": -0.5
+    }
+  },
+  "elevationTDZ": {
+    "type": "Property",
+    "value": {
+      "value": 29.25,
+      "uom": "M",
+      "accuracy": 0.25
+    }
+  },
+  "approachMarkingType": {
+    "type": "Property",
+    "value": "PRECISION"
+  },
+  "approachMarkingCondition": {
+    "type": "Property",
+    "value": "GOOD"
+  },
+  "classLightingJAR": {
+    "type": "Property",
+    "value": "FALS"
+  },
+  "approachGuidance": {
+    "type": "Property",
+    "value": "PRECISION_CAT_II"
+  },
+  "usedRunway": {
+    "type": "Relationship",
+    "object": "urn:ngsi-ld:Runway:9e51668f-bf8a-4f5b-ba6e-27087972b9b8"
+  },
+  "startingElement": {
+    "type": "Relationship",
+    "object": "urn:ngsi-ld:RunwayElement:861e2544-30ad-40c0-80e7-d596fd0dc9aa"
+  },
+  "annotation": {
+    "type": "Property",
+    "value": [
+      {
+        "propertyName": "magneticBearing",
+        "purpose": "REMARK",
+        "translatedNote": [
+          {
+            "note": {
+              "value": "Magnetic bearing value calculated for year 2025",
+              "lang": "ENG"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "availability": {
+    "type": "Property",
+    "value": [
+      {
+        "operationalStatus": "NORMAL",
+        "usage": [
+          {
+            "type": "PERMIT",
+            "selection": {
+              "timeInterval": [
+                {
+                  "timeReference": "UTC",
+                  "day": "ANY",
+                  "dayTil": "ANY",
+                  "startTime": "00:00",
+                  "endTime": "00:00",
+                  "daylightSavingAdjust": "YES",
+                  "excluded": "NO"
+                }
+              ],
+              "logicalOperator": "AND",
+              "subCondition": [
+                {
+                  "logicalOperator": "OR",
+                  "weather": [
+                    {
+                      "flightConditions": "VMC"
+                    },
+                    {
+                      "flightConditions": "IMC",
+                      "runwayVisualRange": {
+                        "value": 350,
+                        "uom": "M"
+                      },
+                      "runwayVisualRangeInterpretation": "AT_OR_ABOVE"
+                    }
+                  ]
+                },
+                {
+                  "logicalOperator": "OR",
+                  "aircraft": [
+                    {
+                      "aircraftLandingCategory": "A"
+                    },
+                    {
+                      "aircraftLandingCategory": "B"
+                    },
+                    {
+                      "aircraftLandingCategory": "C"
+                    },
+                    {
+                      "aircraftLandingCategory": "D"
+                    }
+                  ]
+                },
+                {
+                  "logicalOperator": "OR",
+                  "flight": [
+                    {
+                      "purpose": "SCHEDULED"
+                    },
+                    {
+                      "purpose": "NON_SCHEDULED"
+                    },
+                    {
+                      "purpose": "PRIVATE"
+                    }
+                  ]
+                }
+              ]
+            },
+            "operation": "ALL"
+          },
+          {
+            "type": "FORBID",
+            "selection": {
+              "timeInterval": [
+                {
+                  "timeReference": "UTC",
+                  "day": "ANY",
+                  "dayTil": "ANY",
+                  "startTime": "18:00",
+                  "endTime": "06:00",
+                  "daylightSavingAdjust": "YES",
+                  "excluded": "NO"
+                },
+                {
+                  "timeReference": "UTC",
+                  "day": "SUN",
+                  "dayTil": "MON",
+                  "startTime": "00:00",
+                  "endTime": "00:00",
+                  "daylightSavingAdjust": "NO",
+                  "excluded": "NO"
+                },
+                {
+                  "timeReference": "UTC",
+                  "day": "HOL",
+                  "dayTil": "AFT_HOL",
+                  "startTime": "00:00",
+                  "endTime": "00:00",
+                  "daylightSavingAdjust": "NO",
+                  "excluded": "NO"
+                }
+              ],
+              "specialDateAuthority": [
+                "urn:ngsi-ld:OrganisationAuthority:709c64da-44e4-47c7-9d57-326a04cbdd3c"
+              ],
+              "logicalOperator": "NONE",
+              "flight": [
+                {
+                  "purpose": "AIR_TRAINING"
+                }
+              ]
+            },
+            "annotation": [
+              {
+                "propertyName": "priorPermission",
+                "purpose": "DESCRIPTION",
+                "translatedNote": [
+                  {
+                    "note": {
+                      "value": "Permission will not be granted for school and training flights within the these periods: 1800–0600 (1700–0500) and on Sundays and legal holidays",
+                      "lang": "ENG"
+                    }
+                  }
+                ]
+              }
+            ],
+            "operation": "TAKEOFF"
+          },
+          {
+            "type": "CONDITIONAL",
+            "selection": {
+              "timeInterval": [
+                {
+                  "timeReference": "UTC",
+                  "day": "ANY",
+                  "startTime": "06:00",
+                  "endTime": "18:00",
+                  "daylightSavingAdjust": "YES",
+                  "excluded": "NO"
+                }
+              ],
+              "specialDateAuthority": [
+                "urn:ngsi-ld:OrganisationAuthority:709c64da-44e4-47c7-9d57-326a04cbdd3c"
+              ],
+              "logicalOperator": "NONE",
+              "flight": [
+                {
+                  "purpose": "AIR_TRAINING"
+                }
+              ]
+            },
+            "annotation": [
+              {
+                "propertyName": "priorPermission",
+                "purpose": "DESCRIPTION",
+                "translatedNote": [
+                  {
+                    "note": {
+                      "value": "School and training flights must only be made after permission has been obtained from ATS",
+                      "lang": "ENG"
+                    }
+                  }
+                ]
+              }
+            ],
+            "operation": "TAKEOFF"
+          },
+          {
+            "type": "FORBID",
+            "selection": {
+              "timeInterval": [
+                {
+                  "timeReference": "UTC",
+                  "day": "ANY",
+                  "dayTil": "ANY",
+                  "startTime": "18:00",
+                  "endTime": "06:00",
+                  "daylightSavingAdjust": "YES",
+                  "excluded": "NO"
+                },
+                {
+                  "timeReference": "UTC",
+                  "day": "SUN",
+                  "dayTil": "MON",
+                  "startTime": "00:00",
+                  "endTime": "00:00",
+                  "daylightSavingAdjust": "NO",
+                  "excluded": "NO"
+                },
+                {
+                  "timeReference": "UTC",
+                  "day": "HOL",
+                  "dayTil": "AFT_HOL",
+                  "startTime": "00:00",
+                  "endTime": "00:00",
+                  "daylightSavingAdjust": "NO",
+                  "excluded": "NO"
+                }
+              ],
+              "specialDateAuthority": [
+                "urn:ngsi-ld:OrganisationAuthority:709c64da-44e4-47c7-9d57-326a04cbdd3c"
+              ],
+              "logicalOperator": "NONE",
+              "flight": [
+                {
+                  "purpose": "AIR_TRAINING"
+                }
+              ]
+            },
+            "annotation": [
+              {
+                "propertyName": "priorPermission",
+                "purpose": "DESCRIPTION",
+                "translatedNote": [
+                  {
+                    "note": {
+                      "value": "Permission will not be granted for school and training flights within the these periods: 1800–0600 (1700–0500) and on Sundays and legal holidays",
+                      "lang": "ENG"
+                    }
+                  }
+                ]
+              }
+            ],
+            "operation": "LANDING"
+          },
+          {
+            "type": "CONDITIONAL",
+            "selection": {
+              "timeInterval": [
+                {
+                  "timeReference": "UTC",
+                  "day": "ANY",
+                  "startTime": "06:00",
+                  "endTime": "18:00",
+                  "daylightSavingAdjust": "YES",
+                  "excluded": "NO"
+                }
+              ],
+              "specialDateAuthority": [
+                "urn:ngsi-ld:OrganisationAuthority:709c64da-44e4-47c7-9d57-326a04cbdd3c"
+              ],
+              "logicalOperator": "NONE",
+              "flight": [
+                {
+                  "purpose": "AIR_TRAINING"
+                }
+              ]
+            },
+            "annotation": [
+              {
+                "propertyName": "priorPermission",
+                "purpose": "DESCRIPTION",
+                "translatedNote": [
+                  {
+                    "note": {
+                      "value": "School and training flights must only be made after permission has been obtained from ATS",
+                      "lang": "ENG"
+                    }
+                  }
+                ]
+              }
+            ],
+            "operation": "LANDING"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "type": "Property",
+    "value": "EUROCONTROL Donlon 2025 sample data set (https://github.com/aixm/Donlon_2025, file 'DONLON original files/Donlon_ALL_Baseline.xml', RunwayDirection c8455a6b-9319-4bb7-b797-08e644342d64, BASELINE TimeSlice), BSD licence, Copyright (c) 2025 EUROCONTROL & FAA. Fictitious data (the State of Donlon does not exist): NOT FOR OPERATIONAL USE. Converted from AIXM 5.1.1 to AIXM 5.2 and to JSON by the Smart Data Models translator."
+  },
+  "@context": [
+    "https://raw.githubusercontent.com/smart-data-models/Candidates/master/standards/aixm/models/RunwayDirection/context.jsonld"
+  ]
+}
+```
+
+</details>
+<!-- /80-Examples -->
+
+<!-- 90-FooterNotes -->
+<!-- /90-FooterNotes -->
+
+<!-- 95-Units -->
+See [FAQ 10](https://smartdatamodels.org/index.php/faqs/) to get an answer on how to deal with magnitude units
+<!-- /95-Units -->
+
+<!-- 97-LastFooter -->
+---
+[Smart Data Models](https://smartdatamodels.org) +++ [Contribution Manual](https://bit.ly/contribution_manual) +++ [About](https://bit.ly/Introduction_SDM)
+<!-- /97-LastFooter -->
